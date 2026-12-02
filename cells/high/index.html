@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>متحف الخلايا المتخصصة</title>
+<meta name="description" content="المسار الثالث (إثرائي): متحف ثلاثي الأبعاد بزاوية 360 درجة فيه ست خلايا متخصصة، ونموذجان للخلية العصبية وخلية الدم الحمراء بالواقع المعزز، مع تحدي مطابقة الوظيفة بالخلية وتبرير الاختيار من شكلها، ثم تصميم خلية لمهمة جديدة.">
+<meta name="theme-color" content="#2f855a">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="high.css">
+<!-- A-Frame 1.5.0 (WebXR / 360) ثم مكوّن المتحف قبل المشهد -->
+<script src="https://cdn.jsdelivr.net/npm/aframe@1.5.0/dist/aframe-v1.5.0.min.js"></script>
+<script src="museum.js"></script>
+</head>
+<body class="museum">
+<header class="top">
+  <div class="wrap">
+    <span class="badge">المسار الثالث</span>
+    <h1>متحف الخلايا المتخصصة</h1>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <a-scene id="scene" embedded
+    renderer="colorManagement: true; antialias: true; maxCanvasWidth: 1600; maxCanvasHeight: 1600"
+    xr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false"
+    loading-screen="enabled: false"
+    background="color: #e4efe9"
+    cursor="rayOrigin: mouse; fuse: false"
+    raycaster="objects: .hit; far: 30">
+    <a-entity id="world" museum></a-entity>
+    <a-entity light="type: hemisphere; color: #ffffff; groundColor: #b9a88c; intensity: 1.0"></a-entity>
+    <a-entity light="type: directional; color: #fff6e5; intensity: 0.9" position="2 6 3"></a-entity>
+    <a-entity light="type: directional; color: #e6f4ff; intensity: 0.35" position="-3 4 -4"></a-entity>
+    <a-entity id="cam" camera="fov: 80" look-controls="pointerLockEnabled: false; magicWindowTrackingEnabled: true" position="0 1.6 0">
+      <!-- مؤشر النظر لنظارة الواقع الافتراضي: ثبّته على الخزانة ثانيتين -->
+      <a-entity id="gaze" position="0 0 -0.8" visible="false"
+        cursor="fuse: true; fuseTimeout: 2000"
+        raycaster="objects: .gaze; far: 30; interval: 120; enabled: false"
+        geometry="primitive: ring; radiusInner: 0.010; radiusOuter: 0.016; segmentsTheta: 32"
+        material="shader: flat; color: #ffffff; opacity: 0.95; transparent: true; depthTest: false"></a-entity>
+    </a-entity>
+  </a-scene>
+
+  <!-- واجهة المعلومات فوق المشهد -->
+  <div class="hud" id="hud" hidden>
+    <div class="hud-top">
+      <div class="status" aria-live="polite">
+        <div class="srow">
+          <span id="phase">المرحلة 1 من 3: اجمع الأدلة</span>
+          <span class="pts" id="pts"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z" fill="#d69e2e"/></svg><b id="ptsN">0</b> نقطة</span>
+        </div>
+        <p id="tip">انظر حولك، واضغط أيّ خزانة لتفتح بطاقة الدليل.</p>
+      </div>
+      <div class="side-row">
+        <div class="side-r">
+          <button id="list" class="tbtn" type="button" aria-label="قائمة الخزائن" title="قائمة الخزائن">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="4" cy="6" r="1.6" fill="currentColor"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/><circle cx="4" cy="18" r="1.6" fill="currentColor"/></svg>
+            <span>القائمة</span>
+          </button>
+          <button id="help" class="tbtn" type="button" aria-label="مساعدة: كيف أتجول؟" title="مساعدة"><b>؟</b></button>
+          <button id="vrbtn" class="tbtn" type="button" title="نظارة الواقع الافتراضي" aria-label="الدخول إلى وضع الواقع الافتراضي" hidden>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10h22a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-6l-3-4h-4l-3 4H5a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="10.5" cy="17" r="2.6" fill="currentColor"/><circle cx="21.5" cy="17" r="2.6" fill="currentColor"/></svg>
+            <span>VR</span>
+          </button>
+        </div>
+        <div class="radar" id="radar" role="group" aria-label="خريطة القاعة: اضغط رقم الخزانة لتلتفت إليها"></div>
+      </div>
+    </div>
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="assertive"></div>
+
+  <!-- لوحة بطاقة الدليل والتبرير -->
+  <section class="sheet" id="sheet" role="dialog" aria-modal="false" aria-label="بطاقة" hidden></section>
+
+  <!-- مهمة التصميم -->
+  <section class="design" id="design" aria-label="صمّم خلية لمهمة جديدة" hidden></section>
+
+  <!-- شاشة البداية: المشكلة -->
+  <div class="intro" id="intro">
+    <div class="card icard">
+      <div class="ihead">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#e6f4ec"/><path d="M12 26 32 14l20 12z" fill="#2f855a"/><rect x="14" y="26" width="36" height="4" fill="#2f855a"/><rect x="17" y="31" width="5" height="17" rx="1" fill="#38a169"/><rect x="29.5" y="31" width="5" height="17" rx="1" fill="#38a169"/><rect x="42" y="31" width="5" height="17" rx="1" fill="#38a169"/><rect x="12" y="48" width="40" height="4" rx="1" fill="#2f855a"/><circle cx="32" cy="22" r="3" fill="#fefcbf"/></svg>
+        <div>
+          <span class="kick">تعلّم قائم على حل المشكلات · متحف 360</span>
+          <h2>متحف الخلايا المتخصصة</h2>
+        </div>
+      </div>
+      <div class="problem">
+        <b>المشكلة</b>
+        <p>يجهّز متحف العلوم في المدرسة جناحًا للخلايا، وطلب منك أمينه أن تضع تحت كل خلية بطاقة وظيفتها، وأن تبرر اختيارك من شكلها، ثم تقترح خلية لمهمة جديدة.</p>
+      </div>
+      <p>تقف الآن في وسط قاعة متحف دائرية، وحولك ست خزائن عرض. في كل خزانة خلية لها شكل خاص بها. شكل الخلية دليل يساعدك على معرفة عملها، فانظر جيدًا.</p>
+      <ol class="route">
+        <li><b>1</b>اجمع الأدلة من الخزائن الست.</li>
+        <li><b>2</b>طابق كل وظيفة بالخلية المناسبة، وبرّر اختيارك.</li>
+        <li><b>3</b>صمّم خلية لمهمة جديدة.</li>
+      </ol>
+      <section class="gloss-box" aria-labelledby="h-gloss">
+        <h3 id="h-gloss"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="9.5" r="1.6" fill="currentColor"/><circle cx="8" cy="14.5" r="1.6" fill="currentColor"/><path d="M11.5 9.5h6M11.5 14.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>بطاقة الأدلة</h3>
+        <p>ستقابل هذه التراكيب في خزائن المتحف، فاقرأ وظيفة كل منها قبل أن تبدأ. وتجد البطاقة لاحقًا في زر (بطاقة الأدلة) أسفل الشاشة.</p>
+        <div id="introGloss"></div>
+      </section>
+      <ul class="how">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 9.5a8 8 0 0 0 0 5M21.5 9.5a8 8 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>على الجوال:</b> حرّك جهازك حولك، أو اسحب الشاشة بإصبعك.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="3" width="11" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>على الحاسوب:</b> اسحب بالفأرة لتنظر حولك، واضغط الخزانة لتفتحها.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12 8 5h8z" fill="currentColor"/></svg><span><b>الخريطة الصغيرة:</b> اضغط رقم أي خزانة لتلتفت إليها مباشرة.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2z"/><path d="M4 7.2 12 11.6l8-4.4M12 11.6v9.6"/></svg><span><b>الواقع المعزز:</b> في بطاقتي الخلية العصبية وخلية الدم الحمراء زر يضع الخلية على مكتبك بكاميرا الجوال.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.3 6.9.9-5 4.8 1.2 6.8L12 17.6 5.9 20.8 7.1 14l-5-4.8 6.9-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><b>النقاط:</b> تجمعها مع كل دليل، وكل مطابقة صحيحة، وكل تبرير صحيح.</span></li>
+      </ul>
+      <div class="gobar">
+        <div class="row">
+          <button class="btn" id="go" type="button" disabled>ابدأ الجولة</button>
+          <button class="btn alt" id="restart" type="button" hidden>ابدأ من جديد</button>
+        </div>
+        <p class="mut small" id="loadMsg">يجري تجهيز القاعة...</p>
+      </div>
+    </div>
+  </div>
+
+  <noscript><div class="card note" style="margin:16px">يحتاج المتحف إلى تشغيل JavaScript في المتصفح.</div></noscript>
+</main>
+
+<footer class="foot slim">درس الخلية النباتية والخلية الحيوانية · العلوم الصف السادس</footer>
+
+<!-- عارض الواقع المعزز (model-viewer 3.5.0 يُحمَّل عند أول فتح فقط) -->
+<div class="armodal" id="armodal" hidden>
+  <div class="arcard" role="dialog" aria-modal="true" aria-labelledby="arTitle">
+    <div class="arhead">
+      <span class="num" id="arNum">3</span>
+      <div><span class="kick">الواقع المعزز</span><h2 id="arTitle" tabindex="-1">الخلية العصبية</h2></div>
+      <button class="x" id="arClose" type="button" aria-label="إغلاق والعودة إلى المتحف">×</button>
+    </div>
+    <p class="arline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2z"/><path d="M4 7.2 12 11.6l8-4.4M12 11.6v9.6"/></svg><span>على الجوال: اضغط الزر الأخضر، ثم وجّه الكاميرا إلى سطح مكتبك.</span></p>
+    <div class="arview" id="arView">
+      <p class="arwait" id="arWait" role="status">يجري تحميل النموذج...</p>
+    </div>
+    <p class="arnote" id="arNote"></p>
+    <div class="ardesk" id="arDesk" hidden>
+      <canvas id="arQr" width="112" height="112" role="img" aria-label="رمز الاستجابة السريعة لفتح النموذج على الجوال"></canvas>
+      <p id="arDeskTxt"></p>
+    </div>
+    <p class="arfail" id="arFail" hidden>لم يعمل الواقع المعزز على هذا الجهاز. لا بأس، استكشف النموذج هنا على الشاشة.</p>
+    <div class="row arfoot"><button class="btn alt" id="arBack" type="button">عُد إلى قاعة المتحف</button></div>
+  </div>
+</div>
+</body>
+</html>

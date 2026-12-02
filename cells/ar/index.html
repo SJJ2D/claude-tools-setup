@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الخليتان على مكتبي</title>
+<meta name="description" content="واجهة الهدف التعليمي: نموذجان ثلاثيا الأبعاد للخلية النباتية والخلية الحيوانية بتقنية الواقع المعزز عبر الويب، مع شكل فن وجدول مقارنة.">
+<meta name="theme-color" content="#2f855a">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="ar.css">
+<!-- model-viewer 3.5.0 (مثبّت الإصدار): عرض ثلاثي الأبعاد + واقع معزز (WebXR / Scene Viewer / Quick Look) -->
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="badge">واجهة الهدف</span>
+    <h1>الخليتان على مكتبي</h1>
+    <span class="timer" id="timer" role="timer" aria-live="off" title="الوقت المتبقي">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>
+      <span id="timerTxt">15:00</span>
+    </span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- المهمة -->
+  <section class="card mission" aria-labelledby="h-mission">
+    <h2 id="h-mission">مهمتك اليوم</h2>
+    <p style="margin:0">ستضع على مكتبك خليتين: خلية نباتية وخلية حيوانية. استكشف كل خلية من داخلها، ثم قارن بينهما.</p>
+    <div class="goal">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fff" stroke="#2f855a" stroke-width="3"/><circle cx="24" cy="24" r="13" fill="none" stroke="#38a169" stroke-width="3"/><circle cx="24" cy="24" r="5" fill="#2f855a"/></svg>
+      <div><b>هدفك:</b> أن تكتب <b>3 أوجه تشابه</b> و<b>3 أوجه اختلاف</b> بين الخلية النباتية والخلية الحيوانية، خلال <b>15 دقيقة</b>.</div>
+    </div>
+    <ol class="steps" id="steps">
+      <li id="st1">استكشف الخلية النباتية، واضغط على أرقام أجزائها.</li>
+      <li id="st2">استكشف الخلية الحيوانية بالطريقة نفسها.</li>
+      <li id="st3">صنّف بطاقات التراكيب في شكل فن.</li>
+      <li id="st4">اكتب المقارنة في الجدول.</li>
+      <li id="st5">خض (تحدي المقارنة).</li>
+    </ol>
+    <div class="row timer-row">
+      <button class="btn alt" id="timerBtn" type="button">ابدأ مؤقت 15 دقيقة</button>
+      <span class="mut" id="timerHint">المؤقت اختياري، وهو يساعدك على تنظيم وقتك.</span>
+    </div>
+  </section>
+
+  <!-- 1) النموذجان -->
+  <section class="card" aria-labelledby="h-models" id="models">
+    <h2 id="h-models">1) استكشف الخليتين</h2>
+    <p class="mut" style="margin:0 0 4px">اضغط على الرقم فوق أي جزء لتعرف اسمه ووظيفته. اللون نفسه يعني الجزء نفسه في الخليتين.</p>
+    <div class="tabs" role="tablist" aria-label="اختر الخلية">
+      <button class="tab" role="tab" id="tab-plant" aria-selected="true" aria-controls="mv-plant" data-model="plant" type="button">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="7" width="34" height="26" rx="6" fill="#9cc23a"/><rect x="7" y="11" width="26" height="18" rx="3" fill="#fff4c9" stroke="#f3a712" stroke-width="1.5"/><ellipse cx="22" cy="20" rx="8" ry="5.5" fill="#45aee8"/><circle cx="11.5" cy="20" r="3.4" fill="#7b4fc9"/><ellipse cx="16" cy="13.6" rx="2.6" ry="1.4" fill="#2f9e44"/><ellipse cx="28" cy="26.6" rx="2.6" ry="1.4" fill="#2f9e44"/></svg>
+        <span>الخلية النباتية<span class="cnt" id="cnt-plant">استكشفت 0 من 8</span></span>
+      </button>
+      <button class="tab" role="tab" id="tab-animal" aria-selected="false" aria-controls="mv-animal" data-model="animal" type="button">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 19c0-8 7-13 15-12 8 1 13 5 12 12-1 6-3 12-12 13-9 1-15-5-15-13z" fill="#f3a712"/><path d="M9.5 19.5c0-6.5 6-10.5 12.5-9.7 6.5.8 10.5 4.2 9.7 9.8-.8 4.8-2.5 9.6-9.7 10.4-7.2.8-12.5-4-12.5-10.5z" fill="#fff4c9"/><circle cx="20" cy="20" r="4.6" fill="#7b4fc9"/><circle cx="28" cy="15" r="1.8" fill="#45aee8"/><rect x="11" y="23" width="6" height="2.6" rx="1.3" fill="#ea5a2a"/></svg>
+        <span>الخلية الحيوانية<span class="cnt" id="cnt-animal">استكشفت 0 من 6</span></span>
+      </button>
+    </div>
+
+    <p class="arline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2z"/><path d="M4 7.2 12 11.6l8-4.4M12 11.6v9.6"/></svg><span>على الجوال: اضغط (اعرض الخلية على مكتبي)، ثم وجّه الكاميرا إلى سطح المكتب.</span></p>
+    <div class="viewer" id="viewer">
+      <model-viewer id="mv-plant" data-model="plant" src="models/plant_cell.glb" loading="eager" reveal="auto"
+        alt="نموذج ثلاثي الأبعاد للخلية النباتية، قُطع جزء من أعلاه لتظهر تراكيبها الداخلية"
+        camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="12deg"
+        camera-orbit="-22deg 56deg 96%" min-camera-orbit="auto 8deg auto" max-camera-orbit="auto 100deg auto" field-of-view="30deg"
+        shadow-intensity="1" shadow-softness="0.9" exposure="1.05" environment-image="neutral" interaction-prompt="auto" interaction-prompt-threshold="5000"
+        ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto"
+        role="tabpanel" aria-labelledby="tab-plant">
+        <button slot="ar-button" class="arbtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2z"/><path d="M4 7.2 12 11.6l8-4.4M12 11.6v9.6"/></svg>
+          اعرض الخلية على مكتبي
+        </button>
+        <div class="loadbar" slot="progress-bar"><i></i></div>
+        <div class="info" role="status" aria-live="polite"></div>
+      </model-viewer>
+      <model-viewer id="mv-animal" data-model="animal" src="models/animal_cell.glb" loading="eager" reveal="auto" hidden
+        alt="نموذج ثلاثي الأبعاد للخلية الحيوانية، قُطع جزء من أعلاه لتظهر تراكيبها الداخلية"
+        camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="12deg"
+        camera-orbit="-22deg 56deg 96%" min-camera-orbit="auto 8deg auto" max-camera-orbit="auto 100deg auto" field-of-view="30deg"
+        shadow-intensity="1" shadow-softness="0.9" exposure="1.05" environment-image="neutral" interaction-prompt="auto" interaction-prompt-threshold="5000"
+        ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto"
+        role="tabpanel" aria-labelledby="tab-animal">
+        <button slot="ar-button" class="arbtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2z"/><path d="M4 7.2 12 11.6l8-4.4M12 11.6v9.6"/></svg>
+          اعرض الخلية على مكتبي
+        </button>
+        <div class="loadbar" slot="progress-bar"><i></i></div>
+        <div class="info" role="status" aria-live="polite"></div>
+      </model-viewer>
+      <div class="vtools">
+        <button class="iconbtn" id="resetView" type="button" aria-label="أرجع النموذج إلى وضعه الأول" title="أرجع النموذج إلى وضعه الأول">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      </div>
+      <span class="cutnote">قطعنا جزءًا من الخلية لترى ما في داخلها.</span>
+    </div>
+
+    <div class="legend" id="legend" aria-label="أجزاء الخلية"></div>
+    <div class="note explore-msg" id="exploreMsg">ابدأ بالخلية النباتية: اضغط على كل رقم، وستظهر علامة صغيرة على الأجزاء التي استكشفتها.</div>
+
+    <details class="how" id="how">
+      <summary>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2f855a" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg>
+        كيف أضع الخلية على مكتبي؟
+      </summary>
+      <div class="in">
+        <ol class="howsteps">
+          <li>افتح هذه الصفحة على الجوال أو الجهاز اللوحي.</li>
+          <li>اضغط الزر الأخضر (اعرض الخلية على مكتبي).</li>
+          <li>وجّه الكاميرا نحو سطح المكتب، وحرّك الجهاز ببطء حتى تظهر الخلية عليه.</li>
+          <li>دُر حول الخلية، واقترب منها لترى أجزاءها من الداخل.</li>
+          <li>اسحب الخلية بإصبع واحد لتحريكها، وبإصبعين لتدويرها أو تكبيرها.</li>
+        </ol>
+        <div class="desk" id="desk">
+          <canvas id="qr" width="112" height="112" aria-label="رمز الاستجابة السريعة لفتح الصفحة على الجوال"></canvas>
+          <p>جهازك الحالي لا يدعم الواقع المعزز. اسحب النموذج هنا لتدويره، واستعمل عجلة الفأرة للتقريب. لتضع الخلية على مكتبك، امسح هذا الرمز بكاميرا الجوال.</p>
+        </div>
+        <p class="mut" id="arFail" style="display:none;margin:8px 0 0">لم يعمل الواقع المعزز على هذا الجهاز. لا بأس، استكشف النموذج هنا على الشاشة.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 2) شكل فن -->
+  <section class="card" aria-labelledby="h-venn" id="vennCard">
+    <h2 id="h-venn">2) صنّف التراكيب في شكل فن</h2>
+    <p style="margin:0">اضغط على بطاقة، ثم اضغط على المنطقة المناسبة لها. ويمكنك أيضًا أن تسحب البطاقة إليها.</p>
+    <div class="pool" id="pool" aria-label="بطاقات التراكيب"></div>
+    <div class="venn" id="venn">
+      <div class="vbg p" aria-hidden="true"></div>
+      <div class="vbg a" aria-hidden="true"></div>
+      <div class="zone" data-zone="plant" role="button" tabindex="0" aria-label="منطقة: في الخلية النباتية فقط"><span class="zt">نباتية فقط</span><div class="zc"></div></div>
+      <div class="zone" data-zone="both" role="button" tabindex="0" aria-label="منطقة: مشتركة بين الخليتين"><span class="zt">مشتركة</span><div class="zc"></div></div>
+      <div class="zone" data-zone="animal" role="button" tabindex="0" aria-label="منطقة: في الخلية الحيوانية فقط"><span class="zt">حيوانية فقط</span><div class="zc"></div></div>
+    </div>
+    <div class="vstat">
+      <div class="progress" aria-hidden="true"><i id="vbar"></i></div>
+      <span class="mut" id="vcount">صنّفت 0 من 10</span>
+    </div>
+    <div id="vfb" aria-live="polite"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn alt" id="vreset" type="button">أعد التصنيف</button>
+      <a class="btn" id="toCmp" href="#cmpCard" style="display:none">انتقل إلى جدول المقارنة</a>
+    </div>
+  </section>
+
+  <!-- 3) جدول المقارنة -->
+  <section class="card" aria-labelledby="h-cmp" id="cmpCard">
+    <h2 id="h-cmp">3) اكتب المقارنة</h2>
+    <p style="margin:0">اكتب جملة قصيرة في كل خانة. اذكر اسم التركيب في كل جملة.</p>
+    <div class="cmp">
+      <div class="col sim">
+        <h3><span class="dot"></span>أوجه التشابه</h3>
+        <div id="simLines"></div>
+      </div>
+      <div class="col dif">
+        <h3><span class="dot"></span>أوجه الاختلاف</h3>
+        <div id="difLines"></div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn" id="check" type="button">تحقّق من مقارنتي</button>
+      <button class="btn alt" id="hintBtn" type="button" style="display:none">أحتاج إلى مساعدة</button>
+    </div>
+    <div id="cmpSum" aria-live="polite"></div>
+    <div id="hintBox"></div>
+    <div class="success" id="success">
+      <h3>رائع! حققت هدف الدرس.</h3>
+      <p style="margin:0" id="successTxt">كتبت 3 أوجه تشابه و3 أوجه اختلاف صحيحة.</p>
+    </div>
+  </section>
+
+  <!-- 4) التحدي -->
+  <section class="card challenge" aria-labelledby="h-ch">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8h24v10a12 12 0 0 1-24 0z" fill="#6b46c1"/><path d="M20 12h-8a8 8 0 0 0 9 10M44 12h8a8 8 0 0 1-9 10" fill="none" stroke="#6b46c1" stroke-width="3.5"/><path d="M29 30h6v10h-6z" fill="#9f7aea"/><rect x="20" y="40" width="24" height="7" rx="3" fill="#6b46c1"/><rect x="14" y="47" width="36" height="8" rx="3" fill="#553c9a"/><path d="m32 11 2 4 4.4.6-3.2 3 .8 4.4L32 21l-4 2 .8-4.4-3.2-3 4.4-.6z" fill="#fef3c7"/></svg>
+    <div class="t">
+      <h2 id="h-ch">4) تحدي المقارنة</h2>
+      <p>ثمانية أسئلة قصيرة تقيس قدرتك على المقارنة بين الخليتين. تنجح إذا أجبت 6 منها إجابة صحيحة.</p>
+    </div>
+    <a class="btn" href="quiz.html" style="background:var(--purple)">ابدأ التحدي</a>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" aria-hidden="true"></div>
+<footer class="foot">درس الخلية النباتية والخلية الحيوانية · العلوم الصف السادس</footer>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="ar.js"></script>
+</body>
+</html>

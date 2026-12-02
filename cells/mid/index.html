@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحلة 360: من الورقة إلى الخلية</title>
+<meta name="description" content="المسار الثاني: مشهد غامر بزاوية 360 درجة فيه أربع محطات استقصائية عن مستويات التنظيم في الإنسان والنبات، والبناء الضوئي، والمنتج والمستهلك.">
+<meta name="theme-color" content="#2f855a">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="mid.css">
+<!-- A-Frame 1.5.0 (WebXR / 360) ثم مكونات الرحلة قبل المشهد -->
+<script src="https://cdn.jsdelivr.net/npm/aframe@1.5.0/dist/aframe-v1.5.0.min.js"></script>
+<script src="journey.js"></script>
+</head>
+<body class="journey">
+<header class="top">
+  <div class="wrap">
+    <span class="badge">المسار الثاني</span>
+    <h1>رحلة 360: من الورقة إلى الخلية</h1>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <!-- واجهة المعلومات فوق المشهد -->
+  <div class="hud" id="hud" hidden>
+    <div class="hud-top">
+      <div class="status" aria-live="polite">
+        <div class="cnt"><span>المحطات المنجزة</span><b id="cnt">0 من 4</b><span class="dots" id="dots"><i></i><i></i><i></i><i></i></span></div>
+        <p id="tip">انظر حولك وابحث عن المحطة المضيئة.</p>
+      </div>
+      <div class="tools">
+        <button id="vrbtn" class="tbtn" type="button" title="نظارة الواقع الافتراضي" aria-label="الدخول إلى وضع الواقع الافتراضي">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10h22a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-6l-3-4h-4l-3 4H5a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="10.5" cy="17" r="2.6" fill="currentColor"/><circle cx="21.5" cy="17" r="2.6" fill="currentColor"/></svg>
+          <span>VR</span>
+        </button>
+        <button id="help" class="tbtn" type="button" title="كيف أتحرك؟" aria-label="كيف أتحرك في المشهد؟"><b>؟</b></button>
+      </div>
+    </div>
+    <button class="edge" id="edge" type="button" hidden></button>
+    <div class="toast" id="toast" role="status" aria-live="assertive"></div>
+    <button class="btn amber finalbtn" id="finalBtn" type="button" hidden>لخّص رحلتك</button>
+    <nav class="hud-bottom" id="chips" aria-label="محطات الرحلة"></nav>
+    <button class="btn resume" id="resume" type="button" hidden>أكمل الإجابة</button>
+  </div>
+
+  <a-scene id="scene" embedded
+    renderer="colorManagement: true; antialias: true; maxCanvasWidth: 1600; maxCanvasHeight: 1600"
+    xr-mode-ui="enterVRButton: #vrbtn; enterAREnabled: false"
+    device-orientation-permission-ui="enabled: false"
+    loading-screen="enabled: false"
+    background="color: #cfe8f7"
+    fog="type: linear; color: #e3f1fa; near: 24; far: 72"
+    cursor="rayOrigin: mouse; fuse: false"
+    raycaster="objects: .hit; far: 40"
+    hud-track yaw-light>
+    <a-entity id="world"></a-entity>
+    <!-- إضاءة موحّدة: ضوء سماوي عام + ضوء يتبع اتجاه نظر التلميذ (يضيفه yaw-light) فتبدو المحطات الأربع بالإضاءة نفسها -->
+    <a-entity light="type: hemisphere; color: #ffffff; groundColor: #86a874; intensity: 0.95"></a-entity>
+    <a-entity id="cam" camera="fov: 80" look-controls="pointerLockEnabled: false; magicWindowTrackingEnabled: true" position="0 1.6 0">
+      <!-- مؤشر النظر: ثبّته على المحطة ثانيتين لتفتح -->
+      <a-entity id="gaze" position="0 0 -0.8"
+        cursor="fuse: true; fuseTimeout: 2000"
+        raycaster="objects: .gaze; far: 30; interval: 120"
+        geometry="primitive: ring; radiusInner: 0.010; radiusOuter: 0.016; segmentsTheta: 32"
+        material="shader: flat; color: #ffffff; opacity: 0.95; transparent: true; depthTest: false">
+        <a-entity id="fuse"
+          geometry="primitive: ring; radiusInner: 0.018; radiusOuter: 0.026; segmentsTheta: 40; thetaStart: 90; thetaLength: 0.01"
+          material="shader: flat; color: #f59e0b; transparent: true; opacity: 0; depthTest: false"></a-entity>
+      </a-entity>
+    </a-entity>
+  </a-scene>
+
+  <!-- لوحة المحطة (سؤال الاستقصاء) -->
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" hidden></section>
+
+  <!-- شاشة البداية -->
+  <div class="intro" id="intro">
+    <div class="card icard">
+      <div class="ihead">
+        <svg class="i360" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e6f4ec"/><ellipse cx="32" cy="36" rx="22" ry="8" fill="none" stroke="#2f855a" stroke-width="3"/><path d="M50 40l4-3-5-2" fill="none" stroke="#2f855a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="22" r="6" fill="#2f855a"/><path d="M24 36c0-6 4-9 8-9s8 3 8 9" fill="#2f855a"/></svg>
+        <div>
+          <span class="kick">استقصاء موجّه · واقع افتراضي 360</span>
+          <h2>رحلة 360: من الورقة إلى الخلية</h2>
+        </div>
+      </div>
+      <p>تقف الآن في وسط حديقة العلوم، وحولك أربع محطات. في كل محطة نموذج تلاحظه وسؤال تجيب عنه. الإجابة الصحيحة تفتح لك المحطة التالية.</p>
+      <ol class="route">
+        <li><b>1</b>مستويات التنظيم في الإنسان</li>
+        <li><b>2</b>مستويات التنظيم في النبات</li>
+        <li><b>3</b>مصنع الغذاء</li>
+        <li><b>4</b>من يأكل ماذا؟</li>
+      </ol>
+      <ul class="how">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 9.5a8 8 0 0 0 0 5M21.5 9.5a8 8 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>على الجوال:</b> حرّك جهازك حولك، أو اسحب الشاشة بإصبعك.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="3" width="11" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>على الحاسوب:</b> اسحب بالفأرة لتنظر حولك.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg><span><b>لفتح محطة:</b> اضغط عليها، أو ضع الدائرة الصغيرة التي في وسط الشاشة عليها ثانيتين.</span></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10h22a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-6l-3-4h-4l-3 4H5a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span><b>معك نظارة واقع افتراضي؟</b> اضغط زر (VR) في أعلى الشاشة إذا ظهر لك. وعندما تفتح محطة يعود المشهد إلى الشاشة لتجيب عن سؤالها.</span></li>
+      </ul>
+      <div class="row">
+        <button class="btn" id="go" type="button">ابدأ الرحلة</button>
+        <button class="btn alt" id="restart" type="button" hidden>ابدأ من جديد</button>
+      </div>
+      <p class="mut small" id="loadMsg">يجري تجهيز المشهد...</p>
+    </div>
+  </div>
+
+  <noscript><div class="card note" style="margin:16px">تحتاج هذه الرحلة إلى تشغيل JavaScript في المتصفح.</div></noscript>
+</main>
+
+<footer class="foot slim">درس الخلية النباتية والخلية الحيوانية · العلوم الصف السادس</footer>
+</body>
+</html>

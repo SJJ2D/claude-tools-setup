@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تقييم رحلة 360</title>
+<meta name="description" content="تقييم المسار الثاني: ستة أسئلة عن مستويات التنظيم والبناء الضوئي والمنتج والمستهلك، مع تغذية راجعة فورية.">
+<meta name="theme-color" content="#2f855a">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* أنماط خاصة بصفحة التقييم */
+.top h1{font-size:18px;line-height:1.35}
+.mut{color:var(--mut);font-size:15px}
+.btn{min-height:46px}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible{outline:3px solid #f6ad55;outline-offset:2px}
+.intro-q{display:flex;gap:12px;align-items:center}
+.intro-q svg{width:54px;height:54px;flex:none}
+.intro-q h2{margin:0}
+.intro-q p{margin:2px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.meta span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:14.5px;font-weight:700;color:var(--ink2)}
+#quiz .card h2{font-size:19.5px;line-height:1.6}
+#quiz .chip{cursor:pointer;font-size:16px}
+#quiz .chip:hover{border-color:var(--amber)}
+#quiz .opt{line-height:1.5;color:var(--ink);min-height:50px}
+#quiz .fb{line-height:1.65}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="badge">المسار الثاني</span>
+    <h1>تقييم رحلة 360</h1>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <div class="intro-q">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e6f4ec"/><rect x="19" y="14" width="26" height="36" rx="4" fill="#fff" stroke="#2f855a" stroke-width="3"/><path d="M25 26l3 3 6-7M25 38l3 3 6-7" fill="none" stroke="#2f855a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <h2>ماذا تعلّمت في الرحلة؟</h2>
+        <p class="mut">أجب عن ستة أسئلة. بعد كل إجابة ستعرف إن كانت صحيحة ولماذا.</p>
+      </div>
+    </div>
+    <div class="meta"><span>6 أسئلة</span><span>ترتيب واختيار من متعدد</span><span>النجاح: 5 من 6</span></div>
+  </div>
+
+  <div id="quiz"></div>
+  <p class="mut" style="text-align:center"><a href="./">العودة إلى الرحلة</a></p>
+</main>
+
+<footer class="foot">درس الخلية النباتية والخلية الحيوانية · العلوم الصف السادس</footer>
+
+<script src="../assets/quiz.js"></script>
+<script>
+Quiz.mount('#quiz', {
+  title: 'تقييم رحلة 360',
+  pass: 5,
+  next: { href: '../ar/', label: 'انتقل إلى واجهة الهدف التعليمي' },
+  back: { href: './', label: 'أعد الرحلة' },
+  passMsg: 'أحسنت! أتقنت مستويات التنظيم وطريقة حصول المخلوقات على غذائها. أنت جاهز الآن للمقارنة بين الخلية النباتية والخلية الحيوانية.',
+  failMsg: 'تحتاج إلى مراجعة بعض المحطات. أعد الرحلة وركّز على الأسئلة التي أخطأت فيها، ثم جرّب التقييم مرة أخرى.',
+  questions: [
+    { // 4.1
+      type: 'mcq',
+      q: 'ما النسيج؟',
+      options: ['جزء صغير جدًا داخل الخلية', 'مجموعة من الخلايا المتشابهة تعمل معًا لتؤدي الوظيفة نفسها', 'مجموعة من الأعضاء تعمل معًا', 'مخلوق حي يتكوّن من خلية واحدة'],
+      answer: 1,
+      why: 'النسيج خلايا متشابهة تعمل معًا لتؤدي الوظيفة نفسها، مثل النسيج العضلي في القلب.'
+    },
+    { // 4.2
+      type: 'order',
+      q: 'رتّب مستويات التنظيم في المخلوق الحي من الأصغر إلى الأكبر.',
+      items: ['خلية', 'نسيج', 'عضو', 'جهاز', 'مخلوق حي'],
+      why: 'الخلايا المتشابهة تكوّن الأنسجة، والأنسجة تكوّن الأعضاء، والأعضاء تكوّن الأجهزة، والأجهزة تكوّن المخلوق الحي.'
+    },
+    { // 4.1
+      type: 'mcq',
+      q: 'تتكوّن ورقة النبات من عدة أنسجة تعمل معًا لصنع الغذاء. لذلك تُعدّ الورقة:',
+      options: ['خلية', 'نسيجًا واحدًا', 'عضوًا', 'جهازًا'],
+      answer: 2,
+      why: 'العضو يتكوّن من عدة أنسجة تعمل معًا لأداء وظيفة محددة، والورقة كذلك: أنسجتها تعمل معًا لصنع الغذاء.'
+    },
+    { // 4.2
+      type: 'order',
+      q: 'رتّب هذه الأجزاء من جسم الإنسان من الأكبر إلى الأصغر.',
+      items: ['الإنسان', 'جهاز الدوران', 'القلب', 'نسيج عضلي', 'خلية عضلية'],
+      why: 'الإنسان مخلوق حي فيه جهاز الدوران، والقلب عضو في هذا الجهاز، والقلب فيه نسيج عضلي يتكوّن من خلايا عضلية.'
+    },
+    { // 5.1
+      type: 'mcq',
+      q: 'في أثناء البناء الضوئي، ما الذي تحتاج إليه الورقة، وما الذي تنتجه؟',
+      options: ['تحتاج إلى السكر والأكسجين، وتنتج الماء', 'تحتاج إلى التربة وحدها، وتنتج ضوء الشمس', 'تحتاج إلى الأكسجين فقط، وتنتج ثاني أكسيد الكربون', 'تحتاج إلى ضوء الشمس والماء وثاني أكسيد الكربون، وتنتج السكر والأكسجين'],
+      answer: 3,
+      why: 'يستعمل النبات ضوء الشمس والماء وثاني أكسيد الكربون ليصنع السكر غذاءً له في أوراقه، ويخرج منها الأكسجين.'
+    },
+    { // 5.2
+      type: 'mcq',
+      q: 'في السلسلة (نبات ← أرنب ← صقر)، لماذا يُعدّ الصقر مستهلكًا؟',
+      options: ['لأنه يحصل على غذائه من أكل حيوانات أخرى مثل الأرنب', 'لأنه يصنع غذاءه بالبناء الضوئي', 'لأنه يطير في السماء', 'لأنه يمتص غذاءه من الهواء'],
+      answer: 0,
+      why: 'المستهلك لا يصنع غذاءه بنفسه، بل يأكل مخلوقات أخرى. الصقر يأكل الأرنب، والأرنب يأكل النبات الذي يصنع غذاءه بنفسه.'
+    }
+  ]
+});
+</script>
+</body>
+</html>

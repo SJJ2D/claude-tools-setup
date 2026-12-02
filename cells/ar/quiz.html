@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تحدي المقارنة</title>
+<meta name="description" content="تقييم واجهة الهدف التعليمي: ثمانية أسئلة تحليل بتغذية راجعة فورية تقيس قدرة التلميذ على المقارنة بين الخلية النباتية والخلية الحيوانية.">
+<meta name="theme-color" content="#2f855a">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .mut{color:var(--mut);font-size:15px}
+  .intro-q{border-top:6px solid var(--purple)}
+  .intro-q ul{margin:6px 0 0;padding-inline-start:22px}
+  .intro-q li{margin:2px 0}
+  .card{scroll-margin-top:84px}
+  .opt{line-height:1.5}
+  .opt:disabled{cursor:default;color:var(--ink)}
+  .opt:disabled:not(.right):not(.wrong){opacity:.6}
+  .pool{min-height:44px}
+  .medal{display:flex;flex-direction:column;align-items:center;gap:4px;margin:6px auto 10px}
+  .medal svg{width:120px;height:120px}
+  .medal b{font-size:19px;color:var(--purple)}
+  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+  .confetti i{position:absolute;top:-24px;width:12px;height:12px;border-radius:3px;opacity:.9;animation:fall linear forwards}
+  .confetti i.c{border-radius:50%}
+  @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+  @media (prefers-reduced-motion:reduce){.confetti{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="badge">واجهة الهدف</span>
+    <h1>تحدي المقارنة</h1>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card intro-q">
+    <h2>تحدي المقارنة</h2>
+    <p style="margin:0">ثمانية أسئلة تقيس قدرتك على المقارنة بين الخلية النباتية والخلية الحيوانية:</p>
+    <ul>
+      <li>التراكيب المشتركة بين الخليتين.</li>
+      <li>التراكيب التي تميّز كل خلية.</li>
+      <li>تفسير الاختلاف في الشكل وفي صنع الغذاء.</li>
+    </ul>
+    <p class="note" style="margin:10px 0 0">اختر إجابة، ثم اضغط (تحقّق). بعد كل سؤال تظهر لك ملاحظة تشرح السبب. تنجح إذا أجبت 6 أسئلة على الأقل إجابة صحيحة.</p>
+  </div>
+  <div id="quiz"></div>
+</main>
+
+<footer class="foot">درس الخلية النباتية والخلية الحيوانية · العلوم الصف السادس</footer>
+<script src="../assets/quiz.js"></script>
+<script>
+Quiz.mount('#quiz', {
+  title: 'تحدي المقارنة',
+  pass: 6,
+  next: { href: '../test/', label: 'العودة إلى البداية' },
+  back: { href: './', label: 'عد إلى النموذجين' },
+  passMsg: 'مبارك! أتممت درس الخلية النباتية والخلية الحيوانية بنجاح. أصبحت تعرف ما يجمع الخليتين، وما يميّز كل واحدة منهما.',
+  failMsg: 'لا بأس، فالمحاولة جزء من التعلم. عد إلى النموذجين وشكل فن، وراجع ملاحظات الأسئلة، ثم حاول مرة أخرى.',
+  questions: [
+    { type: 'mcq',
+      q: 'تبدو الخلية النباتية في النموذج منتظمة الشكل مثل الصندوق، أما الخلية الحيوانية فشكلها غير منتظم. أيّ تركيب يفسّر انتظام شكل الخلية النباتية؟',
+      options: ['الفجوة العصارية الكبيرة', 'النواة', 'الجدار الخلوي', 'الميتوكندريا'],
+      answer: 2,
+      why: 'الجدار الخلوي طبقة صلبة تحيط بالغشاء البلازمي، تدعم الخلية النباتية وتكسبها شكلها وتحميها. والخلية الحيوانية ليس لها جدار خلوي، فيحدد الغشاء البلازمي وحده شكلها، ولذلك تتنوع أشكال الخلايا الحيوانية.' },
+    { type: 'mcq',
+      q: 'أيّ الخليتين تستطيع أن تصنع غذاءها بنفسها؟ ولماذا؟',
+      options: ['الخلية النباتية، لأن فيها بلاستيدات خضراء', 'الخلية الحيوانية، لأن فيها ميتوكندريا كثيرة', 'الخلية النباتية، لأن لها جدارًا خلويًا صلبًا', 'الخليتان كلتاهما، لأن في كل منهما نواة'],
+      answer: 0,
+      why: 'البلاستيدات الخضراء فيها الكلوروفيل الذي يمتص ضوء الشمس لصنع الغذاء بعملية البناء الضوئي، وهي في الخلية النباتية فقط. أما الميتوكندريا فلا تصنع الغذاء، بل تحوّل الطاقة الكيميائية في الغذاء إلى طاقة تستعملها الخلية.' },
+    { type: 'mcq',
+      q: 'أيّ التراكيب الآتية تجده في الخلية النباتية والخلية الحيوانية معًا؟',
+      options: ['الجدار الخلوي', 'البلاستيدات الخضراء', 'الفجوة العصارية الكبيرة', 'الميتوكندريا'],
+      answer: 3,
+      why: 'الميتوكندريا مصدر طاقة الخلية، وتوجد في الخليتين كلتيهما. أما الجدار الخلوي والبلاستيدات الخضراء والفجوة العصارية الكبيرة فتوجد في الخلية النباتية فقط.' },
+    { type: 'mcq',
+      q: 'ثلاثة من هذه التراكيب مشتركة بين الخليتين، وواحد فقط يميّز الخلية النباتية. ما التركيب المختلف؟',
+      options: ['الغشاء البلازمي', 'الفجوة العصارية الكبيرة', 'السيتوبلازم', 'النواة'],
+      answer: 1,
+      why: 'الغشاء البلازمي والسيتوبلازم والنواة موجودة في الخليتين. أما الفجوة العصارية الكبيرة فتميّز الخلية النباتية، لأن فجوات الخلية الحيوانية صغيرة.' },
+    { type: 'mcq',
+      q: 'شاهدت مريم تحت المجهر خلية لها جدار خلوي، وفيها بلاستيدات خضراء. من أين أخذت مريم هذه الخلية على الأرجح؟',
+      options: ['من ورقة نبات', 'من جلد قطة', 'من عضلة قلب الإنسان', 'من جلد سمكة'],
+      answer: 0,
+      why: 'الجدار الخلوي والبلاستيدات الخضراء لا يوجدان إلا في الخلية النباتية، فهي خلية من ورقة نبات خضراء. أما الخيارات الأخرى فكلها خلايا حيوانية، وليس فيها جدار خلوي ولا بلاستيدات خضراء.' },
+    { type: 'mcq',
+      q: 'قال أحمد: (الخلية الحيوانية ليس فيها فجوات عصارية). ما رأيك في قوله؟',
+      options: ['قوله صحيح، فالفجوات العصارية في الخلية النباتية فقط', 'قوله غير صحيح، ففي الخلية الحيوانية فجوات عصارية صغيرة', 'قوله صحيح، لأن الخلية الحيوانية ليس لها جدار خلوي', 'قوله غير صحيح، ففي الخلية الحيوانية فجوة أكبر من فجوة الخلية النباتية'],
+      answer: 1,
+      why: 'هذا خطأ شائع. في الخليتين فجوات عصارية تخزن الماء والغذاء وبعض الفضلات، لكنها في الخلية الحيوانية صغيرة، وفي الخلية النباتية كبيرة.' },
+    { type: 'mcq',
+      q: 'خلية فيها نواة وسيتوبلازم وغشاء بلازمي وميتوكندريا وفجوات صغيرة، وليس لها جدار خلوي ولا بلاستيدات خضراء. ماذا تستنتج؟',
+      options: ['إنها خلية نباتية، لأن فيها نواة', 'إنها خلية نباتية، لأن فيها ميتوكندريا', 'لا يمكن أن نعرف نوعها، لأن فيها تراكيب مشتركة', 'إنها خلية حيوانية، لأنها بلا جدار خلوي ولا بلاستيدات خضراء'],
+      answer: 3,
+      why: 'النواة والميتوكندريا موجودتان في الخليتين، فلا تكفيان للتمييز. أما غياب الجدار الخلوي والبلاستيدات الخضراء، مع الفجوات الصغيرة، فيدل على أنها خلية حيوانية.' },
+    { type: 'order',
+      q: 'رتّب هذه التراكيب في الخلية النباتية من الخارج إلى الداخل:',
+      items: ['الجدار الخلوي', 'الغشاء البلازمي', 'السيتوبلازم', 'النواة'],
+      why: 'الجدار الخلوي يحيط بالغشاء البلازمي، والغشاء البلازمي يحيط بالخلية، والسيتوبلازم مادة هلامية تقع بين الغشاء البلازمي والنواة.' }
+  ]
+});
+
+// احتفال صغير عند النجاح: وسام + قصاصات ملونة بأشكال خلايا
+(() => {
+  const root = document.querySelector('#quiz');
+  const mo = new MutationObserver(() => {
+    const res = root.querySelector('.card[style*="center"] p.ok');
+    if (!res || root.querySelector('.medal')) return;
+    try { localStorage.setItem('cellsAR.quizPassed', 'true'); } catch (e) { /* التخزين غير متاح */ }
+    const m = document.createElement('div');
+    m.className = 'medal';
+    m.innerHTML = `<svg viewBox="0 0 120 120" aria-hidden="true">
+      <path d="M40 4h16l8 30H48zM80 4H64l-8 30h16z" fill="#6b46c1"/>
+      <circle cx="60" cy="72" r="42" fill="#fef3c7" stroke="#d97706" stroke-width="5"/>
+      <circle cx="60" cy="72" r="33" fill="#fff" stroke="#f6ad55" stroke-width="2"/>
+      <rect x="31" y="58" width="30" height="26" rx="6" fill="#9cc23a"/>
+      <rect x="35" y="62" width="22" height="18" rx="3" fill="#fff4c9" stroke="#f3a712" stroke-width="1.5"/>
+      <ellipse cx="49" cy="71" rx="6" ry="4" fill="#45aee8"/><circle cx="40" cy="71" r="3" fill="#7b4fc9"/>
+      <path d="M66 70c0-8 5-12 11-11 7 1 10 5 9 11-1 6-3 11-10 11s-10-5-10-11z" fill="#f3a712"/>
+      <path d="M68.5 70.5c0-6 4-9.5 9-8.7s7.6 4 7 8.6c-.8 4.6-2.4 8.6-8 8.6s-8-3.6-8-8.5z" fill="#fff4c9"/>
+      <circle cx="76" cy="71" r="3.4" fill="#7b4fc9"/>
+      <path d="M53 96h14" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+    </svg><b>وسام المقارِن الماهر</b>`;
+    res.parentNode.insertBefore(m, res);
+    const c = document.createElement('div'); c.className = 'confetti'; c.setAttribute('aria-hidden', 'true');
+    const cols = ['#2f9e44', '#9cc23a', '#f3a712', '#45aee8', '#7b4fc9', '#ea5a2a', '#d6246e'];
+    for (let k = 0; k < 46; k++) {
+      const i = document.createElement('i');
+      if (k % 3 === 0) i.className = 'c';
+      i.style.left = Math.random() * 100 + '%';
+      i.style.background = cols[k % cols.length];
+      i.style.animationDuration = (2.4 + Math.random() * 2.2) + 's';
+      i.style.animationDelay = (Math.random() * .8) + 's';
+      c.appendChild(i);
+    }
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5600);
+  });
+  mo.observe(root, { childList: true });
+})();
+</script>
+</body>
+</html>

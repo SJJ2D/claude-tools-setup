@@ -1,0 +1,32 @@
+/* Shared look for all lesson pages (RTL, mobile first) */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+:root{--green:#2f855a;--green2:#38a169;--greenT:#e6f4ec;--teal:#0f766e;--ink:#1a202c;--ink2:#2d3748;--mut:#4a5568;--line:#e2e8f0;--bg:#f7faf8;--amber:#d97706;--amberT:#fef3c7;--red:#c53030;--redT:#fde8e8;--blue:#2b6cb0;--blueT:#ebf4fb;--purple:#6b46c1;--purpleT:#f1edfb}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,sans-serif;direction:rtl;line-height:1.7;font-size:18px}
+a{color:var(--teal)}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:12px;padding:10px 16px}
+.badge{background:var(--green);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.top h1{font-size:19px;margin:0;font-weight:800}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card h2{margin:0 0 8px;font-size:21px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 20px;font:700 17px 'Tajawal',sans-serif;cursor:pointer;text-decoration:none;background:var(--green);color:#fff}
+.btn.alt{background:#fff;color:var(--green);border:2px solid var(--green)}
+.btn.amber{background:var(--amber)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{background:var(--amberT);border-radius:12px;padding:10px 14px;font-size:16px}
+.ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+.fb{border-radius:12px;padding:10px 14px;margin-top:10px;font-size:16px}
+.fb.ok{background:var(--greenT);color:#22543d;font-weight:500}.fb.bad{background:var(--redT);color:#742a2a;font-weight:500}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{display:block;width:100%;text-align:right;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;font:500 17px 'Tajawal',sans-serif;cursor:pointer}
+.opt:hover{border-color:var(--green2)}
+.opt.sel{border-color:var(--green);background:var(--greenT)}
+.opt.right{border-color:var(--green);background:var(--greenT)}.opt.wrong{border-color:var(--red);background:var(--redT)}
+.progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.foot{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px}
+.chip{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;margin:4px;font-weight:700;cursor:grab;user-select:none}
+.chip.sel{border-color:var(--amber);background:var(--amberT)}

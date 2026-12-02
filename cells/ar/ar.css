@@ -1,0 +1,180 @@
+/* واجهة الهدف التعليمي: الخليتان على مكتبي (WebAR) */
+:root{--plant:#2f9e44;--plantT:rgba(47,158,68,.13);--animal:#dd6b20;--animalT:rgba(221,107,32,.12)}
+.mut{color:var(--mut);font-size:15px}
+.top .wrap{flex-wrap:nowrap}
+.top h1{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer{display:none;align-items:center;gap:6px;background:var(--greenT);color:#22543d;border-radius:999px;padding:2px 10px 2px 12px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.timer.on{display:inline-flex}
+.timer.late{background:var(--amberT);color:#7b341e}
+.timer svg{width:16px;height:16px}
+
+/* بطاقة المهمة */
+.mission{border-top:6px solid var(--green)}
+.goal{display:flex;gap:12px;align-items:flex-start;background:var(--greenT);border-radius:14px;padding:12px 14px;margin:10px 0}
+.goal svg{flex:0 0 40px;width:40px;height:40px}
+.goal b{color:#22543d}
+.steps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:10px;align-items:center;font-size:17px}
+.steps li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--green);color:var(--green);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.steps li.done::before{content:'✓';background:var(--green);color:#fff}
+.timer-row{margin-top:12px}
+
+/* التبويبات */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
+.tab{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 6px;font:700 15px 'Tajawal',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink2);line-height:1.35;white-space:nowrap}
+.tab svg{width:26px;height:26px;flex:0 0 26px}
+.tab>span{text-align:start}
+.tab .cnt{font-size:13px;font-weight:500;color:var(--mut);display:block;white-space:normal}
+.tab[aria-selected=true]{border-color:var(--green);background:var(--greenT);color:#1c4532}
+.tab.all .cnt{color:var(--green)}
+
+/* العارض */
+.arline{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;font-size:15.5px;color:#22543d;background:var(--greenT);border-radius:12px;padding:8px 12px;line-height:1.5}
+.arline svg{flex:0 0 22px;width:22px;height:22px;color:var(--green);margin-top:1px}
+.viewer{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#ffffff 0%,#eef5f0 55%,#dfe9e3 100%);border:1px solid var(--line)}
+/* model-viewer يضع النقاط بإحداثيات من اليسار، لذلك نجعل اتجاهه ltr ونعيد rtl للمحتوى العربي */
+model-viewer{display:block;width:100%;height:clamp(330px,96vw,520px);--poster-color:transparent;background:transparent;direction:ltr}
+model-viewer .hs,model-viewer .info,model-viewer .arbtn{direction:rtl}
+model-viewer[hidden]{display:none}
+.vtools{position:absolute;top:10px;inset-inline:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;z-index:5}
+.vtools>*{pointer-events:auto}
+.arbtn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--green);color:#fff;font:800 16px 'Tajawal',sans-serif;padding:10px 16px 10px 18px;box-shadow:0 4px 14px rgba(47,133,90,.35);cursor:pointer;position:absolute;top:10px;right:10px;left:auto}
+.arbtn svg{width:24px;height:24px}
+.iconbtn{border:1px solid var(--line);background:rgba(255,255,255,.94);border-radius:50%;width:44px;height:44px;padding:0;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin-inline-start:auto;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.iconbtn svg{width:22px;height:22px}
+.cutnote{position:absolute;bottom:10px;inset-inline-start:10px;background:rgba(255,255,255,.9);border-radius:10px;padding:3px 10px;font-size:13px;color:var(--mut);pointer-events:none}
+
+/* نقاط التراكيب على النموذج: دبوس (رقم فوق خط قصير ونقطة على التركيب نفسه) */
+.hs{--c:#888;position:relative;width:30px;height:78px;padding:0;border:0;background:none;pointer-events:none;cursor:pointer}
+.hs .dot{pointer-events:auto;position:absolute;top:0;left:0;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:var(--c);color:#fff;font:800 15px/1 'Tajawal',sans-serif;box-shadow:0 0 0 1.5px rgba(26,32,44,.6),0 3px 8px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;transition:transform .15s;box-sizing:border-box}
+.hs::before{content:'';position:absolute;left:14px;top:29px;width:2px;height:8px;background:#1a202c}
+.hs::after{content:'';position:absolute;left:10px;top:35px;width:10px;height:10px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1.5px #1a202c;box-sizing:border-box}
+.hs.dark .dot{color:var(--ink)}
+.hs:hover .dot,.hs:focus-visible .dot{transform:scale(1.12)}
+.hs:focus-visible{outline:none}
+.hs.on .dot{transform:scale(1.2);box-shadow:0 0 0 3px var(--ink),0 3px 10px rgba(0,0,0,.35)}
+.hs.seen .dot::after{content:'✓';position:absolute;top:-6px;right:-7px;width:15px;height:15px;border-radius:50%;background:var(--green);color:#fff;font-size:10px;line-height:15px;text-align:center;border:1.5px solid #fff}
+.viewer.infoOn .cutnote{display:none}
+
+/* لوحة المعلومات داخل العارض (تظهر في الواقع المعزز أيضًا) */
+.info{position:absolute;bottom:8px;inset-inline:8px;background:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:8px 12px 10px;display:none;z-index:30;border-inline-start:8px solid var(--c,#888)}
+.info.on{display:block;animation:pop .18s ease-out}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.info h3{margin:0;font-size:17px;padding-inline-end:26px;display:flex;align-items:center;gap:8px}
+.info h3 .num{width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 1.5px rgba(26,32,44,.5)}
+.info h3 .num.dark{color:var(--ink)}
+.info p{margin:2px 0 0;font-size:15.5px;line-height:1.55}
+.info .x{position:absolute;top:6px;inset-inline-end:6px;border:0;background:transparent;font-size:22px;line-height:1;cursor:pointer;color:var(--mut);padding:4px 8px}
+
+/* شريط التحميل */
+.loadbar{position:absolute;top:0;inset-inline:0;height:4px;background:transparent}
+.loadbar i{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+.loadbar.hide{opacity:0;transition:opacity .4s .3s}
+
+/* مفتاح الألوان */
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.lg{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px 3px 4px;font:700 15px 'Tajawal',sans-serif;color:var(--ink2);cursor:pointer}
+.lg .num{width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 1.5px rgba(26,32,44,.45)}
+.lg .num.dark{color:var(--ink)}
+.lg.seen{border-color:var(--green2)}
+.lg.on{border-color:var(--ink);background:#f7fafc}
+.explore-msg{margin-top:10px}
+
+/* تعليمات الواقع المعزز */
+details.how{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#fbfdfc}
+details.how summary{cursor:pointer;padding:10px 14px;font-weight:800;list-style:none;display:flex;align-items:center;gap:8px}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary::after{content:'+';margin-inline-start:auto;font-size:22px;color:var(--green)}
+details.how[open] summary::after{content:'−'}
+details.how .in{padding:0 14px 12px}
+.howsteps{margin:0;padding-inline-start:22px}
+.howsteps li{margin:3px 0}
+.desk{display:none;gap:14px;align-items:center;margin-top:10px;background:var(--blueT);border-radius:14px;padding:12px}
+.desk.on{display:flex}
+.desk canvas,.desk img{flex:0 0 auto;width:112px;height:112px;background:#fff;border-radius:10px;padding:6px}
+.desk p{margin:0;font-size:15px}
+
+/* شكل فن */
+.pool{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:52px;padding:8px;border:2px dashed var(--line);border-radius:14px;background:#fbfdfc;margin:10px 0}
+.pool:empty::after{content:'وضعت كل البطاقات.';color:var(--mut);font-size:15px;align-self:center}
+.pool .chip{font-size:15.5px;padding:5px 13px;margin:3px}
+.chip{touch-action:none;line-height:1.4;transition:transform .12s,background .2s}
+.chip.sel{transform:translateY(-2px);box-shadow:0 4px 10px rgba(217,119,6,.25)}
+.chip.good{border-color:var(--green);background:#fff;cursor:default;color:#1c4532}
+.chip.good::before{content:'✓ ';color:var(--green)}
+.chip.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-60%) scale(1.06);box-shadow:0 8px 20px rgba(0,0,0,.25);margin:0}
+.venn{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto;margin:8px 0 4px}
+.vbg{grid-column:1;border-radius:50%;pointer-events:none}
+.vbg.p{grid-row:1/3;background:var(--plantT);border:3px solid var(--plant)}
+.vbg.a{grid-row:2/4;background:var(--animalT);border:3px solid var(--animal)}
+.zone{grid-column:1;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;cursor:pointer;border-radius:30px;transition:background .15s;min-height:96px}
+.zone[data-zone=plant]{grid-row:1;padding:26px 12% 6px}
+.zone[data-zone=both]{grid-row:2;padding:12px 6% 34px;min-height:130px}
+.zone[data-zone=animal]{grid-row:3;padding:30px 12% 30px}
+.zone.target .zt{animation:glow 1.2s ease-in-out infinite}
+.zone.drop .zt{box-shadow:0 0 0 3px #fff,0 0 0 7px var(--amber);transform:scale(1.08)}
+@keyframes glow{0%,100%{box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(217,119,6,.35)}50%{box-shadow:0 0 0 3px #fff,0 0 0 8px rgba(217,119,6,.9)}}
+.zt{transition:transform .12s}
+.zt{font-weight:800;font-size:16px;border-radius:999px;padding:2px 14px;margin-bottom:4px;display:inline-flex;align-items:center;gap:6px;color:#fff;white-space:nowrap}
+.zone[data-zone=plant] .zt{background:var(--plant)}
+.zone[data-zone=animal] .zt{background:var(--animal)}
+.zone[data-zone=both] .zt{background:linear-gradient(90deg,var(--animal),var(--plant))}
+.zc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0}
+.zc .chip{font-size:14.5px;padding:3px 10px;margin:2px}
+.vstat{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.vstat .progress{flex:1;min-width:140px}
+
+/* جدول المقارنة */
+.cmp{display:grid;gap:14px;margin-top:10px}
+.col h3{margin:0 0 6px;font-size:18px;display:flex;align-items:center;gap:8px}
+.col h3 .dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.col.sim h3 .dot{background:linear-gradient(90deg,var(--animal),var(--plant))}
+.col.dif h3 .dot{background:var(--purple)}
+.line{margin-bottom:10px}
+.line label{display:flex;gap:8px;align-items:flex-start}
+.line .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--line);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:8px}
+.line.good .n{background:var(--green);color:#fff}
+.line.badl .n{background:var(--red);color:#fff}
+.line textarea{flex:1;min-width:0;resize:vertical;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font:500 17px 'Tajawal',sans-serif;line-height:1.5;background:#fff}
+.line textarea:focus{outline:none;border-color:var(--green2)}
+.line.good textarea{border-color:var(--green)}
+.line.badl textarea{border-color:#f2a5a5}
+.line .lfb{font-size:15px;margin:4px 34px 0 0;line-height:1.5}
+.line.good .lfb{color:#22543d}.line.badl .lfb{color:#742a2a}
+.bank{margin-top:10px}
+.bank .chip{cursor:default;font-size:15px;padding:3px 12px}
+.success{border:2px solid var(--green);background:var(--greenT);border-radius:16px;padding:14px 16px;margin-top:12px;display:none}
+.success.on{display:block;animation:pop .25s ease-out}
+.success h3{margin:0 0 4px;color:#22543d}
+
+/* التحدي */
+.challenge{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-top:6px solid var(--purple)}
+.challenge svg{width:64px;height:64px;flex:0 0 64px}
+.challenge .t{flex:1;min-width:200px}
+.challenge h2{margin:0}
+.challenge p{margin:4px 0 0}
+
+@media (min-width:720px){
+  model-viewer{height:480px}
+  .venn{grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto;min-height:300px}
+  .vbg.p{grid-row:1;grid-column:1/3}
+  .vbg.a{grid-row:1;grid-column:2/4}
+  .zone{grid-row:1 !important;min-height:300px;justify-content:center}
+  .zone[data-zone=plant]{grid-column:1;padding:20px 22px 20px 8px}
+  .zone[data-zone=both]{grid-column:2;padding:20px 6px}
+  .zone[data-zone=animal]{grid-column:3;padding:20px 8px 20px 22px}
+  .cmp{grid-template-columns:1fr 1fr}
+}
+@media (max-width:430px){
+  body.timing .top h1{font-size:17px}
+  .timer svg{display:none}
+  .timer{padding:2px 10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
+/* رسالة عائمة تظهر قرب الإصبع بعد كل تصنيف */
+.toast{position:fixed;left:50%;bottom:16px;transform:translate(-50%,20px);width:min(560px,calc(100% - 32px));z-index:60;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast .fb{margin:0;box-shadow:0 8px 24px rgba(0,0,0,.18)}

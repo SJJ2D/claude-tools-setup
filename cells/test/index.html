@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الاختبار التشخيصي · الخلية النباتية والخلية الحيوانية</title>
+<meta name="description" content="اختبار تشخيصي من 20 سؤالًا يحدد مسار التعلم المناسب للتلميذ قبل درس الخلية النباتية والخلية الحيوانية.">
+<meta name="theme-color" content="#2f855a">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* module-local styles: diagnostic pre-test */
+.mut{color:var(--mut);font-size:15px}
+.screen{animation:fadeUp .28s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}.ring .val{transition:none!important}}
+.top h1{font-size:18px;line-height:1.35}
+.btn{min-height:48px}
+.btn.sm{padding:8px 14px;font-size:15px;min-height:40px}
+.btn.ghost{background:transparent;color:var(--mut);border:2px solid var(--line)}
+.btn:focus-visible,.opt:focus-visible,.navq:focus-visible,input:focus-visible{outline:3px solid #f6ad55;outline-offset:2px}
+
+/* intro */
+.hero{display:block;width:100%;max-width:420px;height:auto;margin:0 auto 6px}
+.facts{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.facts li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:8px 12px;font-size:16.5px}
+.facts b.n{flex:none;min-width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--greenT);color:var(--green);font-weight:800}
+.lanes{display:grid;gap:8px;margin-top:10px}
+.lane{display:flex;align-items:center;gap:10px;border-radius:12px;padding:8px 12px;font-size:16px;border:2px solid transparent}
+.lane .ic{flex:none;width:38px;height:38px}
+.lane b{display:block;font-size:16px}
+.lane small{display:block;color:var(--mut);font-size:14px}
+.c-low{background:var(--amberT)}.c-mid{background:var(--blueT)}.c-high{background:var(--purpleT)}
+.field{display:grid;gap:6px;margin-top:6px}
+.field label{font-weight:700}
+.field input{font:500 18px 'Tajawal',sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:12px;width:100%;max-width:320px;background:#fff;color:var(--ink)}
+.field input:focus{border-color:var(--green2)}
+
+/* question */
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.qhead .ic{flex:none;width:52px;height:52px;background:var(--bg);border-radius:14px;padding:5px}
+.qhead .meta{min-width:0}
+.qhead .num{font-weight:800;color:var(--green);font-size:15px}
+.skillchip{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:13.5px;color:var(--mut)}
+.qtext{font-size:21px;line-height:1.6;margin:6px 0 4px}
+.qtext b{color:var(--red);text-decoration:underline;text-underline-offset:5px}
+.opt{display:flex;align-items:center;gap:10px;min-height:54px;line-height:1.5;color:var(--ink)}
+.opt .let{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);font-weight:800;font-size:15px;color:var(--mut)}
+.opt.sel .let{background:var(--green);border-color:var(--green);color:#fff}
+.qnav{display:flex;gap:10px;justify-content:space-between;margin-top:14px}
+.qnav .btn{flex:1;max-width:240px}
+.navgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.navq{width:36px;height:36px;border-radius:10px;border:2px solid var(--line);background:#fff;font:700 15px 'Tajawal',sans-serif;color:var(--mut);cursor:pointer;padding:0}
+.navq.done{background:var(--greenT);border-color:#9ae6b4;color:#22543d}
+.navq.cur{border-color:var(--green);box-shadow:0 0 0 2px var(--green) inset}
+.navq.miss{background:var(--redT);border-color:#feb2b2;color:var(--red)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-left:5px;border:2px solid var(--line)}
+.legend i.d{background:var(--greenT);border-color:#9ae6b4}
+
+/* result */
+.scoreBox{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;text-align:center}
+.ring{width:150px;height:150px;flex:none}
+.ring .val{transition:stroke-dashoffset 1s ease}
+.scoreTxt{min-width:180px}
+.scoreTxt .big{font-size:22px;font-weight:800;margin:0}
+.scale{margin:40px 4px 4px}
+.scale .bar{position:relative;display:flex;height:14px;border-radius:99px;overflow:visible}
+.scale .seg{height:100%}
+.scale .seg.low{background:#f6ad55;border-radius:0 99px 99px 0}
+.scale .seg.mid{background:#63b3ed}
+.scale .seg.high{background:#9f7aea;border-radius:99px 0 0 99px}
+.scale .mark{position:absolute;top:-7px;width:4px;height:28px;background:var(--ink);border-radius:2px;transform:translateX(50%)}
+.scale .mark span{position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:0 8px;font-size:13px;font-weight:700;white-space:nowrap}
+.scale .ticks{display:flex;font-size:13px;color:var(--mut);margin-top:10px}
+.scale .ticks span{text-align:center}
+.sk{width:100%;border-collapse:separate;border-spacing:0;font-size:15.5px;margin-top:6px}
+.sk th{background:var(--bg);color:var(--mut);font-weight:700;text-align:right;padding:8px;font-size:14px}
+.sk td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:middle}
+.sk tr.grp td{background:#fbfdfc;font-weight:800;color:var(--teal);font-size:15px;padding-top:10px}
+.sk .code{display:inline-block;min-width:34px;font-weight:800;color:var(--green)}
+.sk .qs{display:block;font-size:13px;color:var(--mut)}
+.sk td.n{white-space:nowrap;text-align:center;font-weight:800}
+.sk th.n{text-align:center}
+.st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13.5px;font-weight:700;white-space:nowrap}
+.st.g{background:var(--greenT);color:#22543d}.st.a{background:var(--amberT);color:#92400e}.st.r{background:var(--redT);color:#9b2c2c}
+.mini{display:block;height:6px;border-radius:9px;background:var(--line);margin-top:4px;overflow:hidden}
+.mini i{display:block;height:100%;border-radius:9px}
+.decide{border-width:2px}
+.decide .why{font-size:18px;font-weight:500;margin:6px 0 10px}
+.paths{display:grid;gap:10px}
+.path{position:relative;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:14px 12px 12px;background:#fff}
+.path .ic{flex:none;width:54px;height:54px}
+.path .txt{flex:1;min-width:0}
+.path .txt b{display:block;font-size:17px;line-height:1.4}
+.path .txt small{display:block;color:var(--mut);font-size:14px;line-height:1.5}
+.path .go{flex:1 1 100%;text-align:center}
+.path.rec{order:-1;margin-top:6px}
+.path .txt .tt{display:block;font-weight:700;color:var(--ink2);font-size:15.5px}
+.path.rec{box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.path.rec.low{border-color:var(--amber);background:var(--amberT)}
+.path.rec.mid{border-color:var(--blue);background:var(--blueT)}
+.path.rec.high{border-color:var(--purple);background:var(--purpleT)}
+.path .ribbon{position:absolute;top:-12px;right:14px;color:#fff;border-radius:999px;padding:0 12px;font-size:13px;font-weight:800}
+.ribbon.low{background:var(--amber)}.ribbon.mid{background:var(--blue)}.ribbon.high{background:var(--purple)}
+.btn.low{background:var(--amber)}.btn.mid{background:var(--blue)}.btn.high{background:var(--purple)}
+.path:not(.rec){opacity:.92}
+.path:not(.rec) .go{background:#fff;color:var(--mut);border:2px solid var(--line);padding:6px 12px;font-size:15px;min-height:40px}
+
+/* review */
+.rv{border-right:5px solid var(--line)}
+.rv.right{border-right-color:var(--green)}.rv.wrong{border-right-color:var(--red)}.rv.skip{border-right-color:var(--amber)}
+.rv h3{font-size:18px;margin:2px 0 8px;line-height:1.55}
+.rv .line{font-size:16px;margin:4px 0}
+.rv .exp{background:var(--blueT);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:15.5px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs .btn[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+
+@media (min-width:700px){
+  .paths{grid-template-columns:1fr 1fr 1fr}
+  .path{flex-direction:column;flex-wrap:nowrap;text-align:center;align-items:center;padding:20px 12px 14px}
+  .path .go{margin-top:auto;flex:none;width:100%}
+  .path.rec{order:0;margin-top:0}
+  .path .txt{flex:none}
+  .ring{width:170px;height:170px}
+}
+@media (max-width:420px){
+  .wrap{padding:12px}
+  .card{padding:15px}
+  .qtext{font-size:19.5px}
+  .sk{font-size:14.5px}
+  .sk td,.sk th{padding:7px 5px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="badge">قبل الدرس</span><h1>الاختبار التشخيصي</h1></div></header>
+<main class="wrap" id="app" tabindex="-1" aria-live="polite"></main>
+<footer class="foot">درس الخلية النباتية والخلية الحيوانية · العلوم الصف السادس</footer>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- drawn icons (inline SVG, made for this page) ---------- */
+const ICON = {
+  m1: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c11 0 20 8 20 19 0 12-9 21-20 21S4 36 4 24 13 4 24 4z" fill="#c6f6d5" stroke="#2f855a" stroke-width="2.4"/><circle cx="20" cy="21" r="7.5" fill="#9ae6b4" stroke="#276749" stroke-width="2"/><circle cx="20" cy="21" r="2.6" fill="#276749"/><ellipse cx="33" cy="32" rx="5" ry="2.3" fill="#f6ad55" transform="rotate(-25 33 32)"/><circle cx="32" cy="14" r="2.2" fill="#68d391"/><circle cx="14" cy="34" r="1.8" fill="#68d391"/></svg>`,
+  m2: `<svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2b6cb0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="39" width="30" height="5" rx="2" fill="#bee3f8"/><path d="M31 39V31c0-6 5-8 5-15" fill="none"/><path d="M13 30h22" stroke-width="3.2"/><g transform="rotate(-22 20 15)"><rect x="16" y="6" width="8" height="18" rx="2" fill="#bee3f8"/><rect x="15" y="3" width="10" height="4" rx="1.5" fill="#2b6cb0"/></g><path d="M25 15h10" fill="none"/><path d="M22 25v3" fill="none"/></g></svg>`,
+  m3: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="37" cy="24" r="8" fill="#fefcbf" stroke="#b7791f" stroke-width="2.2"/><circle cx="37" cy="24" r="2.6" fill="#b7791f"/><g fill="#fed7aa" stroke="#c05621" stroke-width="2"><circle cx="9" cy="16" r="6"/><circle cx="21" cy="16" r="6"/><circle cx="9" cy="30" r="6"/><circle cx="21" cy="30" r="6"/></g><g fill="#c05621"><circle cx="9" cy="16" r="1.8"/><circle cx="21" cy="16" r="1.8"/><circle cx="9" cy="30" r="1.8"/><circle cx="21" cy="30" r="1.8"/></g></svg>`,
+  m4: `<svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#6b46c1" stroke-width="2" fill="#e9d8fd"><circle cx="41" cy="38" r="3.4"/><rect x="29" y="30" width="8" height="11" rx="2"/><rect x="17" y="21" width="9" height="20" rx="2"/><rect x="5" y="9" width="9" height="32" rx="2"/></g><path d="M6 45h37" stroke="#6b46c1" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+  m5: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="36" cy="12" r="6" fill="#fbd38d" stroke="#d97706" stroke-width="2"/><path d="M36 1.5v3M36 19.5v3M25.5 12h3M43.5 12h3M28.6 4.6l2 2M41.4 17.4l2 2M43.4 4.6l-2 2" stroke="#d97706" stroke-width="2" stroke-linecap="round"/><path d="M7 41C7 25 17 17 32 19c0 14-9 24-25 22z" fill="#9ae6b4" stroke="#2f855a" stroke-width="2.2"/><path d="M7 41L25 26M15 34l1-7M19 30l6 1" stroke="#2f855a" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  low: `<svg viewBox="0 0 56 56" aria-hidden="true"><rect x="5" y="16" width="46" height="26" rx="13" fill="#fbd38d" stroke="#b45309" stroke-width="2.4"/><path d="M17 23v12M11 29h12" stroke="#7c2d12" stroke-width="3.2" stroke-linecap="round"/><circle cx="37" cy="25" r="3" fill="#c53030"/><circle cx="43" cy="31" r="3" fill="#2f855a"/><path d="M28 6l2.2 4.6 5 .7-3.6 3.5.8 5-4.4-2.4-4.4 2.4.8-5-3.6-3.5 5-.7z" fill="#f6e05e" stroke="#b7791f" stroke-width="1.3" transform="translate(0 -3) scale(1)"/></svg>`,
+  mid: `<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="20" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2.4"/><ellipse cx="28" cy="28" rx="9" ry="20" fill="none" stroke="#2b6cb0" stroke-width="1.8"/><path d="M8 28h40M11 18h34M11 38h34" stroke="#2b6cb0" stroke-width="1.6"/><ellipse cx="28" cy="29" rx="26" ry="8" fill="none" stroke="#2c5282" stroke-width="2.4" stroke-dasharray="5 3"/><path d="M51 26l3 4-5 1" fill="none" stroke="#2c5282" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  high: `<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 20L28 7l22 13z" fill="#d6bcfa" stroke="#553c9a" stroke-width="2.4" stroke-linejoin="round"/><rect x="8" y="20" width="40" height="4" fill="#b794f4" stroke="#553c9a" stroke-width="2"/><g fill="#e9d8fd" stroke="#553c9a" stroke-width="2"><rect x="11" y="25" width="6" height="17"/><rect x="25" y="25" width="6" height="17"/><rect x="39" y="25" width="6" height="17"/></g><rect x="6" y="42" width="44" height="6" rx="1.5" fill="#b794f4" stroke="#553c9a" stroke-width="2"/><circle cx="28" cy="15" r="2.6" fill="#553c9a"/></svg>`
+};
+
+/* ---------- content (spec section 4: same order, easy to hard; first option is the right one) ---------- */
+const QS = [
+  {s:'1.1', q:'الوحدة الأساسية في بناء جميع المخلوقات الحية هي:', o:['الخلية','النسيج','العضو','الجهاز'], why:'الخلية هي وحدة البناء الأساسية. أما النسيج والعضو والجهاز فكلها تتكون من خلايا.'},
+  {s:'1.1', q:'أيّ العبارات الآتية صحيحة؟', o:['الخلية أصغر جزء في المخلوق الحي يستطيع القيام بعمليات الحياة','توجد الخلايا في أجسام النباتات وحدها دون الحيوانات','نستطيع أن نرى معظم الخلايا بالعين المجردة بسهولة','الخلية جزء من المخلوق الحي لا يقوم بأي وظيفة'], why:'الخلية أصغر جزء حي يقوم بعمليات الحياة، وهي موجودة في النبات والحيوان، ومعظمها لا يُرى إلا بالمجهر.'},
+  {s:'1.2', q:'من أفكار النظرية الخلوية أنّ:', o:['جميع المخلوقات الحية تتكون من خلية أو أكثر','الحيوانات وحدها تتكون من خلايا','الخلايا لا تحتاج إلى غذاء','المخلوق الحي يتكون من خلية واحدة دائمًا'], why:'تقول النظرية الخلوية إن كل مخلوق حي يتكون من خلية واحدة أو أكثر، سواء أكان نباتًا أم حيوانًا.'},
+  {s:'1.2', q:'تنص إحدى أفكار النظرية الخلوية على أنّ الخلية هي الوحدة الأساسية لـ:', o:['التركيب والوظيفة في جميع المخلوقات الحية','التركيب في النباتات دون الحيوانات','الوظيفة في الحيوانات دون النباتات','التركيب في الأشياء الحية وغير الحية'], why:'الخلية هي الوحدة الأساسية لتركيب المخلوق الحي ولوظائفه، في النبات والحيوان معًا. والأشياء غير الحية لا تتكون من خلايا.'},
+  {s:'1.2', q:'جُرح إصبع أحمد، وبعد أيام التأم الجرح ونمت مكانه خلايا جلد جديدة. من أين جاءت هذه الخلايا بحسب النظرية الخلوية؟', o:['من خلايا الجلد الحية المجاورة للجرح','من الهواء الذي لامس الجرح','من الماء الذي غُسل به الجرح','من الدواء الذي وُضع على الجرح'], why:'تنتج الخلايا الجديدة من خلايا حية سابقة لها، فخلايا الجلد الحية حول الجرح انقسمت وكوّنت خلايا جديدة.'},
+  {s:'2.1', q:'الأداة التي ساعدت العلماء على اكتشاف الخلايا هي:', o:['المجهر','الميزان','المقياس الحراري','البوصلة'], why:'المجهر يكبّر الأشياء الصغيرة جدًا، وبه رأى العلماء الخلايا.'},
+  {s:'2.1', q:'نستعمل المجهر لدراسة الخلايا لأنّ:', o:['معظم الخلايا صغيرة جدًا لا تُرى بالعين المجردة','الخلايا تتحرك بسرعة فلا تلحقها العين','الخلايا ملونة دائمًا فيسهل تمييزها','الخلايا لا توجد إلا داخل الماء'], why:'معظم الخلايا صغيرة جدًا، فلا نراها إلا بعد تكبيرها بالمجهر.'},
+  {s:'3.1', q:'المخلوق المتعدد الخلايا هو مخلوق:', o:['يتكون جسمه من أكثر من خلية','يتكون جسمه من خلية واحدة','لا يحتاج جسمه إلى غذاء','يعيش في الماء فقط'], why:'المخلوق المتعدد الخلايا يتكون جسمه من أكثر من خلية، مثل الإنسان والنخلة.'},
+  {s:'3.1', q:'أيّ المخلوقات الآتية وحيد الخلية؟', o:['البكتيريا','الإنسان','النخلة','القطة'], why:'جسم البكتيريا خلية واحدة، أما الإنسان والنخلة والقطة فأجسامها من خلايا كثيرة.'},
+  {s:'3.1', q:'البراميسيوم مخلوق يعيش في الماء ويتكون من خلية واحدة؛ لذلك فإن خليته:', o:['تقوم بجميع أنشطة الحياة','تقوم بوظيفة واحدة فقط','تعيش داخل خلايا مخلوق آخر','لا تقوم بأي نشاط'], why:'خلية البراميسيوم هي المخلوق كله، فهي وحدها تتغذى وتتحرك وتقوم بكل ما يلزمه ليبقى حيًّا.'},
+  {s:'4.1', q:'مجموعة من الخلايا المتشابهة تعمل معًا لتؤدي الوظيفة نفسها تُسمّى:', o:['النسيج','العضو','الجهاز','الخلية'], why:'الخلايا المتشابهة التي تعمل معًا تكوّن نسيجًا، والأنسجة معًا تكوّن العضو.'},
+  {s:'4.1', q:'القلب في جسم الإنسان مثال على:', o:['العضو','الخلية','النسيج','المخلوق الحي'], why:'القلب عضو، لأنه يتكون من عدة أنسجة تعمل معًا لأداء عمل واحد.'},
+  {s:'4.2', q:'الترتيب الصحيح لمستويات التنظيم من الأصغر إلى الأكبر هو:', o:['خلية ← نسيج ← عضو ← جهاز ← مخلوق حي','نسيج ← خلية ← عضو ← جهاز ← مخلوق حي','خلية ← عضو ← نسيج ← جهاز ← مخلوق حي','عضو ← نسيج ← خلية ← جهاز ← مخلوق حي'], why:'نبدأ بالأصغر: الخلية، ثم النسيج، ثم العضو، ثم الجهاز، وأخيرًا المخلوق الحي.'},
+  {s:'4.2', q:'القلب والأوعية الدموية والدم تعمل معًا لنقل الأكسجين والغذاء في الجسم؛ لذلك تُشكّل معًا:', o:['جهازًا حيويًّا','نسيجًا','خلية','عضوًا'], why:'عندما تعمل عدة أعضاء وأجزاء معًا لأداء عمل كبير فإنها تكوّن جهازًا، وهذا هو جهاز الدوران.'},
+  {s:'4.2', q:'الخلية العضلية ← النسيج العضلي ← ؟ ← الجهاز الهضمي. ما المستوى الناقص؟', o:['المعدة','الخلية العصبية','جسم الإنسان','النسيج الضام'], why:'بعد النسيج يأتي العضو، والمعدة عضو فيه نسيج عضلي يحرك الطعام، وهي جزء من الجهاز الهضمي.'},
+  {s:'5.1', q:'تصنع النباتات غذاءها بعملية تُسمّى:', o:['البناء الضوئي','الهضم','التكاثر','الانقسام'], why:'البناء الضوئي هو العملية التي يصنع بها النبات غذاءه مستعملًا ضوء الشمس.'},
+  {s:'5.1', q:'يحتاج النبات لصنع غذائه إلى:', o:['ضوء الشمس والماء وثاني أكسيد الكربون','التربة وحدها','الظلام والأكسجين','سكر جاهز من الحيوانات'], why:'يصنع النبات غذاءه من الماء وثاني أكسيد الكربون، مستعملًا طاقة ضوء الشمس.'},
+  {s:'5.1', q:'وضع أحمد نبتة في خزانة مظلمة أسبوعين وكان يسقيها بانتظام، فضعفت واصفرّت أوراقها. ما التفسير الأرجح؟', o:['لم تستطع صنع غذائها لغياب ضوء الشمس','لم تحصل على ماء كافٍ','لم تجد في التربة غذاءً جاهزًا','لا تحتاج النباتات إلى الضوء'], why:'الماء كان متوفرًا، لكن النبات يحتاج إلى ضوء الشمس ليصنع غذاءه بالبناء الضوئي، وفي الظلام لا يستطيع ذلك.'},
+  {s:'5.2', q:'تحصل الحيوانات على غذائها عن طريق:', o:['أكل نباتات أو حيوانات أخرى','صنعه من ضوء الشمس والماء','امتصاصه من الهواء مباشرة','صنعه من التربة والماء'], why:'الحيوان لا يصنع غذاءه بنفسه، بل يأكل نباتات أو حيوانات أخرى.'},
+  {s:'5.2', q:'يُصنَّف الأرنب مستهلكًا لا منتجًا لأنه:', o:['يحصل على الطاقة من أكل النباتات','يصنع غذاءه بنفسه','يعيش في الجحور','يحتاج إلى الأكسجين'], why:'المنتج يصنع غذاءه بنفسه. أما الأرنب فيأكل النباتات ليحصل على الطاقة، لذلك هو مستهلك.'}
+];
+
+/* spec section 3: main skills and sub-skills (pupil-facing wording in first person) */
+const MAIN = [
+  {id:'m1', t:'م1 الخلية وحدة بناء المخلوق الحي'},
+  {id:'m2', t:'م2 أدوات دراسة الخلية'},
+  {id:'m3', t:'م3 تنوع المخلوقات بحسب عدد خلاياها'},
+  {id:'m4', t:'م4 مستويات التنظيم في المخلوق الحي'},
+  {id:'m5', t:'م5 التغذية في النبات والحيوان'}
+];
+const SKILLS = [
+  {id:'1.1', m:'m1', t:'أعرّف الخلية بأنها الوحدة الأساسية لبناء المخلوقات الحية'},
+  {id:'1.2', m:'m1', t:'أذكر أفكار النظرية الخلوية'},
+  {id:'2.1', m:'m2', t:'أحدد دور المجهر في الكشف عن الخلايا'},
+  {id:'3.1', m:'m3', t:'أميّز بين المخلوق الوحيد الخلية والمخلوق المتعدد الخلايا'},
+  {id:'4.1', m:'m4', t:'أعرّف النسيج والعضو'},
+  {id:'4.2', m:'m4', t:'أرتب مستويات التنظيم من الخلية إلى المخلوق الحي'},
+  {id:'5.1', m:'m5', t:'أوضح أن النبات يصنع غذاءه بعملية البناء الضوئي'},
+  {id:'5.2', m:'m5', t:'أوضح أن الحيوان يحصل على غذائه من مخلوقات أخرى'}
+];
+const skillOf = id => SKILLS.find(k => k.id === id);
+const mainOf = id => MAIN.find(m => m.id === skillOf(id).m);
+
+/* spec section 5: adaptive paths */
+const PATHS = {
+  low: {n:'المسار الأول (منخفض)', range:'أقل من 25', kind:'علاجي', title:'مغامرة المجهر', desc:'لعبة من أربع مراحل: المجهر، والخلية، والنظرية الخلوية، وفرز المخلوقات.', href:'../low/', go:'ابدأ المسار الأول'},
+  mid: {n:'المسار الثاني (متوسط)', range:'من 25 إلى 75', kind:'علاجي', title:'رحلة 360: من الورقة إلى الخلية', desc:'جولة 360 بين محطات: مستويات التنظيم، ومصنع الغذاء، ومن يأكل ماذا؟', href:'../mid/', go:'ابدأ المسار الثاني'},
+  high:{n:'المسار الثالث (مرتفع، إثرائي)', range:'أكثر من 75', kind:'إثرائي', title:'متحف الخلايا المتخصصة', desc:'قاعة متحف فيها ست خلايا متخصصة، تطابق فيها شكل كل خلية بوظيفتها.', href:'../high/', go:'ابدأ المسار الثالث'}
+};
+const pathFor = score => score < 25 ? 'low' : (score <= 75 ? 'mid' : 'high');
+const whyFor = (p, score) => ({
+  low: `نتيجتك ${score} من 100، لذلك سنبدأ معًا من الأساس في لعبة (مغامرة المجهر) لتكتشف الخلية والمجهر والمخلوقات الوحيدة الخلية والمتعددة الخلايا، ثم تنتقل بعدها إلى (رحلة 360) لتستكمل مستويات التنظيم والتغذية.`,
+  mid: `نتيجتك ${score} من 100، وهي بداية جيدة، وفي (رحلة 360) ستقوّي ما تحتاجه قبل الدرس: مستويات التنظيم، وكيف يحصل النبات والحيوان على الغذاء.`,
+  high:`نتيجتك ${score} من 100، وهذا يعني أن معرفتك السابقة قوية، لذلك ستنطلق إلى (متحف الخلايا المتخصصة) لتتحدّى نفسك بمهمات أعمق.`
+})[p];
+
+const LET = ['أ','ب','ج','د'];
+const KEY = 'cellsLesson.pretest';
+const N = QS.length, PER = 100 / N;
+
+/* ---------- state (lives only in this page) ---------- */
+const S = {name:'', order:[], ans:[], i:0, result:null, filter:'wrong'};
+const app = document.getElementById('app');
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip = t => t.replace(/<[^>]+>/g, '');
+const shuffle = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+const store = {
+  get(){ try { const v = localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+  set(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); if (v.name) localStorage.setItem('cellsLesson.name', v.name); } catch (e) {} }
+};
+
+function show(html, focusSel){
+  app.innerHTML = `<div class="screen">${html}</div>`;
+  window.scrollTo(0, 0);
+  const f = focusSel && app.querySelector(focusSel);
+  if (f) { f.setAttribute('tabindex','-1'); f.focus({preventScroll:true}); }
+}
+
+/* ---------- 1) intro ---------- */
+function intro(){
+  const prev = store.get();
+  const prevHtml = prev && PATHS[prev.path] ? `<div class="card note" style="border:0">
+      <b>${prev.name ? 'مرحبًا بعودتك يا ' + esc(prev.name) + '!' : 'مرحبًا بعودتك!'}</b>
+      آخر نتيجة لك في هذا الاختبار: <b>${prev.score} من 100</b>، ومسارك المقترح: ${PATHS[prev.path].n}.
+      <div class="row" style="margin-top:8px"><a class="btn sm ${prev.path}" href="${PATHS[prev.path].href}">أكمل مساري</a></div>
+    </div>` : '';
+  show(`${prevHtml}
+  <div class="card">
+    <svg class="hero" viewBox="0 0 340 170" role="img" aria-label="رسم لخلية تحت عدسة مكبرة ولافتة بثلاثة مسارات">
+      <rect x="0" y="0" width="340" height="170" rx="18" fill="#f0f9f4"/>
+      <circle cx="58" cy="34" r="16" fill="#fefcbf"/><circle cx="300" cy="140" r="22" fill="#e6f4ec"/>
+      <path d="M120 30c38 0 66 24 64 58-2 36-30 58-66 56-35-2-60-24-58-58 2-32 26-56 60-56z" fill="#c6f6d5" stroke="#2f855a" stroke-width="3"/>
+      <circle cx="112" cy="82" r="20" fill="#9ae6b4" stroke="#276749" stroke-width="2.5"/>
+      <circle cx="106" cy="78" r="6" fill="#276749"/>
+      <ellipse cx="150" cy="114" rx="13" ry="6" fill="#f6ad55" stroke="#c05621" stroke-width="1.6" transform="rotate(-22 150 114)"/>
+      <ellipse cx="78" cy="120" rx="10" ry="5" fill="#f6ad55" stroke="#c05621" stroke-width="1.6" transform="rotate(18 78 120)"/>
+      <circle cx="152" cy="62" r="9" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.6"/>
+      <circle cx="82" cy="52" r="4" fill="#68d391"/><circle cx="138" cy="138" r="3.5" fill="#68d391"/><circle cx="170" cy="92" r="3" fill="#68d391"/>
+      <g transform="rotate(-35 196 120)"><rect x="190" y="112" width="12" height="44" rx="6" fill="#4a5568"/></g>
+      <circle cx="170" cy="92" r="34" fill="rgba(255,255,255,.35)" stroke="#2d3748" stroke-width="6"/>
+      <text x="170" y="104" text-anchor="middle" font-family="Tajawal,sans-serif" font-size="34" font-weight="800" fill="#2d3748">؟</text>
+      <rect x="262" y="38" width="7" height="122" rx="3" fill="#8b5e34"/>
+      <path d="M266 44h48l10 10-10 10h-48z" fill="#d97706"/><text x="292" y="60" text-anchor="middle" font-family="Tajawal,sans-serif" font-size="15" font-weight="800" fill="#fff">1</text>
+      <path d="M266 74h-48l-10 10 10 10h48z" fill="#2b6cb0"/><text x="240" y="90" text-anchor="middle" font-family="Tajawal,sans-serif" font-size="15" font-weight="800" fill="#fff">2</text>
+      <path d="M266 104h48l10 10-10 10h-48z" fill="#6b46c1"/><text x="292" y="120" text-anchor="middle" font-family="Tajawal,sans-serif" font-size="15" font-weight="800" fill="#fff">3</text>
+      <ellipse cx="266" cy="160" rx="26" ry="5" fill="#cfe7d9"/>
+    </svg>
+    <h2 id="t">ماذا أعرف قبل الدرس؟</h2>
+    <p style="margin:0">قبل أن نتعلم عن الخلية النباتية والخلية الحيوانية، نريد أن نعرف ما تعرفه الآن عن الخلية والمخلوقات الحية. أجب بصدق كما تعرف، فالنتيجة هي التي تختار لك طريق التعلم الأنسب.</p>
+    <ul class="facts">
+      <li><b class="n">20</b><span>سؤالًا من نوع الاختيار من متعدد، تبدأ سهلة ثم تصعب شيئًا فشيئًا.</span></li>
+      <li><b class="n">5</b><span>درجات لكل سؤال، والمجموع 100 درجة.</span></li>
+      <li><b class="n">↩</b><span>تستطيع الرجوع وتغيير أي إجابة قبل أن ترسل، ولن تظهر الإجابات الصحيحة إلا بعد الإرسال.</span></li>
+      <li><b class="n">✓</b><span>بعد الإرسال تظهر نتيجتك ومهاراتك، ويحدد الاختبار مسار تعلمك.</span></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>كيف يُختار مسارك؟</h2>
+    <div class="lanes">
+      ${['low','mid','high'].map(p => `<div class="lane c-${p}"><span class="ic">${ICON[p]}</span><span><b>${PATHS[p].n}</b><small>إذا كانت نتيجتك ${PATHS[p].range}: ${PATHS[p].title}</small></span></div>`).join('')}
+    </div>
+  </div>
+  <div class="card">
+    <div class="field">
+      <label for="nm">اكتب اسمك الأول (اختياري)</label>
+      <input id="nm" maxlength="20" autocomplete="off" placeholder="مثال: علي" value="${esc(S.name)}">
+      <span class="mut">يبقى اسمك على جهازك فقط، ولا يُرسل إلى أي مكان.</span>
+    </div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="start">ابدأ الاختبار</button></div>
+  </div>`);
+  const nm = app.querySelector('#nm');
+  nm.addEventListener('keydown', e => { if (e.key === 'Enter') app.querySelector('#start').click(); });
+  app.querySelector('#start').onclick = () => {
+    S.name = nm.value.trim().replace(/\s+/g, ' ').slice(0, 20);
+    S.order = QS.map(q => shuffle(q.o.map((_, k) => k)));
+    S.ans = Array(N).fill(null); S.i = 0; S.result = null;
+    question(0);
+  };
+}
+
+/* ---------- 2) one question per screen ---------- */
+function navGrid(markMissing){
+  return `<div class="navgrid" role="group" aria-label="الانتقال إلى سؤال">${QS.map((_, k) => {
+    const done = S.ans[k] !== null;
+    const cls = ['navq', done ? 'done' : (markMissing ? 'miss' : ''), (!markMissing && k === S.i) ? 'cur' : ''].join(' ');
+    return `<button class="${cls}" data-go="${k}" aria-label="السؤال ${k + 1}${done ? '، أُجيب عنه' : '، بلا إجابة'}">${k + 1}</button>`;
+  }).join('')}</div>`;
+}
+function bindNav(){ app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => question(+b.dataset.go)); }
+
+function question(i){
+  S.i = i; const q = QS[i], m = mainOf(q.s), answered = S.ans.filter(a => a !== null).length;
+  show(`
+  <div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="mut" id="cnt">أجبت عن ${answered} من ${N}</span><span class="mut">${PER} درجات لكل سؤال</span></div>
+  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${i + 1}" aria-label="التقدم في الاختبار"><i style="width:${(i + 1) / N * 100}%"></i></div>
+  <div class="card">
+    <div class="qhead"><span class="ic">${ICON[m.id]}</span><div class="meta"><div class="num">السؤال ${i + 1} من ${N}</div><span class="skillchip">${m.t.replace(/^م\d\s/, '')}</span></div></div>
+    <h2 class="qtext" id="qt">${q.q}</h2>
+    <div class="opts" role="radiogroup" aria-labelledby="qt">
+      ${S.order[i].map((k, pos) => `<button class="opt${S.ans[i] === k ? ' sel' : ''}" role="radio" aria-checked="${S.ans[i] === k}" data-k="${k}"><span class="let">${LET[pos]}</span><span>${esc(q.o[k])}</span></button>`).join('')}
+    </div>
+    <div class="qnav">
+      <button class="btn alt" id="prev" ${i === 0 ? 'disabled' : ''}>السابق</button>
+      ${i < N - 1 ? `<button class="btn" id="next">التالي</button>` : `<button class="btn amber" id="next">راجع وأرسل</button>`}
+    </div>
+  </div>
+  <div class="card">
+    <div class="mut">انتقل إلى أي سؤال لتراجع إجابتك أو تغيّرها:</div>
+    ${navGrid(false)}
+    <div class="legend"><span><i class="d"></i>أجبت عنه</span><span><i></i>لم تُجب بعد</span></div>
+  </div>`, '#qt');
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    S.ans[i] = +b.dataset.k;
+    app.querySelectorAll('.opt').forEach(x => { const on = x === b; x.classList.toggle('sel', on); x.setAttribute('aria-checked', on); });
+    const nb = app.querySelector(`[data-go="${i}"]`); nb && nb.classList.add('done');
+    app.querySelector('#cnt').textContent = `أجبت عن ${S.ans.filter(a => a !== null).length} من ${N}`;
+  });
+  const prev = app.querySelector('#prev'); if (prev) prev.onclick = () => i > 0 && question(i - 1);
+  app.querySelector('#next').onclick = () => i < N - 1 ? question(i + 1) : confirmSend();
+  bindNav();
+}
+
+document.addEventListener('keydown', e => {
+  if (!app.querySelector('.opts') || e.target.tagName === 'INPUT') return;
+  const n = '1234'.indexOf(e.key) + 1 || 'أبجد'.indexOf(e.key) + 1;
+  if (n) { const b = app.querySelectorAll('.opt')[n - 1]; b && b.click(); }
+  else if (e.key === 'ArrowLeft') app.querySelector('#next')?.click();
+  else if (e.key === 'ArrowRight') app.querySelector('#prev')?.click();
+});
+
+/* ---------- 3) check before sending ---------- */
+function confirmSend(){
+  const miss = S.ans.map((a, k) => a === null ? k + 1 : 0).filter(Boolean);
+  show(`
+  <div class="progress"><i style="width:100%"></i></div>
+  <div class="card">
+    <h2 id="t">هل أنت مستعد لإرسال إجاباتك؟</h2>
+    <p style="margin:0">أجبت عن <b>${N - miss.length}</b> من ${N} سؤالًا.</p>
+    ${miss.length ? `<div class="note" style="margin-top:10px">لم تُجب عن ${miss.length === 1 ? 'السؤال' : 'الأسئلة'}: <b>${miss.join('، ')}</b>. السؤال المتروك يُحسب خطأً، فاضغط رقمه لتعود إليه.</div>` : `<div class="fb ok">رائع، أجبت عن جميع الأسئلة.</div>`}
+    ${navGrid(true)}
+    <p class="mut" style="margin:12px 0 0">بعد الإرسال لا يمكن تغيير الإجابات، لكن يمكنك إعادة الاختبار لاحقًا.</p>
+    <div class="row" style="margin-top:12px"><button class="btn" id="send">أرسل إجاباتي</button><button class="btn alt" id="back">أعود إلى الأسئلة</button></div>
+  </div>`, '#t');
+  bindNav();
+  app.querySelector('#back').onclick = () => question(miss.length ? miss[0] - 1 : N - 1);
+  app.querySelector('#send').onclick = grade;
+}
+
+/* ---------- 4) grading and the adaptive decision ---------- */
+function grade(){
+  const right = QS.map((q, k) => S.ans[k] === 0);
+  const correct = right.filter(Boolean).length, score = Math.round(correct * PER);
+  const per = {};
+  SKILLS.forEach(s => { per[s.id] = {c:0, t:0, qs:[]}; });
+  QS.forEach((q, k) => { const p = per[q.s]; p.t++; p.qs.push(k + 1); if (right[k]) p.c++; });
+  const path = pathFor(score);
+  S.result = {correct, score, per, path, right};
+  S.filter = 'wrong';
+  store.set({name:S.name, score, correct, total:N, path, pathHref:PATHS[path].href,
+    skills:Object.fromEntries(SKILLS.map(s => [s.id, [per[s.id].c, per[s.id].t]])), at:new Date().toISOString()});
+  result();
+}
+
+function status(c, t){
+  const r = c / t;
+  if (r === 1) return {cls:'g', t:'متقنة', col:'#38a169'};
+  if (r >= .5) return {cls:'a', t:'تحتاج مراجعة', col:'#d97706'};
+  return {cls:'r', t:'تحتاج تعلّم', col:'#c53030'};
+}
+
+function result(){
+  const R = S.result, C = 2 * Math.PI * 52, rec = R.path;
+  const mastered = SKILLS.filter(s => R.per[s.id].c === R.per[s.id].t).length;
+  const head = S.name ? `أحسنت يا ${esc(S.name)}، أنهيت الاختبار!` : 'أحسنت، أنهيت الاختبار!';
+  const ringCol = {low:'#d97706', mid:'#2b6cb0', high:'#6b46c1'}[rec];
+  const rows = MAIN.map(m => {
+    const subs = SKILLS.filter(s => s.m === m.id);
+    return `<tr class="grp"><td colspan="3">${m.t}</td></tr>` + subs.map(s => {
+      const p = R.per[s.id], st = status(p.c, p.t);
+      return `<tr data-skill="${s.id}"><td><span class="code">${s.id}</span>${s.t}<span class="qs">الأسئلة: ${p.qs.join('، ')}</span></td>
+        <td class="n">${p.c} من ${p.t}<span class="mini"><i style="width:${p.c / p.t * 100}%;background:${st.col}"></i></span></td>
+        <td><span class="st ${st.cls}">${st.t}</span></td></tr>`;
+    }).join('');
+  }).join('');
+  const order = ['low','mid','high'];
+  show(`
+  <div class="progress"><i style="width:100%"></i></div>
+  <div class="card" id="score">
+    <h2 id="t" style="text-align:center">${head}</h2>
+    <div class="scoreBox">
+      <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="نتيجتك ${R.score} من 100">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#e2e8f0" stroke-width="12"/>
+        <circle class="val" cx="60" cy="60" r="52" fill="none" stroke="${ringCol}" stroke-width="12" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="${C}" stroke-dashoffset="${C}"/>
+        <text x="60" y="62" text-anchor="middle" font-family="Tajawal,sans-serif" font-size="34" font-weight="800" fill="#1a202c">${R.score}</text>
+        <text x="60" y="84" text-anchor="middle" font-family="Tajawal,sans-serif" font-size="13" font-weight="700" fill="#4a5568">من 100</text>
+      </svg>
+      <div class="scoreTxt">
+        <p class="big">نتيجتك: ${R.score} من 100</p>
+        <div class="mut">الإجابات الصحيحة: ${R.correct} من ${N} (لكل إجابة صحيحة ${PER} درجات)</div>
+        <div class="mut">المهارات المتقنة: ${mastered} من ${SKILLS.length}</div>
+      </div>
+    </div>
+    <div class="scale" aria-hidden="true">
+      <div class="bar"><span class="seg low" style="width:25%"></span><span class="seg mid" style="width:51%"></span><span class="seg high" style="width:24%"></span>
+        <span class="mark" style="right:${Math.min(98.5, Math.max(1.5, R.score))}%"><span>${R.score}</span></span></div>
+      <div class="ticks"><span style="width:25%">المسار الأول</span><span style="width:51%">المسار الثاني</span><span style="width:24%">المسار الثالث</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>مهاراتك السابقة</h2>
+    <p class="mut" style="margin:0 0 4px">هذا الجدول يبيّن ما تتقنه وما تحتاج إلى تقويته قبل الدرس.</p>
+    <table class="sk">
+      <thead><tr><th>المهارة الفرعية</th><th class="n">الصحيح</th><th>الحالة</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>
+
+  <div class="card decide" id="decision" style="border-color:${ringCol}">
+    <h2>مسار تعلمك المقترح</h2>
+    <p class="why">${whyFor(rec, R.score)}</p>
+    ${rec === 'mid' && ['1.1','1.2','2.1','3.1'].some(id => R.per[id].c < R.per[id].t) ? `<div class="note" style="margin:0 0 10px">أخطأت في بعض أسئلة الأساسيات (الخلية والنظرية الخلوية والمجهر وعدد الخلايا). يمكنك أن تبدأ بمراجعتها في <a href="../low/">المسار الأول: مغامرة المجهر</a>، ثم تعود إلى رحلتك.</div>` : ''}
+    <div class="paths">
+      ${order.map(p => `<div class="path ${p}${p === rec ? ' rec' : ''}" data-path="${p}">
+        ${p === rec ? `<span class="ribbon ${p}">مسارك المقترح</span>` : ''}
+        <span class="ic">${ICON[p]}</span>
+        <span class="txt"><b>${PATHS[p].n}</b><span class="tt">${PATHS[p].title}</span><small>مسار ${PATHS[p].kind} · للنتيجة ${PATHS[p].range}</small><small>${PATHS[p].desc}</small></span>
+        <a class="btn go ${p === rec ? p : ''}" href="${PATHS[p].href}">${p === rec ? PATHS[p].go : 'أختار هذا المسار'}</a>
+      </div>`).join('')}
+    </div>
+    <p class="mut" style="margin:12px 0 0">اخترنا لك المسار بحسب نتيجتك. ويمكنك بعد استشارة معلمك أن تختار مسارًا آخر.</p>
+  </div>
+
+  <div class="card">
+    <div class="row"><button class="btn alt" id="review">راجع إجاباتك والإجابات الصحيحة</button><button class="btn ghost" id="again">أعيد الاختبار</button></div>
+  </div>`, '#t');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const v = app.querySelector('.ring .val'); if (v) v.style.strokeDashoffset = C * (1 - R.score / 100);
+  }));
+  app.querySelector('#review').onclick = () => review();
+  app.querySelector('#again').onclick = () => intro();
+}
+
+/* ---------- 5) review answers ---------- */
+function review(){
+  const R = S.result, wrongN = R.right.filter(r => !r).length;
+  const list = QS.map((q, k) => {
+    const a = S.ans[k], ok = R.right[k];
+    if (S.filter === 'wrong' && ok) return '';
+    const cls = ok ? 'right' : (a === null ? 'skip' : 'wrong');
+    return `<div class="card rv ${cls}" data-q="${k + 1}">
+      <div class="mut">السؤال ${k + 1} · ${ok ? '<span class="ok">✔ إجابة صحيحة</span>' : (a === null ? '<span class="bad">لم تُجب عنه</span>' : '<span class="bad">✘ إجابة غير صحيحة</span>')}</div>
+      <h3>${q.q}</h3>
+      ${a !== null ? `<div class="line">إجابتك: <span class="${ok ? 'ok' : 'bad'}">${esc(q.o[a])}</span></div>` : ''}
+      ${ok ? '' : `<div class="line">الإجابة الصحيحة: <span class="ok">${esc(q.o[0])}</span></div><div class="exp"><b>لماذا؟</b> ${q.why}</div>`}
+    </div>`;
+  }).join('');
+  show(`
+  <div class="card">
+    <h2 id="t">مراجعة الإجابات</h2>
+    <p class="mut" style="margin:0 0 10px">اقرأ الإجابة الصحيحة وسببها لكل سؤال أخطأت فيه.</p>
+    <div class="tabs">
+      <button class="btn alt sm" data-f="wrong" aria-pressed="${S.filter === 'wrong'}">الأخطاء فقط (${wrongN})</button>
+      <button class="btn alt sm" data-f="all" aria-pressed="${S.filter === 'all'}">كل الأسئلة (${N})</button>
+    </div>
+  </div>
+  ${list || `<div class="card"><div class="fb ok">لا توجد أخطاء. أجبت عن جميع الأسئلة إجابة صحيحة.</div></div>`}
+  <div class="row" style="margin:6px 0 14px"><button class="btn" id="toRes">العودة إلى النتيجة والمسار</button></div>`, '#t');
+  app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { S.filter = b.dataset.f; review(); });
+  app.querySelector('#toRes').onclick = () => { result(); setTimeout(() => document.getElementById('decision')?.scrollIntoView({block:'start'}), 30); };
+}
+
+intro();
+})();
+</script>
+</body>
+</html>

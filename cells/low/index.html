@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مغامرة المجهر</title>
+<meta name="description" content="المسار الأول: لعبة من أربع مراحل عن الخلية والمجهر والنظرية الخلوية وتنوع المخلوقات الحية.">
+<meta name="theme-color" content="#2f855a">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="badge">المسار الأول</span>
+    <h1>مغامرة المجهر</h1>
+    <button id="snd" class="snd" type="button" aria-pressed="false" aria-label="تشغيل الصوت" title="الصوت مغلق"></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- شاشة البداية -->
+  <section id="scr-intro" class="screen">
+    <div class="card hero">
+      <div id="hero-art"></div>
+      <div class="hero-txt">
+        <span class="mission">مهمتك اليوم</span>
+        <h2>اكتشف سرّ المخلوقات الحية بالمجهر</h2>
+        <p>أنت الآن عالِم صغير في مختبر العلوم. ستجهّز المجهر كما فعل العالِم روبرت هوك، وتنظر في عيّنات مختلفة، ثم تجيب عن سؤال مهم: مِمَّ تتكوّن المخلوقات الحية؟</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>قواعد اللعبة</h2>
+      <ul class="rules-list" id="rules"></ul>
+    </div>
+
+    <div class="card" id="map-card">
+      <h2>خريطة المغامرة</h2>
+      <p class="mut" style="margin:0">تُفتح كل مرحلة بعد أن تنهي المرحلة التي قبلها.</p>
+      <div id="map" class="map"></div>
+      <div class="row">
+        <button id="go" class="btn" type="button">ابدأ المغامرة</button>
+        <button id="reset" class="linkbtn" type="button" hidden>ابدأ من جديد</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- شاشة المرحلة -->
+  <section id="scr-stage" class="screen" hidden></section>
+
+  <!-- الشاشة الأخيرة -->
+  <section id="scr-final" class="screen" hidden></section>
+
+  <noscript><div class="card note">تحتاج هذه اللعبة إلى تشغيل JavaScript في المتصفح.</div></noscript>
+</main>
+
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle"></div>
+
+<footer class="foot">درس الخلية النباتية والخلية الحيوانية · العلوم الصف السادس</footer>
+<script src="game.js"></script>
+</body>
+</html>
