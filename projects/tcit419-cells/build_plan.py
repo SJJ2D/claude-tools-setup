@@ -55,7 +55,7 @@ def link(p, url, size=10):
     c = OxmlElement('w:color'); c.set(W('w:val'), '1155CC'); rPr.append(c)
     u = OxmlElement('w:u'); u.set(W('w:val'), 'single'); rPr.append(u)
     sz = OxmlElement('w:sz'); sz.set(W('w:val'), str(size * 2)); rPr.append(sz)
-    r.append(rPr); t = OxmlElement('w:t'); t.text = url; r.append(t); h.append(r); p._p.append(h)
+    r.append(rPr); t = OxmlElement('w:t'); t.text = '\u200e' + url + '\u200e'; r.append(t); h.append(r); p._p.append(h)
 
 
 def shade(cell, fill):
@@ -177,8 +177,8 @@ H('البيداغوجيا المستخدمة (PK):'); [B(a, b) for a, b in C.PK]
 H('المحتوى المعرفي (CK):'); [P('- ' + x) for x in C.CK]
 H('سبب اختيار التقنية:'); P(C.WHY_TECH)
 H('سبب اختيار الاستراتيجية:'); P(C.WHY_STRAT)
-H('النقد الذاتي حول النقاط المحددة:')
-for i, (t1, s1, d1) in enumerate(C.CRITIQUE, 1):
+items.append(('H2', '1) النقد الذاتي حول النقاط المحددة:')); P(C.CRITIQUE_INTRO)
+for i, (t1, s1, d1) in enumerate(C.CRITIQUE, 2):
     items.append(('H2', f'{i}) {t1}:')); B('نقاط القوة:', s1); B('جوانب التطوير:', d1)
 H('المصادر:'); [items.append(('ref', x)) for x in C.REFS]
 H('الأدوات الرقمية:'); [items.append(('tool', x)) for x in C.TOOLS]
@@ -187,13 +187,19 @@ for kind, val in items:
     p = c.paragraphs[0] if first else c.add_paragraph(); first = False
     if kind == 'ref':
         if val[0] < '؀' or val[0] > 'ۿ':   # English reference: LTR, hanging
-            p.paragraph_format.left_indent = Cm(1); p.paragraph_format.first_line_indent = Cm(-1)
-            r = p.add_run(val); r.font.size = Pt(10); r.font.name = FONT
+            p.paragraph_format.left_indent = Cm(1); p.paragraph_format.first_line_indent = Cm(-1); p.paragraph_format.space_after = Pt(1)
+            for k, seg in enumerate(val.split('*')):
+                if not seg: continue
+                r = p.add_run(seg); r.font.size = Pt(10); r.font.name = FONT; r.italic = bool(k % 2)
             continue
-        p_rtl(p); run(p, val, size=10.5); continue
-    p_rtl(p, after=3)
+        p_rtl(p)
+        for k, seg in enumerate(val.split('*')):
+            if not seg: continue
+            rr = run(p, seg, size=10.5); rr.italic = bool(k % 2); rr.font.cs_italic = bool(k % 2)
+        continue
+    p_rtl(p, after=1 if kind == 'tool' else 2)
     if kind == 'H': run(p, val, True, RED, 11.5, True)
-    elif kind == 'H2': run(p, val, True, None, 11)
+    elif kind == 'H2': run(p, val, True, RED, 11)
     elif kind == 'BL': run(p, '- ' + val[0] + ': ' if not val[0].endswith(':') else '- ' + val[0] + ' ', True, None, 10.5); run(p, val[1], size=10.5)
     elif kind == 'tool': run(p, val[0] + ': ', True, None, 10.5); link(p, val[1], 9)
     else: run(p, val, size=10.5)

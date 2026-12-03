@@ -7,7 +7,10 @@
 - `spec.md`: المواصفات بعد المراجعة (الهدف، المهارات، الأسئلة العشرون، المسارات).
 - `plan_content.py`: نص خطة الدرس (يُستعمل في Word وفي الكتاب). `build_plan.py` يبني ملف Word، و`build_epub.py` يبني الكتاب.
 - `questions.json`: أسئلة الاختبار التشخيصي بترتيبها (الإجابة الصحيحة أول بديل). `Google_Forms_Diagnostic_Test.gs` نسخة احتياطية بمفتاح متوازن.
-- `build3d/`: توليد نماذج GLB بـ three.js في Node (`npm install` ثم `node build.mjs`).
+- `build3d/`: توليد نماذج GLB بـ three.js في Node (`npm install` ثم `node build.mjs`، و`build_special.mjs` للخلية العصبية وخلية الدم الحمراء).
+- `media/`: سرد الإرشادات بالفصحى (`guide_narration.mp3`، Chatterbox V2 محليًا، تشكيل كامل مع وقف، CER 2.9%) وسكربتاته، وسكربت فيديو دوران الخليتين (`render.js` + `turntable.html`؛ الفيديو نفسه يُعاد رندره، وهو داخل الكتاب).
+- `qa/`: اختبارات مدقق جدول المقارنة في واجهة الهدف (`judge.test.js`، `mine.test.js`) واختبار الاختبار التشخيصي.
+- ترتيب أسئلة الاختبار: تذكر 1–7، فهم 8–14، تطبيق 15–20 (`questions_order.json`).
 
 ## الاستعادة
 ```bash

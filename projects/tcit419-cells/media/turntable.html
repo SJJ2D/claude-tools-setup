@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>cells turntable render</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+@font-face{font-family:"Tajawal";src:url("/__render/Tajawal-Bold.ttf") format("truetype");font-weight:700;font-display:block}
+:root{--bg1:#f7f5f1;--bg2:#e7e3dc;--ink:#1e2622;--plant:#2e7a4c;--animal:#a9485a}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:960px;height:540px;overflow:hidden}
+body{background:radial-gradient(120% 95% at 50% 42%,var(--bg1) 0%,var(--bg1) 45%,var(--bg2) 100%);font-family:"Tajawal",sans-serif;color:var(--ink)}
+.layer{position:absolute;inset:0}
+model-viewer{position:absolute;left:0;top:-20px;opacity:0;width:960px;height:540px;background:transparent;--poster-color:transparent;direction:ltr}
+.cap{opacity:0;position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.9);border:1px solid rgba(30,38,34,.08);border-radius:999px;padding:8px 30px 10px;
+  font-size:34px;line-height:1.45;white-space:nowrap;box-shadow:0 6px 20px rgba(40,35,25,.10)}
+.cap i{display:block;width:14px;height:14px;border-radius:50%;flex:none}
+.note{opacity:0;position:absolute;top:22px;right:24px;max-width:520px;background:rgba(255,255,255,.88);border:1px solid rgba(30,38,34,.08);
+  border-radius:12px;padding:7px 16px 9px;font-size:19px;line-height:1.5;white-space:nowrap;box-shadow:0 4px 14px rgba(40,35,25,.08)}
+.note b{font-weight:700}
+#gPlant .cap i{background:var(--plant)} #gPlant .note b{color:var(--plant)}
+#gAnimal .cap i{background:var(--animal)} #gAnimal .note b{color:var(--animal)}
+</style>
+</head>
+<body>
+<div class="layer" id="gPlant">
+  <model-viewer id="mvPlant" src="models/plant_cell.glb" loading="eager" reveal="auto" interaction-prompt="none"
+    camera-orbit="-22deg 58deg 100%" field-of-view="30deg" max-camera-orbit="auto auto 400%" shadow-intensity="1" shadow-softness="0.9"
+    exposure="1.05" environment-image="neutral" disable-zoom><div slot="progress-bar"></div></model-viewer>
+  <div class="note"><b>لاحظ:</b> الجدار الخلوي والبلاستيدات الخضراء</div>
+  <div class="cap"><i></i>الخلية النباتية</div>
+</div>
+<div class="layer" id="gAnimal">
+  <model-viewer id="mvAnimal" src="models/animal_cell.glb" loading="eager" reveal="auto" interaction-prompt="none"
+    camera-orbit="-22deg 58deg 100%" field-of-view="30deg" max-camera-orbit="auto auto 400%" shadow-intensity="1" shadow-softness="0.9"
+    exposure="1.05" environment-image="neutral" disable-zoom><div slot="progress-bar"></div></model-viewer>
+  <div class="note"><b>لاحظ:</b> لا جدار خلوي ولا بلاستيدات خضراء</div>
+  <div class="cap"><i></i>الخلية الحيوانية</div>
+</div>
+<script>
+// Timeline (seconds): plant 0 → 9.25, animal 8.75 → 18, 0.5 s opacity crossfade 8.75 → 9.25.
+// Each model turns 300° over its 9.25 s span. Everything is a pure function of t.
+const T = {total: 18, xA: 8.75, xB: 9.25, sweep: 300, theta0: 8, phi: 38, radius: '116%'};
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const raf = () => new Promise(r => requestAnimationFrame(() => r()));
+window.R = {phi: T.phi, radius: T.radius};
+window.ready = async () => {
+  await customElements.whenDefined('model-viewer');
+  const mvs = [...document.querySelectorAll('model-viewer')];
+  await Promise.all(mvs.map(m => m.loaded ? 0 : new Promise(r => m.addEventListener('load', r, {once: true}))));
+  await document.fonts.ready;
+  return {fonts: document.fonts.check('700 34px Tajawal'), loaded: mvs.map(m => m.loaded)};
+};
+const ss = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+const op = (sel, v) => document.querySelectorAll(sel).forEach(e => { e.style.opacity = v; });
+window.setFrame = async (t) => {
+  const x = (t - T.xA) / (T.xB - T.xA), mid = (T.xA + T.xB) / 2;
+  // models: 0.5 s opacity crossfade; text: out then in inside the same 0.5 s, so the two notes never overlap
+  op('#mvPlant', 1 - ss(x)); op('#mvAnimal', ss(x));
+  op('#gPlant .note, #gPlant .cap', 1 - ss((t - T.xA) / (mid - T.xA)));
+  op('#gAnimal .note, #gAnimal .cap', ss((t - mid) / (T.xB - mid)));
+  const span = T.xB;                                      // 9.25 s per model
+  const tp = clamp(t / span, 0, 1), ta = clamp((t - T.xA) / span, 0, 1);
+  const set = (id, u) => {
+    const m = document.getElementById(id);
+    m.cameraOrbit = `${T.theta0 + T.sweep * u}deg ${window.R.phi}deg ${window.R.radius}`;
+    m.jumpCameraToGoal();
+  };
+  set('mvPlant', tp); set('mvAnimal', ta);
+  await Promise.all([...document.querySelectorAll('model-viewer')].map(m => m.updateComplete));
+  await raf(); await raf(); await raf();
+};
+</script>
+</body>
+</html>
