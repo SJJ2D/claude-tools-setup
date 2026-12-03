@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+	<title>الخلية النباتية والخلية الحيوانية: درس رقمي تفاعلي</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, user-scalable=no">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<link rel="icon" type="image/png" href="assets/img/favicon.png">
+	<link rel="stylesheet" href="assets/css/main.css">
+	<script src="js/libs/jszip.min.js"></script>
+	<script src="js/libs/md5.min.js"></script>
+	<script src="js/libs/epub.min.js"></script>
+	<script type="module">
+		import { Reader } from "./js/epubreader.min.js"
+		window.onload = () => new Reader("content/", { openbook: false, language: "ar" })
+	</script>
+</head>
+<body></body>
+</html>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid" xml:lang="ar" dir="rtl">
+<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+<dc:identifier id="uid">urn:uuid:a35d53e5-eac6-54de-bb50-1556cd29b000</dc:identifier>
+<dc:title>الخلية النباتية والخلية الحيوانية: درس رقمي تفاعلي</dc:title>
+<dc:creator>سجاد مهدي عبدالله الصياد</dc:creator>
+<dc:language>ar</dc:language>
+<dc:subject>العلوم، الصف السادس</dc:subject>
+<dc:description>درس رقمي تفاعلي وفق نظام التدريس الذكي، المشروع النهائي لمقرر تكنولوجيا التعليم الإبداعية TCIT419</dc:description>
+<meta property="dcterms:modified">2026-12-03T00:04:57Z</meta>
+<meta name="cover" content="img_cover_jpg"/>
+</metadata>
+<manifest>
+<item id="p0" href="text/01_cover.xhtml" media-type="application/xhtml+xml"/>
+<item id="p1" href="text/02_assignment.xhtml" media-type="application/xhtml+xml"/>
+<item id="p2" href="text/03_lesson.xhtml" media-type="application/xhtml+xml"/>
+<item id="p3" href="text/04_objective.xhtml" media-type="application/xhtml+xml"/>
+<item id="p4" href="text/05_toc.xhtml" media-type="application/xhtml+xml" properties="nav"/>
+<item id="p5" href="text/06_guide.xhtml" media-type="application/xhtml+xml"/>
+<item id="p6" href="text/07_pretest.xhtml" media-type="application/xhtml+xml"/>
+<item id="p7" href="text/08_low.xhtml" media-type="application/xhtml+xml"/>
+<item id="p8" href="text/09_mid.xhtml" media-type="application/xhtml+xml"/>
+<item id="p9" href="text/10_high.xhtml" media-type="application/xhtml+xml"/>
+<item id="p10" href="text/11_goal.xhtml" media-type="application/xhtml+xml"/>
+<item id="p11" href="text/12_plan.xhtml" media-type="application/xhtml+xml"/>
+<item id="p12" href="text/13_refs.xhtml" media-type="application/xhtml+xml"/>
+<item id="img_cover_jpg" href="img/cover.jpg" media-type="image/jpeg" properties="cover-image"/>
+<item id="img_logo_btc_png" href="img/logo_btc.png" media-type="image/png"/>
+<item id="img_logo_moe_png" href="img/logo_moe.png" media-type="image/png"/>
+<item id="img_qr_ar_png" href="img/qr_ar.png" media-type="image/png"/>
+<item id="img_qr_arq_png" href="img/qr_arq.png" media-type="image/png"/>
+<item id="img_qr_high_png" href="img/qr_high.png" media-type="image/png"/>
+<item id="img_qr_highq_png" href="img/qr_highq.png" media-type="image/png"/>
+<item id="img_qr_low_png" href="img/qr_low.png" media-type="image/png"/>
+<item id="img_qr_lowq_png" href="img/qr_lowq.png" media-type="image/png"/>
+<item id="img_qr_mid_png" href="img/qr_mid.png" media-type="image/png"/>
+<item id="img_qr_midq_png" href="img/qr_midq.png" media-type="image/png"/>
+<item id="img_qr_test_png" href="img/qr_test.png" media-type="image/png"/>
+<item id="img_shot_ar_jpg" href="img/shot_ar.jpg" media-type="image/jpeg"/>
+<item id="img_shot_high_jpg" href="img/shot_high.jpg" media-type="image/jpeg"/>
+<item id="img_shot_high_ar_jpg" href="img/shot_high_ar.jpg" media-type="image/jpeg"/>
+<item id="img_shot_low_jpg" href="img/shot_low.jpg" media-type="image/jpeg"/>
+<item id="img_shot_mid_jpg" href="img/shot_mid.jpg" media-type="image/jpeg"/>
+<item id="font_Tajawal_Bold_ttf" href="fonts/Tajawal-Bold.ttf" media-type="font/ttf"/>
+<item id="font_Tajawal_Regular_ttf" href="fonts/Tajawal-Regular.ttf" media-type="font/ttf"/>
+<item id="media_cells_turntable_mp4" href="media/cells_turntable.mp4" media-type="video/mp4"/>
+<item id="media_cells_turntable_poster_jpg" href="media/cells_turntable_poster.jpg" media-type="image/jpeg"/>
+<item id="media_guide_narration_mp3" href="media/guide_narration.mp3" media-type="audio/mpeg"/>
+<item id="css" href="css/book.css" media-type="text/css"/>
+</manifest>
+<spine page-progression-direction="rtl">
+<itemref idref="p0"/>
+<itemref idref="p1"/>
+<itemref idref="p2"/>
+<itemref idref="p3"/>
+<itemref idref="p4"/>
+<itemref idref="p5"/>
+<itemref idref="p6"/>
+<itemref idref="p7"/>
+<itemref idref="p8"/>
+<itemref idref="p9"/>
+<itemref idref="p10"/>
+<itemref idref="p11"/>
+<itemref idref="p12"/>
+</spine>
+</package>
