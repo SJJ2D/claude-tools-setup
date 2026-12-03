@@ -38,14 +38,14 @@
     },
     {
       key: 'food', short: 'مصنع الغذاء', title: 'مصنع الغذاء', angle: 180, tint: '#fffff0',
-      observe: 'راقب الكرات المتحركة والأسهم: بعضها يتجه إلى الورقة، وبعضها يخرج منها. الورقة هنا مصنع صغير.',
+      observe: 'راقب الأشكال المتحركة والأسهم: بعضها يتجه إلى الورقة، وبعضها يخرج منها إلى الهواء أو إلى بقية النبات. الورقة هنا مصنع صغير.',
       type: 'sort',
-      q: 'صنّف كل مادة: هل تحتاج إليها الورقة لتصنع الغذاء، أم تنتجها؟',
+      q: 'صنّف كل بطاقة: هل تحتاج إليها الورقة لتصنع الغذاء، أم تنتجها؟',
       bins: ['تحتاج إليه', 'تنتجه'],
-      items: [['ضوء الشمس', 0], ['الماء', 0], ['ثاني أكسيد الكربون', 0], ['سكر (غذاء)', 1], ['الأكسجين', 1]],
-      hint: 'النبات يحتاج إلى ثلاثة أشياء ليصنع غذاءه، ثم ينتج الغذاء ومادة أخرى نحتاج إليها في التنفس. راقب اتجاه الكرات مرة أخرى.',
-      hint2: 'ما يتجه إلى الورقة: ضوء الشمس والماء وغاز يأتي من الهواء. وما يخرج منها: الغذاء وغاز آخر.',
-      right: 'تستعمل الورقة ضوء الشمس والماء وثاني أكسيد الكربون لتصنع السكر، وهو غذاء النبات، ويخرج منها الأكسجين. هذه العملية اسمها البناء الضوئي.',
+      items: [['ضوء الشمس (طاقة)', 0], ['الماء', 0], ['ثاني أكسيد الكربون', 0], ['سكر (غذاء)', 1], ['الأكسجين', 1]],
+      hint: 'النبات يحتاج إلى ثلاثة أشياء ليصنع غذاءه، ثم ينتج الغذاء ومادة أخرى نحتاج إليها في التنفس. راقب اتجاه الأشكال المتحركة مرة أخرى.',
+      hint2: 'ما يتجه إلى الورقة: ضوء الشمس، والماء الذي يصعد إليها من الجذور، وغاز يأتي من الهواء. وما تنتجه: الغذاء الذي ينتقل إلى بقية أجزاء النبات، وغاز يخرج إلى الهواء.',
+      right: 'تمتص الورقة طاقة ضوء الشمس، وتستعمل الماء وثاني أكسيد الكربون لتصنع السكر، وهو غذاء النبات، ويخرج منها الأكسجين. هذه العملية اسمها البناء الضوئي.',
       think: { q: 'ماذا يحدث لو بقي النبات في مكان مظلم مدة طويلة؟', a: 'لن يستطيع أن يصنع غذاءه، لأن البناء الضوئي يحتاج إلى ضوء الشمس.' }
     },
     {
@@ -549,7 +549,8 @@
     badge.setAttribute('bob', 'prop: py; amp: 0.05; period: 2600; phase: ' + i);
     g.appendChild(badge);
     const curtain = ent(g, { g: 'primitive: plane; width: 4.2; height: 2.7', m: F('#ffffff', 'transparent: true; opacity: 0.62'), p: [0, 1.5, 0.66] });
-    const lockLab = lab(g, 'مغلقة\nأجب عن سؤال المحطة السابقة لتفتحها', { w: 2.5, fs: 0.12, bg: 'rgba(26,32,44,0.82)', fg: '#ffffff', border: '', r: 0.08 }, [0, 1.55, 0.7]);
+    // تحت مستوى العين (1.6م) حتى لا يقع مؤشر النظر على كلمة (مغلقة)
+    const lockLab = lab(g, 'مغلقة\nأجب عن سؤال المحطة السابقة لتفتحها', { w: 2.5, fs: 0.12, bg: 'rgba(26,32,44,0.82)', fg: '#ffffff', border: '', r: 0.08 }, [0, 1.15, 0.7]);
     const hit = ent(g, { g: BOX(4.3, 3.9, 2.6), m: 'visible: false', p: [0, 1.95, -0.1], cls: 'hit' });
     hit.dataset.i = i;
     stations[i] = { g, ring, badge, curtain, lockLab, hit, state: null };
@@ -589,7 +590,8 @@
     ent(g, { g: SPH(0.09, 12, 8), m: M('#48bb78'), p: [0.11, 0.66, z], r: [0, 0, 25], s: [1, 0.4, 0.22] });
     ent(g, { g: SPH(0.09, 12, 8), m: M('#38a169'), p: [-0.11, 0.86, z], r: [0, 0, -25], s: [1, 0.4, 0.22] });
     leafModel(g, [0.05, 1.56, z - 0.02], 2.1, { a: { bob: 'prop: rz; amp: 3; period: 3600' } });
-    lab(g, 'الورقة\n(البناء الضوئي)', { w: 0.9, fs: 0.08, pad: 0.035, bg: '#f0fff4', border: '#2f855a' }, [0, 1.0, z + 0.32]);
+    // اسم الورقة فوقها، ليبقى الساق ظاهرًا: فيه يصعد الماء وينزل السكر
+    lab(g, 'الورقة\n(البناء الضوئي)', { w: 0.9, fs: 0.08, pad: 0.035, bg: '#f0fff4', border: '#2f855a' }, [0, 2.12, z + 0.05]);
     // الشمس
     ent(g, { g: SPH(0.26, 20, 14), m: F('#fcd34d'), p: [SX, SY, -0.5] });
     ent(g, { g: 'primitive: ring; radiusInner: 0.3; radiusOuter: 0.41; segmentsTheta: 40', m: F('#fde68a', 'transparent: true; opacity: 0.6'), p: [SX, SY, -0.52], a: { bob: 'prop: s; amp: 0.08; period: 2400' } });
@@ -598,29 +600,29 @@
       const b = stick(g, [SX - 0.17, SY - 0.13, -0.4], [x, y, z - 0.05], 0.012, F('#f6ad55', 'transparent: true; opacity: 0.6'));
       b.setAttribute('bob', `prop: op; amp: 0.35; period: 1500; phase: ${k * 2}`);
     });
-    // الماء
+    // الماء: يدخل التربة، فتمتصه الجذور ويصعد في الساق إلى الورقة (لا يأتي من الهواء)
     ent(g, { g: SPH(0.075, 14, 10), m: M('#3182ce'), p: [1.305, 0.74, 0.3] });
     ent(g, { g: CONE(0.074, 0, 0.13, 14), m: M('#3182ce'), p: [1.305, 0.85, 0.3] });
     lab(g, 'الماء', L, [1.305, 0.47, 0.36]);
-    arrow(g, [1.183, 0.86, 0.3], [0.4, 1.36, z], '#63b3ed', 0.012);
+    arrow(g, [1.2, 0.72, 0.3], [0.2, 0.37, z], '#63b3ed', 0.012);
     // ثاني أكسيد الكربون
     [[1.409, 1.6, 0.06], [1.496, 1.67, 0.045], [1.349, 1.5, 0.05]].forEach(([x, y, rr]) => ent(g, { g: SPH(rr, 12, 8), m: M('#a0aec0'), p: [x, y, 0.32] }));
     lab(g, 'ثاني أكسيد الكربون', Object.assign({}, L, { w: 1.08 }), [1.392, 1.27, 0.38]);
     arrow(g, [1.27, 1.58, 0.3], [0.48, 1.6, z], '#a0aec0', 0.012);
-    // السكر
-    [[-1.357, 0.8, 0.3, 10], [-1.253, 0.8, 0.33, -12], [-1.305, 0.9, 0.31, 25]].forEach(([x, y, zz, ry]) => ent(g, { g: BOX(0.1, 0.1, 0.1), m: M('#fefcbf'), p: [x, y, zz], r: [0, ry, 0] }));
-    lab(g, 'سكر (غذاء)', L, [-1.305, 0.5, 0.38]);
-    arrow(g, [-0.36, 1.38, z], [-1.131, 0.95, 0.3], '#d69e2e', 0.012);
+    // السكر: يبقى في النبات، ينزل من الورقة في الساق إلى بقية الأجزاء (لا يخرج إلى الهواء)
+    [[-0.7, 0.72, 0.26, 10], [-0.6, 0.72, 0.29, -12], [-0.65, 0.82, 0.27, 25]].forEach(([x, y, zz, ry]) => ent(g, { g: BOX(0.08, 0.08, 0.08), m: M('#fefcbf'), p: [x, y, zz], r: [0, ry, 0] }));
+    lab(g, 'سكر (غذاء)', Object.assign({}, L, { fit: true }), [-0.67, 0.5, 0.34]);
+    arrow(g, [-0.25, 1.26, z], [-0.25, 0.5, z], '#d69e2e', 0.012);
     // الأكسجين
     [[-1.349, 2.25, 0.065], [-1.244, 2.33, 0.045], [-1.444, 2.34, 0.04]].forEach(([x, y, rr]) => ent(g, { g: SPH(rr, 12, 8), m: M('#90cdf4', 'transparent: true; opacity: 0.85'), p: [x, y, 0.1] }));
     lab(g, 'الأكسجين', L, [-1.349, 1.93, 0.2]);
     arrow(g, [-0.42, 1.74, z], [-1.201, 2.2, 0.12], '#63b3ed', 0.012);
     // جسيمات متحركة
     const fl = (geo, mat, a, b, dur) => [0, 0.33, 0.66].forEach(off => ent(g, { g: geo, m: mat, p: a, a: { flow: `from: ${v3(a)}; to: ${v3(b)}; dur: ${dur}; off: ${off}` } }));
-    fl(SPH(0.034, 10, 8), M('#4299e1'), [1.235, 0.9, 0.3], [0.24, 1.44, z], 2900);
+    fl(SPH(0.03, 10, 8), M('#4299e1'), [0.016, 0.36, z + 0.016], [0.016, 1.28, z - 0.014], 2900); // يصعد في الساق
     fl(SPH(0.034, 10, 8), M('#a0aec0'), [1.288, 1.6, 0.3], [0.32, 1.6, z], 3100);
     fl(SPH(0.03, 10, 8), M('#fbd38d', 'emissive: #f6ad55; emissiveIntensity: 0.5'), [SX - 0.15, SY - 0.1, -0.36], [0.28, 1.66, z], 2400);
-    fl(BOX(0.05, 0.05, 0.05), M('#faf089'), [-0.24, 1.42, z], [-1.235, 0.88, 0.3], 3000);
+    fl(BOX(0.042, 0.042, 0.042), M('#faf089'), [-0.016, 1.28, z - 0.014], [-0.016, 0.38, z + 0.016], 3000); // ينزل في الساق
     fl(SPH(0.034, 10, 8), M('#90cdf4'), [-0.3, 1.72, z], [-1.305, 2.24, 0.1], 3200);
   }
   function buildStation4(g) { // من يأكل ماذا؟
@@ -893,7 +895,7 @@
       $('#chk').onclick = check; $('#peek').onclick = peek;
     }
     function check() {
-      if (!W.ready()) { fb.innerHTML = `<div class="fb bad">${s.type === 'order' ? 'رتّب البطاقات كلها أولًا.' : s.type === 'sort' ? 'صنّف المواد كلها أولًا.' : 'اختر إجابة أولًا.'}</div>`; return; }
+      if (!W.ready()) { fb.innerHTML = `<div class="fb bad">${s.type === 'order' ? 'رتّب البطاقات كلها أولًا.' : s.type === 'sort' ? 'صنّف البطاقات كلها أولًا.' : 'اختر إجابة أولًا.'}</div>`; return; }
       tries++; state.tries[i]++; save();
       if (W.check()) success(); else fail();
     }
@@ -987,12 +989,40 @@
       }).catch(() => {});
     }
   }
+  /* ---------- رابط مباشر إلى محطة (./#station=2) ----------
+     تستعمله صفحة التقييم: من أخطأ في سؤال يعود إلى المحطة المرتبطة به.
+     تُفتح المحطة إن كانت منجزة أو مفتوحة الآن، وإلا يبقى ترتيب الرحلة كما هو. */
+  let deep = -1;
+  function readDeep() { const m = /^#station=([1-4])$/.exec(location.hash || ''); return m ? +m[1] - 1 : -1; }
+  function clearDeep() { deep = -1; $('#deepMsg').hidden = true; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* لا بأس */ } }
+  function showDeep() {
+    const msg = $('#deepMsg'), go = $('#go');
+    if (!go.dataset.base) go.dataset.base = go.textContent;
+    if (deep < 0) { msg.hidden = true; go.textContent = go.dataset.base; return; }
+    const open = deep <= current(), name = `المحطة ${deep + 1}: ${ST[deep].title}`;
+    msg.innerHTML = `<b>${name}</b><br>` + (open
+      ? 'جئت من التقييم لتراجع هذه المحطة. لاحظ نماذجها جيدًا، ثم أجب عن سؤالها مرة أخرى.'
+      : 'تريد أن تراجع هذه المحطة، لكنها مغلقة الآن. أكمل المحطات التي قبلها بالترتيب حتى تصل إليها.');
+    msg.hidden = false;
+    go.textContent = open ? `افتح المحطة ${deep + 1}` : go.dataset.base;
+    requestAnimationFrame(() => { try { go.scrollIntoView({ block: 'nearest' }); } catch (e) { /* لا بأس */ } }); // الرسالة والزر ظاهران على الجوال
+  }
+  function reviewStation(i) {
+    ui.gazeArmed = false; fuseReset(); clearTimeout(ui.armT);
+    turnTo(i, 0, () => {
+      toast(`المحطة ${i + 1}: لاحظ النماذج، ثم أجب عن سؤالها مرة أخرى.`);
+      setTimeout(() => { if (!ui.overlay) openStation(i); }, 1500);
+    });
+  }
   function start() {
     askOrientation();
     $('#intro').hidden = true; $('#hud').hidden = false;
     ui.started = true; ui.overlay = null; ui.gazeArmed = true;
     updateHUD(); App.track();
-    const c = current();
+    const c = current(), d = deep;
+    if (d >= 0) clearDeep();
+    if (d >= 0 && d <= c) { reviewStation(d); return; }
+    if (d >= 0) setTimeout(() => toast(`المحطة ${d + 1} مغلقة الآن. أكمل المحطة ${c + 1} أولًا.`, 3600), 600);
     if (c < 4) autoTurn(c); else setTimeout(openFinal, 400);
   }
   function setupIntro() {
@@ -1000,6 +1030,14 @@
     go.disabled = false; $('#loadMsg').hidden = true;
     if (n > 0 && n < 4) { go.textContent = `تابع رحلتك (${n} من 4)`; rs.hidden = false; }
     else if (n === 4) { go.textContent = 'راجع رحلتك'; rs.hidden = false; }
+    deep = readDeep(); showDeep();
+    window.addEventListener('hashchange', () => {
+      const d = readDeep(); if (d < 0) return;
+      if (!ui.started) { deep = d; showDeep(); return; }
+      if (ui.overlay) return;
+      clearDeep();
+      if (d <= current()) reviewStation(d); else toast(`المحطة ${d + 1} مغلقة الآن. أكمل المحطة ${current() + 1} أولًا.`, 3600);
+    });
     go.onclick = start;
     rs.onclick = () => { state = fresh(); save(); stations.forEach(S => { S.state = null; }); paint(false); start(); };
   }

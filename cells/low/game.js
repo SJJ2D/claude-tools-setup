@@ -251,7 +251,7 @@ const BASKET_SVG = c => `<svg class="bk" viewBox="0 0 80 44" aria-hidden="true">
 const runPts = () => Math.max(0, R.pts - 5 * R.hints);
 const liveStars = () => { const p = R.mis + R.hints; return p === 0 ? 3 : p <= 2 ? 2 : 1; };
 function upd() {
-  $('#rpts').textContent = runPts();
+  $('#rpts').textContent = runPts(); { const _n = runPts(); const _u = document.getElementById('rptsu'); if (_u) _u.textContent = _n >= 3 && _n <= 10 ? 'نقاط' : 'نقطة'; }
   $('#rprog').style.width = Math.min(100, R.done / R.total * 100) + '%';
   const s = liveStars(), ls = $('.live-stars');
   ls.innerHTML = [0, 1, 2].map(k => I.star(k < s)).join(''); ls.setAttribute('aria-label', `النجوم الآن: ${s} من 3`);
@@ -274,7 +274,7 @@ function startStage(i) {
       <div class="srow">
         <span class="pill">المرحلة ${i + 1} من 4</span>
         <span class="live-stars" role="img"></span>
-        <span class="pts-pill"><b id="rpts">0</b> نقطة</span>
+        <span class="pts-pill"><b id="rpts">0</b> <span id="rptsu">نقطة</span></span>
       </div>
       <h2>${st.title}</h2>
       <p class="sub">${st.sub}</p>
@@ -456,7 +456,10 @@ function stage1(body) {
 /* =====================================================================
    المرحلة 2: ماذا أرى؟ (مجهر رقمي بشريط تكبير)
    ===================================================================== */
-const MAXM = 400, FOUNDM = 140;
+/* التكبير متسق في اللعبة كلها: خلايا الفلين في المرحلة 1 تظهر بتكبير 40 مرة، وكذلك خلايا الورقة والجلد هنا.
+   ويتفق ذلك مع الكتاب (ص 21): ترى خلايا الورقة بالقوة الصغرى، ثم تكشف القوة الكبرى تفاصيل داخلها. */
+const MAXM = 400, FOUNDM = 40;
+const CELL_K = 2.4; // حجم الخلية في الرسم: عند 40 مرة تبدو الخلايا وحدات واضحة منفصلة، كما تبدو خلايا الفلين في المرحلة 1
 function leafPath(c) { c.beginPath(); c.moveTo(0, -112); c.bezierCurveTo(58, -82, 76, 8, 0, 104); c.bezierCurveTo(-76, 8, -58, -82, 0, -112); c.closePath(); }
 function leafMacro(c, m) {
   c.lineCap = 'round';
@@ -487,7 +490,7 @@ function handMacro(c, m) {
   c.fillStyle = 'rgba(255,255,255,.55)'; [[-43.5, -54], [-16, -76], [14, -72], [42, -52]].forEach(([x, y]) => { rr(c, x - 7, y, 14, 12, 6); c.fill(); });
 }
 function leafCells(c, W, s, cam, a) {
-  const cw = 0.27, ch = 0.17, hx = W / 2 / s, x0 = cam.x - hx, x1 = cam.x + hx, y0 = cam.y - hx, y1 = cam.y + hx, cpx = ch * s, gap = Math.max(0.6, cpx * 0.07);
+  const cw = 0.27 * CELL_K, ch = 0.17 * CELL_K, hx = W / 2 / s, x0 = cam.x - hx, x1 = cam.x + hx, y0 = cam.y - hx, y1 = cam.y + hx, cpx = ch * s, gap = Math.max(0.6, cpx * 0.07);
   c.save(); c.globalAlpha = a; c.fillStyle = '#3f7f2c'; c.fillRect(0, 0, W, W);
   for (let j = Math.floor(y0 / ch) - 1; j <= Math.ceil(y1 / ch) + 1; j++) {
     const off = (j & 1) ? cw / 2 : 0;
@@ -510,7 +513,7 @@ function leafCells(c, W, s, cam, a) {
   c.restore();
 }
 function skinCells(c, W, s, cam, a) {
-  const r = 0.105, hw = Math.sqrt(3) * r, vh = 1.5 * r, hx = W / 2 / s, x0 = cam.x - hx, x1 = cam.x + hx, y0 = cam.y - hx, y1 = cam.y + hx, cpx = 2 * r * s;
+  const r = 0.105 * CELL_K, hw = Math.sqrt(3) * r, vh = 1.5 * r, hx = W / 2 / s, x0 = cam.x - hx, x1 = cam.x + hx, y0 = cam.y - hx, y1 = cam.y + hx, cpx = 2 * r * s;
   const jv = (x, y) => { const qx = Math.round(x * 1e4), qy = Math.round(y * 1e4); return [x + (hash(qx, qy) - 0.5) * 0.36 * r, y + (hash(qy + 3, qx) - 0.5) * 0.36 * r]; };
   c.save(); c.globalAlpha = a; c.fillStyle = '#c3897a'; c.fillRect(0, 0, W, W);
   c.lineWidth = Math.max(0.8, cpx * 0.035); c.strokeStyle = '#b06f60'; c.lineJoin = 'round';
@@ -541,7 +544,7 @@ function makeScope(canvas) {
     c.save(); c.beginPath(); c.arc(W / 2, W / 2, W / 2, 0, 6.283); c.clip();
     const g = c.createRadialGradient(W / 2, W / 2, W * 0.1, W / 2, W / 2, W / 2); g.addColorStop(0, '#fffdf3'); g.addColorStop(1, '#efe3c4'); c.fillStyle = g; c.fillRect(0, 0, W, W);
     const k = W * 0.8 / 250, s = k * m, fp = FP[st.sample], cam = { x: fp.x * (1 - 1 / m), y: fp.y * (1 - 1 / m) };
-    const aCells = sstep(24, 75, m), aMacro = 1 - sstep(32, 100, m);
+    const aCells = sstep(12, 36, m), aMacro = 1 - sstep(14, 36, m); // عند 40 مرة: الخلايا ظاهرة تمامًا، والصورة الكبيرة اختفت
     if (aCells > 0.01) (st.sample === 'leaf' ? leafCells : skinCells)(c, W, s, cam, aCells);
     if (aMacro > 0.01) { c.save(); c.globalAlpha = aMacro; c.translate(W / 2, W / 2); c.scale(s, s); c.translate(-cam.x, -cam.y); (st.sample === 'leaf' ? leafMacro : handMacro)(c, m); c.restore(); }
     const v = c.createRadialGradient(W / 2, W / 2, W * 0.34, W / 2, W / 2, W / 2); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.35)'); c.fillStyle = v; c.fillRect(0, 0, W, W);
@@ -574,14 +577,15 @@ function stage2(body) {
   const seen = { leaf: false, skin: false };
   let asked = false;
   instr('اختر عيّنة، ثم حرّك شريط التكبير ببطء حتى تظهر <b>أشكال صغيرة تتكرر</b>.', 'zoom');
-  const fmt = m => (m < 1.5 ? 'بالعين المجردة' : 'قوة التكبير: ' + times(m < 10 ? Math.round(m) : m < 100 ? Math.round(m / 5) * 5 : Math.round(m / 10) * 10));
+  const roundM = m => (m < 10 ? Math.round(m) : m < 100 ? Math.round(m / 5) * 5 : Math.round(m / 10) * 10);
+  const fmt = m => (m < 1.5 ? 'بالعين المجردة' : 'قوة التكبير: ' + times(roundM(m)));
   function setV(v) {
     v = Math.max(0, Math.min(100, v)); zr.value = v;
     const m = Math.pow(MAXM, v / 100); sc.st.m = m; zl.textContent = fmt(m); sc.req();
-    if (m >= FOUNDM && !seen[sc.st.sample]) {
+    if (roundM(m) >= FOUNDM && !seen[sc.st.sample]) { // الرقم المكتوب للتلميذ هو الذي يُقارَن
       seen[sc.st.sample] = true; flag.classList.add('show'); setTimeout(() => flag.classList.remove('show'), 2600);
       $(`.tab[data-s="${sc.st.sample}"]`, body).classList.add('done');
-      fb(f, true, sc.st.sample === 'leaf' ? '✔ رائع! هذه خلايا ورقة النبات. لكل خلية حدود، والخلايا تتكرر جنبًا إلى جنب.' : '✔ رائع! هذه خلايا جلد الإنسان. هي أيضًا وحدات صغيرة تتكرر جنبًا إلى جنب.');
+      fb(f, true, sc.st.sample === 'leaf' ? '✔ رائع! هذه خلايا ورقة النبات. لكل خلية حدود، والخلايا تتكرر جنبًا إلى جنب. كبّر أكثر لترى أجزاء صغيرة داخلها.' : '✔ رائع! هذه خلايا جلد الإنسان. هي أيضًا وحدات صغيرة تتكرر جنبًا إلى جنب. كبّر أكثر لترى أجزاء صغيرة داخلها.');
       good();
       if (seen.leaf && seen.skin) askQs();
       else instr('ممتاز! اختر الآن العيّنة الأخرى، وكبّرها حتى تظهر الأشكال الصغيرة.', 'zoom');
@@ -782,7 +786,7 @@ const STAGES = [
   { title: 'أجهّز المجهر', sub: 'جهّز المجهر، وشاهد خلايا الفلين كما شاهدها العالِم روبرت هوك.', acc: '#0f766e', steps: 4, render: stage1,
     hints: { place: 'المنضدة هي السطح المسطح تحت العدسة الشيئية، وعليها ملقطان يثبّتان الشريحة.', mag: 'كلما زادت قوة التكبير ظهرت الأشياء الصغيرة أكبر. جرّب أكبر قوة تكبير.', q1: 'الاسم الذي اختاره هوك هو نفسه الكلمة الأولى في عنوان درسنا.', q2: 'هل تستطيع أن ترى خلية واحدة بعينك من دون مجهر؟' } },
   { title: 'ماذا أرى؟', sub: 'كبّر ورقة نبات وجلد إنسان، واكتشف ما يتكرر فيهما.', acc: '#2f855a', steps: 4, render: stage2,
-    hints: { zoom: 'حرّك الشريط حتى نهايته تقريبًا. تظهر الأشكال الصغيرة عندما يزيد التكبير على 140 مرة.', q1: 'كل شكل صغير له حدود وفي داخله أجزاء، واسمه في عنوان درسنا.', q2: 'تذكّر: رأيت الخلايا في ورقة النبات وفي جلد الإنسان معًا.' } },
+    hints: { zoom: 'حرّك الشريط ببطء. تظهر الأشكال الصغيرة المتكررة عندما يصل التكبير إلى 40 مرة تقريبًا، وكلما زاد التكبير ظهرت تفاصيل أكثر داخلها.', q1: 'كل شكل صغير له حدود وفي داخله أجزاء، واسمه في عنوان درسنا.', q2: 'تذكّر: رأيت الخلايا في ورقة النبات وفي جلد الإنسان معًا.' } },
   { title: 'النظرية الخلوية', sub: 'أكمل أفكار النظرية الخلوية الثلاث، ثم طابق كل فكرة بمثال.', acc: '#6b46c1', steps: 7, render: stage3,
     hints: { A: 'ابدأ بالأسهل: (تنتج الخلايا) من أين؟ من خلايا حية سابقة لها. أما البطاقة التي تذكر التربة والهواء فهي دخيلة.', B: 'اقرأ المثال واسأل نفسك: هل يتحدث عن مِمَّ تتكوّن المخلوقات؟ أم عن البناء والعمل؟ أم عن الخلايا الجديدة؟' } },
   { title: 'فرز المخلوقات', sub: 'ضع كل مخلوق في السلة المناسبة: وحيد الخلية أو متعدد الخلايا.', acc: '#c05621', steps: 6, render: stage4,
@@ -825,11 +829,11 @@ function renderIntro() {
 /* ---------------- الشاشة الأخيرة ---------------- */
 function showFinal() {
   const tp = totalPts(), ts = totalStars(), errs = Object.values(S.errs).filter((v, i, a) => a.indexOf(v) === i);
-  const starters = ['اكتشفتُ أنّ المخلوقات الحية تتكوّن من …', 'نحتاج إلى المجهر لكي …', 'الفرق بين المخلوق وحيد الخلية والمخلوق متعدد الخلايا هو …'];
+  const starters = ['اكتشفتُ أنّ المخلوقات الحية تتكوّن من …', 'نحتاج إلى المجهر لكي …', 'الفرق بين المخلوق الوحيد الخلية والمخلوق المتعدد الخلايا هو …'];
   $('#scr-final').innerHTML = `
     <div class="card final-hero">
       <h2>أنهيت مغامرة المجهر!</h2>
-      <div class="bigscore"><b>${tp}</b>نقطة</div>
+      <div class="bigscore"><b>${tp}</b>${tp >= 3 && tp <= 10 ? 'نقاط' : 'نقطة'}</div>
       <div class="starsum">${I.star(true)} ${ts} من 12 نجمة</div>
       <div class="badges">${BADGES.map((b, i) => { const got = i < 4 ? S.st[i].done : ts === 12; return `<div class="bdg${got ? '' : ' off'}">${medal(b, got)}<span>${b.name}</span></div>`; }).join('')}</div>
     </div>
@@ -851,7 +855,7 @@ function showFinal() {
     </div>
     <div class="card">
       <h2>الخطوة التالية</h2>
-      <p style="margin-top:0">أجب عن 6 أسئلة قصيرة، وبعد كل سؤال تظهر لك ملاحظة تشرح الإجابة. تنجح إذا أجبت 5 أسئلة على الأقل إجابة صحيحة.</p>
+      <p style="margin-top:0">أجب عن 6 أسئلة قصيرة، وبعد كل سؤال تظهر لك ملاحظة تشرح الإجابة. تنجح إذا أجبت عن 5 أسئلة على الأقل إجابة صحيحة.</p>
       <div class="row"><a class="btn" href="quiz.html">انتقل إلى التقييم القصير</a><button class="btn alt" id="backMap" type="button">أعد مرحلة لتحسين نجومك</button></div>
     </div>`;
   show('final');

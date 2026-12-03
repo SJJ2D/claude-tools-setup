@@ -1,4 +1,6 @@
 /* المسار الثاني: رحلة 360 (أنماط خاصة بهذه الوحدة) */
+/* سمة hidden تغلب أي display (مثل .btn{display:inline-block} في style.css) */
+[hidden]{display:none!important}
 html,body{height:100%}
 body.journey{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
 .top h1{font-size:18px;line-height:1.35}
@@ -35,6 +37,8 @@ body.journey{display:flex;flex-direction:column;height:100vh;height:100dvh;overf
 .edge[hidden]{display:none}
 @keyframes nudge{50%{transform:translateX(var(--nx,0))}}
 .edge.l{--nx:-5px}.edge.r{--nx:5px}
+/* الجوال: الزر فوق مستوى العين، بعيدًا عن لوحة (مغلقة) ومؤشر النظر في وسط الشاشة */
+@media (max-width:500px){.edge{top:34%}}
 
 .toast{position:absolute;bottom:86px;left:50%;transform:translate(-50%,-6px);max-width:min(92%,460px);background:rgba(26,32,44,.92);color:#fff;border-radius:12px;padding:8px 14px;font-size:15px;text-align:center;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -138,4 +142,5 @@ body.journey{display:flex;flex-direction:column;height:100vh;height:100dvh;overf
 .how{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:6px}
 .how li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.55}
 .how svg{width:24px;height:24px;flex:none;color:var(--teal);margin-top:2px}
+.deep{margin:8px 0;font-size:15.5px;line-height:1.6}
 @media (prefers-reduced-motion:reduce){.edge,.sbtn.cur .n,.sheet{animation:none}}

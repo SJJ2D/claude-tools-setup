@@ -24,6 +24,14 @@
 #quiz .chip:hover{border-color:var(--amber)}
 #quiz .opt{line-height:1.5;color:var(--ink);min-height:50px}
 #quiz .fb{line-height:1.65}
+/* ربط كل سؤال بمحطته في الرحلة */
+#quiz .st-note{display:block;margin-top:6px;font-weight:700}
+.review{text-align:start;margin:12px 0 4px;background:var(--amberT);border-radius:12px;padding:10px 14px}
+.review b{display:block;margin-bottom:4px}
+.review ul{margin:0;padding-inline-start:20px}
+.review li{margin:4px 0;line-height:1.6}
+.review a{color:var(--teal);font-weight:800;text-underline-offset:4px}
+.review .q{color:var(--mut);font-size:14.5px}
 </style>
 </head>
 <body>
@@ -54,56 +62,106 @@
 
 <script src="../assets/quiz.js"></script>
 <script>
-Quiz.mount('#quiz', {
+const CFG = {
   title: 'تقييم رحلة 360',
   pass: 5,
   next: { href: '../ar/', label: 'انتقل إلى واجهة الهدف التعليمي' },
-  back: { href: './', label: 'أعد الرحلة' },
+  back: { href: './', label: 'عُد إلى الرحلة' },
   passMsg: 'أحسنت! أتقنت مستويات التنظيم وطريقة حصول المخلوقات على غذائها. أنت جاهز الآن للمقارنة بين الخلية النباتية والخلية الحيوانية.',
-  failMsg: 'تحتاج إلى مراجعة بعض المحطات. أعد الرحلة وركّز على الأسئلة التي أخطأت فيها، ثم جرّب التقييم مرة أخرى.',
+  failMsg: 'تحتاج إلى مراجعة بعض المحطات. عُد إلى المحطات المرتبطة بالأسئلة التي أخطأت فيها، ولاحظ نماذجها، وأجب عن أسئلتها مرة أخرى، ثم أعد التقييم.',
   questions: [
     { // 4.1
       type: 'mcq',
       q: 'ما النسيج؟',
       options: ['جزء صغير جدًا داخل الخلية', 'مجموعة من الخلايا المتشابهة تعمل معًا لتؤدي الوظيفة نفسها', 'مجموعة من الأعضاء تعمل معًا', 'مخلوق حي يتكوّن من خلية واحدة'],
       answer: 1,
-      why: 'النسيج خلايا متشابهة تعمل معًا لتؤدي الوظيفة نفسها، مثل النسيج العضلي في القلب.'
+      why: 'النسيج خلايا متشابهة تعمل معًا لتؤدي الوظيفة نفسها، مثل النسيج العضلي في القلب.',
+      st: [1, 2] // المحطة المرتبطة بالسؤال في الرحلة
     },
     { // 4.2
       type: 'order',
       q: 'رتّب مستويات التنظيم في المخلوق الحي من الأصغر إلى الأكبر.',
       items: ['خلية', 'نسيج', 'عضو', 'جهاز', 'مخلوق حي'],
-      why: 'الخلايا المتشابهة تكوّن الأنسجة، والأنسجة تكوّن الأعضاء، والأعضاء تكوّن الأجهزة، والأجهزة تكوّن المخلوق الحي.'
+      why: 'الخلايا المتشابهة تكوّن الأنسجة، والأنسجة تكوّن الأعضاء، والأعضاء تكوّن الأجهزة، والأجهزة تكوّن المخلوق الحي.',
+      st: [1, 2] // المحطة المرتبطة بالسؤال في الرحلة
     },
     { // 4.1
       type: 'mcq',
       q: 'تتكوّن ورقة النبات من عدة أنسجة تعمل معًا لصنع الغذاء. لذلك تُعدّ الورقة:',
       options: ['خلية', 'نسيجًا واحدًا', 'عضوًا', 'جهازًا'],
       answer: 2,
-      why: 'العضو يتكوّن من عدة أنسجة تعمل معًا لأداء وظيفة محددة، والورقة كذلك: أنسجتها تعمل معًا لصنع الغذاء.'
+      why: 'العضو يتكوّن من عدة أنسجة تعمل معًا لأداء وظيفة محددة، والورقة كذلك: أنسجتها تعمل معًا لصنع الغذاء.',
+      st: [2] // المحطة المرتبطة بالسؤال في الرحلة
     },
     { // 4.2
       type: 'order',
       q: 'رتّب هذه الأجزاء من جسم الإنسان من الأكبر إلى الأصغر.',
       items: ['الإنسان', 'جهاز الدوران', 'القلب', 'نسيج عضلي', 'خلية عضلية'],
-      why: 'الإنسان مخلوق حي فيه جهاز الدوران، والقلب عضو في هذا الجهاز، والقلب فيه نسيج عضلي يتكوّن من خلايا عضلية.'
+      why: 'الإنسان مخلوق حي فيه جهاز الدوران، والقلب عضو في هذا الجهاز، والقلب فيه نسيج عضلي يتكوّن من خلايا عضلية.',
+      st: [1] // المحطة المرتبطة بالسؤال في الرحلة
     },
     { // 5.1
       type: 'mcq',
       q: 'في أثناء البناء الضوئي، ما الذي تحتاج إليه الورقة، وما الذي تنتجه؟',
       options: ['تحتاج إلى السكر والأكسجين، وتنتج الماء', 'تحتاج إلى التربة وحدها، وتنتج ضوء الشمس', 'تحتاج إلى الأكسجين فقط، وتنتج ثاني أكسيد الكربون', 'تحتاج إلى ضوء الشمس والماء وثاني أكسيد الكربون، وتنتج السكر والأكسجين'],
       answer: 3,
-      why: 'يستعمل النبات ضوء الشمس والماء وثاني أكسيد الكربون ليصنع السكر غذاءً له في أوراقه، ويخرج منها الأكسجين.'
+      why: 'يمتص النبات طاقة ضوء الشمس، ويستعمل الماء وثاني أكسيد الكربون ليصنع السكر غذاءً له في أوراقه، ويخرج منها الأكسجين.',
+      st: [3] // المحطة المرتبطة بالسؤال في الرحلة
     },
     { // 5.2
       type: 'mcq',
       q: 'في السلسلة (نبات ← أرنب ← صقر)، لماذا يُعدّ الصقر مستهلكًا؟',
       options: ['لأنه يحصل على غذائه من أكل حيوانات أخرى مثل الأرنب', 'لأنه يصنع غذاءه بالبناء الضوئي', 'لأنه يطير في السماء', 'لأنه يمتص غذاءه من الهواء'],
       answer: 0,
-      why: 'المستهلك لا يصنع غذاءه بنفسه، بل يأكل مخلوقات أخرى. الصقر يأكل الأرنب، والأرنب يأكل النبات الذي يصنع غذاءه بنفسه.'
+      why: 'المستهلك لا يصنع غذاءه بنفسه، بل يأكل مخلوقات أخرى. الصقر يأكل الأرنب، والأرنب يأكل النبات الذي يصنع غذاءه بنفسه.',
+      st: [4] // المحطة المرتبطة بالسؤال في الرحلة
     }
   ]
-});
+};
+Quiz.mount('#quiz', CFG);
+
+/* ربط الأخطاء بمحطات الرحلة (محليًا في هذه الصفحة، من غير تعديل محرك التقييم المشترك):
+   - بعد الإجابة الخاطئة فقط تظهر تحت الملاحظة المحطة المرتبطة بالسؤال.
+   - إذا لم يبلغ التلميذ معيار النجاح، تعرض شاشة النتيجة روابط مباشرة إلى تلك المحطات (./#station=رقم). */
+(function () {
+  const STN = { 1: 'مستويات التنظيم في الإنسان', 2: 'مستويات التنظيم في النبات', 3: 'مصنع الغذاء', 4: 'من يأكل ماذا؟' };
+  const root = document.querySelector('#quiz'), qs = CFG.questions, wrong = new Set();
+  const plain = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.replace(/\s+/g, ' ').trim(); };
+  const idx = new Map(qs.map((q, k) => [plain(q.q), k]));
+  const andJoin = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(' و') + ' و' + a[a.length - 1];
+  const qWord = ns => ns.length === 1 ? 'السؤال ' + ns[0] : ns.length === 2 ? 'السؤالان ' + ns[0] + ' و' + ns[1] : 'الأسئلة ' + ns.slice(0, -1).join(' و') + ' و' + ns[ns.length - 1];
+  function onAnswer(card, k) {
+    const fb = card.querySelector('.fbx .fb');
+    if (!fb || fb.dataset.st) return;
+    fb.dataset.st = '1';
+    if (!fb.classList.contains('bad')) { wrong.delete(k); return; }
+    wrong.add(k);
+    const list = qs[k].st.map(n => 'المحطة ' + n + ' (' + STN[n] + ')');
+    fb.insertAdjacentHTML('beforeend', '<span class="st-note">للمراجعة: عُد إلى ' + andJoin(list) + ' في الرحلة.</span>');
+  }
+  function onResult(card) {
+    if (card.dataset.st) return;
+    card.dataset.st = '1';
+    const failMsg = card.querySelector('p.bad'), passMsg = card.querySelector('p.ok');
+    const failed = failMsg ? true : passMsg ? false : (qs.length - wrong.size) < CFG.pass;
+    if (!failed || !wrong.size) return;
+    const by = {}; // المحطة ← أرقام الأسئلة الخاطئة
+    [...wrong].sort((a, b) => a - b).forEach(k => qs[k].st.forEach(n => { (by[n] = by[n] || []).push(k + 1); }));
+    const sts = Object.keys(by).map(Number).sort((a, b) => a - b);
+    const html = '<div class="review" id="review"><b>المحطات المرتبطة بالأسئلة التي أخطأت فيها:</b><ul>' +
+      sts.map(n => '<li><a href="./#station=' + n + '">المحطة ' + n + ': ' + STN[n] + '</a> <span class="q">(' + qWord(by[n]) + ')</span></li>').join('') + '</ul></div>';
+    (failMsg || card.querySelector('h2')).insertAdjacentHTML('afterend', html);
+    const back = [...card.querySelectorAll('a')].find(a => a.getAttribute('href') === CFG.back.href && !a.closest('#review'));
+    if (back) { back.href = './#station=' + sts[0]; back.textContent = sts.length === 1 ? 'عُد إلى المحطة ' + sts[0] : 'ابدأ بالمحطة ' + sts[0]; }
+  }
+  function sync() {
+    const card = root.querySelector('.card'), h2 = card && card.querySelector('h2');
+    if (!h2) return;
+    const k = idx.get(h2.textContent.replace(/\s+/g, ' ').trim());
+    if (k !== undefined) onAnswer(card, k); else onResult(card);
+  }
+  new MutationObserver(sync).observe(root, { childList: true, subtree: true });
+})();
 </script>
 </body>
 </html>

@@ -60,7 +60,7 @@
               'فيهما بلاستيدات خضراء.',
               'راقب الفتحة بينهما جيدًا: هل تبقى كما هي؟'],
       probe: 'ماذا يحدث للثغر عندما يتغير شكل الخليتين؟',
-      self: 'الخليتان الحارستان زوج حول فتحة صغيرة في الورقة.',
+      self: 'الخلايا الحارسة أزواج، وكل زوج منها يحيط بفتحة صغيرة في الورقة.',
       just: { options: ['خليتان متقابلتان حول الثغر، يتغير شكلهما فيتسع الثغر أو يضيق.',
                         'خلية واحدة طويلة لها امتداد في التربة.',
                         'قرص مقعر بلا نواة.'],
@@ -108,7 +108,8 @@
   };
   var JOB_ORDER = ['msg', 'food', 'oxy', 'stoma', 'water', 'move'];
 
-  /* مهمة التصميم: لكل صفة تقدير (key أساسية، good مفيدة، ok لا تضر، no لا تخدم المهمة) */
+  /* مهمة التصميم: لكل صفة تقدير (key أساسية، must لازمة لكل خلية نباتية، good مفيدة، ok لا تضر، no لا تخدم المهمة).
+     plant: المهمة لخلية نباتية، فلا تنال النجمة الثالثة إلا بالجدار الخلوي (كتاب الطالب ص 23). */
   var FEATS = [
     { id: 'mito', name: 'ميتوكندريا كثيرة' },
     { id: 'vac', name: 'فجوة عصارية كبيرة' },
@@ -125,19 +126,19 @@
              vac:  ['no', 'الفجوة العصارية تخزن الماء والغذاء، لكنها ليست مصدر الطاقة.'],
              chl:  ['no', 'البلاستيدات الخضراء تصنع الغذاء، أما مصدر طاقة الخلية فهو الميتوكندريا.'],
              wall: ['no', 'الجدار الخلوي يدعم الخلية ويحميها، ولا يزيد طاقتها.'] } },
-    { id: 'store', name: 'خلية تخزن ماءً كثيرًا', icon: 'water',
+    { id: 'store', name: 'خلية تخزن ماءً كثيرًا', icon: 'water', plant: true,
       story: 'خلية في نبتة صحراوية تخزن الماء لأيام الجفاف.',
       ask: 'أيّ تركيب يشبه البالون ويخزن الماء؟', key: 'vac',
       fit: { vac:  ['key', 'الفجوة العصارية تخزن الماء، وكلما كبرت خزنت ماءً أكثر.'],
-             wall: ['good', 'الجدار الخلوي الصلب يدعم الخلية ويحافظ على شكلها وهي ممتلئة بالماء.'],
+             wall: ['must', 'هذه خلية نباتية، والجدار الخلوي الصلب يدعمها ويحافظ على شكلها وهي ممتلئة بالماء.'],
              long: ['ok', 'الشكل الطويل لا يضر، لكن الذي يخزن الماء هو الفجوة العصارية.'],
              mito: ['no', 'الميتوكندريا مصدر الطاقة، ولا تخزن الماء.'],
              chl:  ['no', 'البلاستيدات الخضراء تصنع الغذاء، ولا تخزن الماء.'] } },
-    { id: 'light', name: 'خلية تمتص ضوءًا كثيرًا', icon: 'food',
+    { id: 'light', name: 'خلية تمتص ضوءًا كثيرًا', icon: 'food', plant: true,
       story: 'خلية في ورقة نبات تصنع غذاءً كثيرًا من ضوء الشمس.',
       ask: 'أيّ تركيب فيه الكلوروفيل الذي يمتص ضوء الشمس؟', key: 'chl',
       fit: { chl:  ['key', 'البلاستيدات الخضراء فيها الكلوروفيل الذي يمتص ضوء الشمس لصنع الغذاء.'],
-             wall: ['good', 'هذه خلية نباتية، والجدار الخلوي يدعمها ويحميها.'],
+             wall: ['must', 'هذه خلية نباتية، والجدار الخلوي يدعمها ويكسبها شكلها ويحميها.'],
              long: ['good', 'الخلية العمادية طويلة، فتتسع لبلاستيدات خضراء كثيرة.'],
              vac:  ['ok', 'الخلية النباتية فيها عادة فجوة عصارية كبيرة، لكنها لا تمتص الضوء.'],
              mito: ['no', 'الميتوكندريا مصدر الطاقة، أما امتصاص الضوء فعمل البلاستيدات الخضراء.'] } }
@@ -508,17 +509,19 @@
     function shuffle(a) { return a.map(function (v) { return [Math.random(), v]; }).sort(function (x, y) { return x[0] - y[0]; }).map(function (x) { return x[1]; }); }
     function esc(t) { return String(t).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); }
 
+    // تمييز العدد: من 3 إلى 10 (ومثلها 105 و110) جمع، وما سواها مفرد (0 و15 و20 و100 ... نقطة)
+    function nqt(n) { var r = n % 100; return r >= 3 && r <= 10 ? 'نقاط' : 'نقطة'; }
     function toast(msg, kind) { var t = $('#toast'); t.textContent = msg; t.className = 'toast show ' + (kind || ''); clearTimeout(toastT); toastT = setTimeout(function () { t.className = 'toast'; }, 2600); }
     function addPts(n, why) {
       if (!n) return; S.pts += n; save(); renderStatus();
       var p = $('#pts'); p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop');
-      toast('+' + n + ' نقاط: ' + why, 'gold');
+      toast('+' + n + ' ' + nqt(n) + ': ' + why, 'gold');
     }
 
     /* ---------- الحالة والشريط ---------- */
     function renderStatus() {
       var ph = $('#phase'), tip = $('#tip');
-      $('#ptsN').textContent = S.pts;
+      $('#ptsN').textContent = S.pts; $('#ptsW').textContent = nqt(S.pts);
       if (S.phase === 'explore') {
         ph.textContent = 'المرحلة 1 من 3: اجمع الأدلة';
         tip.textContent = evCount() < 6 ? 'انظر حولك، واضغط أيّ خزانة لتفتح بطاقة الدليل.' : 'جمعت الأدلة كلها! اضغط (ابدأ التحدي).';
@@ -715,7 +718,7 @@
     function buildDesign() {
       var d = $('#design'); d.dataset.built = 1;
       d.innerHTML = '<div class="dwrap">' +
-        '<div class="card dhead"><span class="kick">المرحلة 3 من 3 · مهمة إبداعية</span><h2>صمّم خلية لمهمة جديدة</h2><p>اقترح على أمين المتحف خلية لمهمة جديدة. اختر مهمة، ثم أعطِ خليتك الصفات التي تساعدها على أدائها. تذكّر ما رأيته في المتحف: شكل الخلية وتراكيبها تناسب وظيفتها.</p></div>' +
+        '<div class="card dhead"><span class="kick">المرحلة 3 من 3 · مهمة إبداعية</span><h2>صمّم خلية لمهمة جديدة</h2><p>اقترح على أمين المتحف خلية لمهمة جديدة. اختر مهمة، ثم أعطِ خليتك الصفات التي تساعدها على أدائها. تذكّر ما رأيته في المتحف: شكل الخلية وتراكيبها يناسبان وظيفتها.</p></div>' +
         '<div class="card"><h3><span class="sn">1</span>اختر المهمة</h3><div class="missions">' + MISSIONS.map(function (m) {
           return '<button type="button" class="mis" data-m="' + m.id + '"><span class="ji">' + IC[m.icon] + '</span><span><b>' + m.name + '</b><small>' + m.story + '</small></span><span class="mst" data-ms="' + m.id + '"></span></button>';
         }).join('') + '</div></div>' +
@@ -779,13 +782,19 @@
       if (!chosen.length) { fb.innerHTML = '<div class="fb bad">لم تضف أي صفة بعد. اضغط صفة أو أكثر من القائمة.</div>'; return; }
       dAttempts[dm] = (dAttempts[dm] || 0) + 1;
       var hasKey = !!df[m.key], extra = chosen.filter(function (f) { return m.fit[f.id][0] === 'no'; }).length;
-      var stars = !hasKey ? 1 : extra ? 2 : 3;
-      var mark = { key: ['✔', 'k', 'أساسية'], good: ['✔', 'g', 'مفيدة'], ok: ['•', 'o', 'لا تضر'], no: ['✘', 'n', 'لا تخدم المهمة'] };
+      var noWall = !!m.plant && !df.wall;   // خلية نباتية بلا جدار خلوي: لا تنال النجمة الثالثة
+      var stars = (!hasKey || noWall) ? 1 : extra ? 2 : 3;   // الخلية النباتية بلا جدار لا تُحتسب تصميمًا ناجحًا
+      var mark = { key: ['✔', 'k', 'أساسية'], must: ['✔', 'g', 'لازمة'], good: ['✔', 'g', 'مفيدة'], ok: ['•', 'o', 'لا تضر'], no: ['✘', 'n', 'لا تخدم المهمة'] };
+      var WALL = 'خليتك نباتية، وكل خلية نباتية لها جدار خلوي يدعمها ويكسبها شكلها ويحميها.';
+      var EXTRA = extra === 1 ? 'فيها صفة لا تحتاج إليها' : 'فيها صفات لا تحتاج إليها', DEL = extra === 1 ? 'احذف الصفة التي لا تخدم المهمة' : 'احذف الصفات التي لا تخدم المهمة';
       var html = '<div class="verdict v' + stars + '"><div class="stars" aria-label="' + stars + ' من 3 نجوم">' + [1, 2, 3].map(function (k) { return '<span class="' + (k <= stars ? 'on' : '') + '">★</span>'; }).join('') + '</div>';
       if (!hasKey) html += '<p><b>ينقص تصميمك أهم صفة لهذه المهمة.</b> اسأل نفسك: ' + m.ask + (dAttempts[dm] >= 3 ? ' (تلميح: ابحث عن (' + FEATS.filter(function (f) { return f.id === m.key; })[0].name + ')).' : '') + '</p>';
-      else if (extra) html += '<p><b>خليتك تؤدي المهمة،</b> لكن فيها صفات لا تحتاج إليها. احذفها ليصبح تصميمك أدق.</p>';
+      else if (noWall && extra) html += '<p><b>لم تكتمل خليتك بعد: ينقصها تركيب مهم، و' + EXTRA + '.</b> ' + WALL + ' أضف (جدار خلوي)، و' + DEL + '، ثم افحص تصميمك مرة أخرى.</p>';
+      else if (noWall) html += '<p><b>لم تكتمل خليتك بعد: ينقصها تركيب مهم.</b> ' + WALL + ' أضف (جدار خلوي)، ثم افحص تصميمك مرة أخرى.</p>';
+      else if (extra) html += '<p><b>خليتك تؤدي المهمة،</b> لكن ' + EXTRA + '. احذفها ليصبح تصميمك أدق.</p>';
       else html += '<p><b>تصميم ممتاز!</b> كل صفة اخترتها تخدم المهمة أو لا تضرها.</p>';
-      html += '<ul class="fitl">' + chosen.map(function (f) { var r = m.fit[f.id], mk = mark[r[0]]; return '<li class="' + mk[1] + '"><span class="mk">' + mk[0] + '</span><span><b>' + f.name + ' (' + mk[2] + '):</b> ' + r[1] + '</span></li>'; }).join('') + '</ul></div>';
+      html += '<ul class="fitl">' + chosen.map(function (f) { var r = m.fit[f.id], mk = mark[r[0]]; return '<li class="' + mk[1] + '"><span class="mk">' + mk[0] + '</span><span><b>' + f.name + ' (' + mk[2] + '):</b> ' + r[1] + '</span></li>'; }).join('') +
+        (hasKey && noWall ? '<li class="n"><span class="mk">!</span><span><b>جدار خلوي (ينقص خليتك):</b> كل خلية نباتية لها جدار خلوي.</span></li>' : '') + '</ul></div>';
       fb.innerHTML = html;
       if (stars >= 2) {
         var prev = S.design[dm] || 0;
