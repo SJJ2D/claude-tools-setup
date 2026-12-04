@@ -67,8 +67,23 @@
     sfx(true); }
   const hintBtn = (hint, box) => hint ? h('button', { class: 'btn soft', type: 'button', onclick: () => say(box, 'info', 'تَلْميحٌ: ' + hint) }, ico('bulb'), 'تَلْميحٌ') : '';
 
+  /* ---------- التعليق الصوتي المسجّل (اختياري، لا يعمل إلا بضغطة) ---------- */
+  const AUD = new Audio(); AUD.preload = 'none'; let audBtn = null, queue = [];
+  const spk = () => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', 'sst');
+    s.innerHTML = '<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>'; return s; };
+  const readOff = () => { const b = $('#bRead'); b && b.setAttribute('aria-pressed', 'false'); };
+  function audStop() { AUD.pause(); queue = []; if (audBtn) audBtn.classList.remove('on'); audBtn = null; }
+  function audPlay(b) { if (audBtn) audBtn.classList.remove('on'); audBtn = b; b.classList.add('on'); AUD.src = 'audio/' + b.dataset.a + '.mp3';
+    const pr = AUD.play(); pr && pr.catch(() => {}); }
+  const audNext = () => { if (audBtn) audBtn.classList.remove('on'); audBtn = null; if (queue.length) audPlay(queue.shift()); else readOff(); };
+  AUD.onended = audNext;
+  AUD.onerror = () => { if (audBtn) audBtn.classList.add('hidden'); audNext(); };
+  const hasAud = id => window.AUDIO_IDS && AUDIO_IDS.indexOf(id) >= 0;
+  const listen = id => { if (!hasAud(id)) return ''; const b = h('button', { class: 'say', type: 'button', 'data-a': id, 'aria-label': 'اِسْتَمِعْ' }, spk(), h('span', null, 'اِسْتَمِعْ'));
+    b.onclick = e => { e.stopPropagation(); if (audBtn === b && !AUD.paused) { audStop(); readOff(); return; } queue = []; readOff(); audPlay(b); }; return b; };
+
   /* ---------- سؤال اختيار / صح وخطأ ---------- */
-  function choiceQ(q, n, onDone) {
+  function choiceQ(q, n, onDone, aid) {
     const fb = fbBox(); let wrong = 0, done = false, showB = null;
     const tf = q.type === 'tf';
     let opts = tf ? [['صَحيحٌ', true, '✓'], ['خَطَأٌ', false, '✗']] : q.o.map((t, i) => [t, i]);
@@ -84,11 +99,11 @@
             actions.append(showB); } } };
       return b; });
     const actions = h('div', { class: 'actbar' }, q.hint ? hintBtn(q.hint, fb) : '');
-    return h('div', { class: 'q' }, h('div', { class: 'qt' }, n ? h('span', { class: 'qn ui' }, AR(n)) : '', h('span', null, q.q)),
+    return h('div', { class: 'q' }, h('div', { class: 'qt' }, n ? h('span', { class: 'qn ui' }, AR(n)) : '', h('span', null, q.q, aid ? listen(aid) : '')),
       tf ? h('div', { class: 'tfrow' }, btns) : btns, actions, fb);
   }
   /* ---------- إجابة قصيرة ---------- */
-  function shortQ(q, n, onDone) {
+  function shortQ(q, n, onDone, aid) {
     const fb = fbBox(), ta = h('textarea', { 'aria-label': 'اكتب إجابتك', placeholder: 'اُكْتُبْ إِجابَتَكَ هُنا…' }); let tries = 0, done = false;
     const model = () => h('span', null, (q.open ? 'مِثالٌ: ' : 'إِجابَةٌ نَموذَجِيَّةٌ: '), h('b', null, q.model.replace(/^مِثالٌ: /, '')));
     const chk = h('button', { class: 'btn main', type: 'button', onclick: () => {
@@ -98,15 +113,15 @@
       if (tries >= 2 && !$('.mdl', act)) act.append(h('button', { class: 'btn mdl', type: 'button', onclick: e => { e.target.remove(); say(fb, 'info', ''); fb.append(model()); if (!done) { done = true; onDone && onDone(tries); } } }, 'أَرِني إِجابَةً نَموذَجِيَّةً'));
     } }, 'تَحَقَّقْ');
     const act = h('div', { class: 'actbar' }, chk);
-    return h('div', { class: 'q' }, h('div', { class: 'qt' }, n ? h('span', { class: 'qn ui' }, AR(n)) : '', h('span', null, q.q)), ta, act, fb);
+    return h('div', { class: 'q' }, h('div', { class: 'qt' }, n ? h('span', { class: 'qn ui' }, AR(n)) : '', h('span', null, q.q, aid ? listen(aid) : '')), ta, act, fb);
   }
-  function anyQ(q, n, onDone) { return q.type === 'short' ? shortQ(q, n, onDone) : choiceQ(q, n, onDone); }
+  function anyQ(q, n, onDone, aid) { return q.type === 'short' ? shortQ(q, n, onDone, aid) : choiceQ(q, n, onDone, aid); }
 
   /* ---------- الأنشطة ---------- */
   const ACT = {};
-  ACT.mcq = (a, area, fb, done) => {
-    if (a.story) area.append(h('div', { class: 'story' }, h('b', null, 'القِصَّةُ: '), a.story));
-    let left = a.qs.length; a.qs.forEach((q, i) => area.append(choiceQ(Object.assign({ type: 'mcq' }, q), i + 1, () => { if (--left === 0) done(); })));
+  ACT.mcq = (a, area, fb, done, L, j) => { const pre = L.id + '-a' + j;
+    if (a.story) area.append(h('div', { class: 'story' }, h('b', null, 'القِصَّةُ: '), a.story, listen(pre + 's')));
+    let left = a.qs.length; a.qs.forEach((q, i) => area.append(choiceQ(Object.assign({ type: 'mcq' }, q), i + 1, () => { if (--left === 0) done(); }, pre + 'q' + i)));
   };
   ACT.match = (a, area, fb, done) => {
     const L = shuffle(a.pairs.map((p, i) => [p[0], i])), R = shuffle(a.pairs.map((p, i) => [p[1], i]), true);
@@ -265,20 +280,20 @@
   /* ---------- عرض الكتل ---------- */
   function blocks(L, list, root) {
     let pillarGrid = null;
-    list.forEach(b => {
+    list.forEach((b, bi) => { const id = L.id + '-b' + bi;
       if (b.t !== 'pillar') pillarGrid = null;
       switch (b.t) {
-        case 'p': root.append(h('p', { class: 'lead' }, b.x)); break;
+        case 'p': root.append(h('p', { class: 'lead' }, b.x, listen(id))); break;
         case 'hadith': root.append(h('blockquote', { class: 'hadith' }, h('div', null, 'قالَ رَسولُ اللهِ ﷺ: ', b.x), b.note ? h('div', { class: 'src', style: 'font-weight:400' }, b.note) : '', h('span', { class: 'cite' }, '(' + b.src + ')'))); break;
         case 'ayah': root.append(h('blockquote', { class: 'ayah' }, h('span', { class: 'q' }, '﴿' + b.x + '﴾'), h('span', { class: 'cite' }, '[' + b.src + ']'))); break;
-        case 'box': root.append(h('div', { class: 'box' }, b.x)); break;
+        case 'box': root.append(h('div', { class: 'box' }, b.x, listen(id))); break;
         case 'note': root.append(h('div', { class: 'note' }, b.x)); break;
-        case 'list': root.append(h('div', { class: 'card tint' }, h('b', null, 'مِنْ آدابِ الإِحْسانِ إِلى الجيرانِ أَنْ:'), h('ul', { class: 'dots' }, b.items.map(x => h('li', null, x))))); break;
-        case 'img': root.append(h('figure', { class: 'card', style: 'text-align:center;margin:1rem 0' }, img(b.img, b.cap), h('figcaption', null, b.cap))); break;
+        case 'list': root.append(h('div', { class: 'card tint' }, h('b', null, 'مِنْ آدابِ الإِحْسانِ إِلى الجيرانِ أَنْ:'), listen(id), h('ul', { class: 'dots' }, b.items.map(x => h('li', null, x))))); break;
+        case 'img': root.append(h('figure', { class: 'card', style: 'text-align:center;margin:1rem 0' }, img(b.img, b.cap), h('figcaption', null, b.cap, listen(id)))); break;
         case 'pillar': if (!pillarGrid) { pillarGrid = h('div', { class: 'pillars' }); root.append(pillarGrid); }
-          pillarGrid.append(h('div', { class: 'pillar' }, h('span', { class: 'pn ui' }, b.n), h('h3', null, b.name), img(b.img, b.name), h('span', { class: 'tag-src' }, 'صورَةٌ مِنْ كِتابِ الطّالِبِ'), h('p', null, b.x))); break;
-        case 'steps': root.append(h('ol', { class: 'steps' }, b.list.map(([im, t]) => h('li', null, img(im, t), h('div', null, t))))); break;
-        case 'photos': root.append(h('div', { class: 'photos' }, b.list.map(([im, t]) => h('figure', { class: 'card', style: 'text-align:center' }, img(im, t), h('figcaption', null, t))))); break;
+          pillarGrid.append(h('div', { class: 'pillar' }, h('span', { class: 'pn ui' }, b.n), h('h3', null, b.name), img(b.img, b.name), h('span', { class: 'tag-src' }, 'صورَةٌ مِنْ كِتابِ الطّالِبِ'), h('p', null, b.x), listen(id))); break;
+        case 'steps': root.append(h('ol', { class: 'steps' }, b.list.map(([im, t], j) => h('li', null, img(im, t), h('div', null, t), listen(id + '-' + j))))); break;
+        case 'photos': root.append(h('div', { class: 'photos' }, b.list.map(([im, t], j) => h('figure', { class: 'card', style: 'text-align:center' }, img(im, t), h('figcaption', null, t), listen(id + '-' + j))))); break;
         case '3d': { const fn = { house: learnHouse, fareej: learnFareej, mosque: learnMosque }[b.scene]; fn && fn(L, root, b.cap); break; }
       }
     });
@@ -318,31 +333,31 @@
   };
   R.intro = (s, p) => { const L = p.L, hk = L.hook;
     head(s, L, L.title);
-    s.append(h('h2', null, 'أَهْدافي في هذا الدَّرْسِ'), h('p', { class: 'src' }, 'في نِهايَةِ الدَّرْسِ أَسْتَطيعُ أَنْ:'),
+    s.append(h('h2', null, 'أَهْدافي في هذا الدَّرْسِ ', listen(L.id + '-goals')), h('p', { class: 'src' }, 'في نِهايَةِ الدَّرْسِ أَسْتَطيعُ أَنْ:'),
       h('ol', { class: 'goals' }, L.goals.map((g, i) => h('li', null, h('span', { class: 'n ui' }, AR(i + 1)), h('span', null, g)))));
     const ans = h('div', { class: 'fb' }); let shown = false;
     s.append(h('h2', { style: 'margin-top:1.2rem' }, 'هَيّا نُفَكِّرُ'), h('div', { class: 'hook' }, h('svg', { class: 'av', 'aria-hidden': 'true', html: '<use href="#' + hk.who + '"/>' }),
-      h('div', { class: 'bubble' }, h('p', null, hk.text), h('p', { class: 'qq' }, hk.q),
-        h('button', { class: 'btn soft', type: 'button', onclick: e => { if (shown) return; shown = true; e.currentTarget.remove(); say(ans, 'info', hk.a); } }, 'فَكَّرْتُ، أَرِني الجَوابَ'), ans)));
+      h('div', { class: 'bubble' }, h('p', null, hk.text), h('p', { class: 'qq' }, hk.q, listen(L.id + '-hook')),
+        h('button', { class: 'btn soft', type: 'button', onclick: e => { if (shown) return; shown = true; e.currentTarget.remove(); say(ans, 'info', hk.a); ans.append(listen(L.id + '-hooka')); } }, 'فَكَّرْتُ، أَرِني الجَوابَ'), ans)));
   };
   R.learn = (s, p) => { head(s, p.L, 'أَتَعَلَّمُ: ' + p.L.title); blocks(p.L, p.L.learn, s); };
   R.words = (s, p) => { head(s, p.L, 'كَلِماتي الجَديدَةُ', 'اِضْغَطْ عَلى البِطاقَةِ لِتَقْلِبَها وَتَقْرَأَ مَعْناها، ثُمَّ اضْغَطْ مَرَّةً أُخْرى لِتُعيدَها.');
-    s.append(h('div', { class: 'flips' }, p.L.vocab.map(([t, d]) => { const b = h('button', { class: 'flip', type: 'button', 'aria-label': t + ': ' + d },
-      h('div', { class: 'in' }, h('div', { class: 'f' }, t, h('small', null, 'اِقْلِبْني')), h('div', { class: 'b' }, d))); b.onclick = () => b.classList.toggle('on'); return b; }))); };
+    s.append(h('div', { class: 'flips' }, p.L.vocab.map(([t, d], i) => { const b = h('button', { class: 'flip', type: 'button', 'aria-label': t + ': ' + d },
+      h('div', { class: 'in' }, h('div', { class: 'f' }, t, h('small', null, 'اِقْلِبْني')), h('div', { class: 'b' }, d))); b.onclick = () => b.classList.toggle('on'); return h('div', { class: 'wcard' }, b, listen(p.L.id + '-v' + i)); }))); };
   R.act = (s, p) => { const a = p.a, L = p.L;
     head(s, L, a.title);
     const lv = h('span', { class: 'lvl', title: 'مستوى النشاط' }); for (let i = 0; i < 3; i++) { const st = starSvg(); if (i >= a.level) st.style.opacity = '.25'; lv.append(st); } lv.append(' ' + LV[a.level]);
     s.querySelector('.kick').append(lv);
     const fb = fbBox(), area = h('div'), wrap = h('div');
-    s.append(h('p', { class: 'task' }, a.task), h('div', { class: 'actbar' }, hintBtn(a.hint, fb)), area, fb, wrap);
+    s.append(h('p', { class: 'task' }, a.task, listen(L.id + '-a' + p.j)), h('div', { class: 'actbar' }, hintBtn(a.hint, fb)), area, fb, wrap);
     let fin = false; const done = () => { if (fin) return; fin = true; award(p.id, wrap); };
-    (ACT[a.type] || (() => area.append('—')))(a, area, fb, done, L);
+    (ACT[a.type] || (() => area.append('—')))(a, area, fb, done, L, p.j);
   };
   R.quiz = (s, p) => { const L = p.L; head(s, L, 'أَخْتَبِرُ نَفْسي', 'أَجِبْ عَنِ الأَسْئِلَةِ؛ تَظْهَرُ لَكَ النَّتيجَةُ فَوْرًا، وَيُمْكِنُكَ المُحاوَلَةُ مِنْ جَديدٍ.');
     const wrap = h('div'); let left = L.quiz.length, first = 0;
-    L.quiz.forEach((q, i) => s.append(anyQ(q, i + 1, w => { if (!w) first++; if (--left === 0) { wrap.append(h('div', { class: 'box' }, 'أَجَبْتَ عَنْ ' + AR(first) + ' مِنْ ' + AR(L.quiz.length) + ' أَسْئِلَةٍ مِنَ المُحاوَلَةِ الأولى. كُلُّ مُحاوَلَةٍ تُعَلِّمُكَ شَيْئًا جَديدًا!')); award(p.id, wrap); } })));
+    L.quiz.forEach((q, i) => s.append(anyQ(q, i + 1, w => { if (!w) first++; if (--left === 0) { wrap.append(h('div', { class: 'box' }, 'أَجَبْتَ عَنْ ' + AR(first) + ' مِنْ ' + AR(L.quiz.length) + ' أَسْئِلَةٍ مِنَ المُحاوَلَةِ الأولى. كُلُّ مُحاوَلَةٍ تُعَلِّمُكَ شَيْئًا جَديدًا!')); award(p.id, wrap); } }, L.id + '-q' + i)));
     s.append(wrap); };
-  R.sum = (s, p) => { const L = p.L; head(s, L, 'أَتَعَلَّمُ وَأُطَبِّقُ');
+  R.sum = (s, p) => { const L = p.L; head(s, L, 'أَتَعَلَّمُ وَأُطَبِّقُ'); s.querySelector('h1').append(' ', listen(L.id + '-sum'));
     const ap = S.apply[L.id] = S.apply[L.id] || {};
     s.append(h('div', { class: 'sum2' },
       h('div', { class: 'card tint' }, h('h3', null, ico('bulb'), 'تَعَلَّمْتُ'), h('ul', { class: 'dots' }, L.sum.learn.map(x => h('li', null, x)))),
@@ -357,7 +372,7 @@
   R.review = (s, p) => { head(s, null, 'المُراجَعَةُ الشّامِلَةُ', 'أَسْئِلَةٌ مِنَ الدُّروسِ الأَرْبَعَةِ. بِجانِبِ كُلِّ سُؤالٍ اسْمُ دَرْسِهِ لِتَعودَ إِلَيْهِ إِنِ احْتَجْتَ.');
     const wrap = h('div'); let left = B.review.length;
     B.review.forEach((q, i) => { const L = B.lessons.find(x => x.id === q.from), d = B.domains[L.dom];
-      const el = anyQ(q, i + 1, () => { if (--left === 0) award('review', wrap); });
+      const el = anyQ(q, i + 1, () => { if (--left === 0) award('review', wrap); }, 'rv-q' + i);
       el.prepend(h('a', { href: '#' + L.id + '-learn', class: 'chip', style: `float:left;background:${d.l};color:${d.c};text-decoration:none` }, L.title)); s.append(el); });
     s.append(wrap); };
   const FACES = [['أَتْقَنْتُ', '<circle cx="12" cy="12" r="10" fill="#ffd166" stroke="#1d2a44" stroke-width="1.5"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M7.5 14q4.5 4 9 0" fill="none" stroke="#1d2a44" stroke-width="1.6" stroke-linecap="round"/>'],
@@ -449,11 +464,13 @@
   $('#bBig').onclick = () => setFs(S.fs + .1); $('#bSmall').onclick = () => setFs(S.fs - .1); setFs(S.fs);
   const sndUI = () => { $('#bSound').setAttribute('aria-pressed', S.snd); $('#sndWave').style.display = S.snd ? '' : 'none'; $('#sndOff').style.display = S.snd ? 'none' : ''; };
   $('#bSound').onclick = () => { S.snd = !S.snd; save(); sndUI(); if (S.snd) sfx(true); toast(S.snd ? 'أَصْواتُ التَّشْجيعِ تَعْمَلُ.' : 'أُطْفِئَتِ الأَصْواتُ.'); }; sndUI();
-  function stopRead() { try { speechSynthesis.cancel(); } catch (e) {} const b = $('#bRead'); b && b.setAttribute('aria-pressed', 'false'); }
+  function stopRead() { try { speechSynthesis.cancel(); } catch (e) {} audStop(); readOff(); }
   $('#bRead').onclick = () => {
-    if (!('speechSynthesis' in window)) { toast('القِراءَةُ الصَّوْتِيَّةُ غَيْرُ مُتاحَةٍ في هذا المُتَصَفِّحِ.'); return; }
     if ($('#bRead').getAttribute('aria-pressed') === 'true') { stopRead(); return; }
-    const c = $('#sheet').cloneNode(true); c.querySelectorAll('.hadith,.ayah,.s3d .view,.cap,svg,.src,.pos,.bul,.actbar,script').forEach(x => x.remove());
+    const rec = [...document.querySelectorAll('#sheet .say:not(.hidden)')].filter(b => b.offsetParent);
+    if (rec.length) { audStop(); $('#bRead').setAttribute('aria-pressed', 'true'); queue = rec.slice(1); audPlay(rec[0]); return; }
+    if (!('speechSynthesis' in window)) { toast('القِراءَةُ الصَّوْتِيَّةُ غَيْرُ مُتاحَةٍ في هذا المُتَصَفِّحِ.'); return; }
+    const c = $('#sheet').cloneNode(true); c.querySelectorAll('.hadith,.ayah,.s3d .view,.cap,svg,.src,.pos,.bul,.actbar,.say,script').forEach(x => x.remove());
     c.querySelectorAll('.flip .b').forEach(x => x.remove());
     const text = c.innerText || c.textContent; const voices = speechSynthesis.getVoices(); const v = voices.find(x => /^ar/i.test(x.lang));
     if (!v && voices.length) toast('لا يُوجَدُ صَوْتٌ عَرَبِيٌّ مُثَبَّتٌ في هذا الجِهازِ، وَقَدْ تَكونُ القِراءَةُ غَيْرَ واضِحَةٍ.');

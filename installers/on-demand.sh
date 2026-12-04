@@ -106,7 +106,9 @@ denoise(){ need_gb 1 || return; mkdir -p "$T/bin"
 tts(){ need_gb 6 || return; local v="$HOME/tts/.venv"
   [ -x "$v/bin/python" ] || { mkdir -p "$HOME/tts"; uv venv -q --seed -p 3.11 "$v" 2>/dev/null || python3.11 -m venv "$v"; }
   "$v/bin/python" -c "import chatterbox, faster_whisper, parselmouth, num2words" 2>/dev/null || pipi "$v" "${TORCH_IDX[@]}" "torch==2.6.0+cpu" "torchaudio==2.6.0+cpu" \
-    "chatterbox-tts==0.1.7" "setuptools<81" faster-whisper==1.2.1 praat-parselmouth num2words==0.5.14 librosa soundfile || { bad tts; return; }
+    "chatterbox-tts==0.1.7" "setuptools<81" faster-whisper==1.2.1 praat-parselmouth num2words==0.5.14 librosa soundfile \
+    || pipi "$v" "torch==2.6.0" "torchaudio==2.6.0" "chatterbox-tts==0.1.7" "setuptools<81" faster-whisper==1.2.1 praat-parselmouth num2words==0.5.14 librosa soundfile \
+    || { bad tts; return; }  # البديل: PyPI عند حجب download.pytorch.org (نسخة CUDA أكبر لكنها تعمل على CPU)
   # الإصدار المنشور 0.1.7 لا يعرف V3: نثبّت الكود من GitHub على commit محدد فوقه بلا تغيير الاعتماديات (جُرّب مع transformers 5.2.0)
   "$v/bin/python" -c "import inspect; from chatterbox.mtl_tts import ChatterboxMultilingualTTS as C; assert 't3_model' in inspect.signature(C.from_pretrained).parameters" 2>/dev/null \
     || pipi "$v" --no-deps --force-reinstall "chatterbox-tts @ git+https://github.com/resemble-ai/chatterbox@ab55923c27757c90cfcc407baa57dc25a7d25217" || { bad "chatterbox V3"; return; }

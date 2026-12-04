@@ -287,6 +287,10 @@ tr:last-child td{border-bottom:0}
 .part-t{color:var(--no);font-weight:800;white-space:nowrap}
 .scroll-x{overflow-x:auto}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:16px;padding:.5rem 1rem;z-index:50;font-size:.9rem;max-width:90vw;text-align:center;animation:pop .3s}
+.say{display:inline-flex;align-items:center;gap:.25rem;min-height:40px;border-radius:99px;border:2px solid var(--c);background:#fff;color:var(--c);font-weight:700;font-size:.78rem;padding:0 .7rem;margin-inline-start:.5rem;vertical-align:middle;line-height:1}
+.say.on{background:var(--c);color:#fff;animation:glow 1s infinite alternate}
+.pillar .say,.steps .say,.photos .say,.wcard .say{margin:.4rem auto 0}
+.wcard{display:flex;flex-direction:column;align-items:center}.wcard .flip{width:100%}
 @media print{.bar,.pager,.prog{display:none}}
 </style>
 </head>
@@ -437,6 +441,7 @@ tr:last-child td{border-bottom:0}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script src="content.js"></script>
+<script src="audio/list.js" onerror="window.AUDIO_IDS=[]"></script>
 <script src="three3d.js"></script>
 <script src="app.js"></script>
 </body>

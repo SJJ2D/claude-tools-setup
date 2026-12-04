@@ -75,3 +75,7 @@ out = call(parselmouth.Sound(w, sampling_frequency=24000), "Change gender", 75, 
 - Trim the model's tail after the last word, and shorten long pauses inside the line to ≤ 0.24 s.
 - Lip sync: a loudness envelope at 30 fps for each character line drives the mouth opening.
 - Note: VAD in faster-whisper can drop short lines inside a music mix; check with `vad_filter=False`.
+
+## Network note (Dec 2026)
+- download.pytorch.org is blocked in the Default environment: `on-demand.sh tts` now falls back to torch 2.6.0 from PyPI (the CUDA build, larger, but it runs on CPU).
+- huggingface.co is also blocked, so the Chatterbox weights and the faster-whisper models cannot be downloaded. The user **declined** adding Hugging Face to the network (Dec 2026). Without it there is no local voice: use **his own recording** (see `projects/islamic-unit-tcis416/ebook/audio-src/import_recording.py`: one file per section, a 3 s silence between lines, cut automatically and levelled to −16 LUFS). Do not ask for the network change again unless he raises it.
