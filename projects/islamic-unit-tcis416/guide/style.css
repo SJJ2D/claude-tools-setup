@@ -62,7 +62,7 @@ ol.kidlist{margin:0;padding-inline-start:6mm}
 .dense .key p.small{margin-bottom:1mm}
 .qk td{font-size:10pt;padding:.8mm 2mm}
 .faq td:first-child{width:38%}
-.phones{display:grid;grid-template-columns:repeat(3,42mm) 1fr;gap:4mm;align-items:start}
+.phones{display:grid;grid-template-columns:repeat(4,36mm);justify-content:space-between;gap:4mm;align-items:start}
 .phones p{font-size:9.4pt}
 #toc .ti{display:flex;align-items:baseline;gap:2mm;margin:1.6mm 0;font-size:11pt}
 #toc .ti i{flex:1;border-bottom:.4mm dotted #bbb}
@@ -79,3 +79,4 @@ ol.kidlist{margin:0;padding-inline-start:6mm}
 .cdom span{border:.5mm solid;border-radius:9mm;padding:.5mm 4mm;font-weight:800;font-size:10pt}
 .cqr{display:flex;gap:5mm;align-items:center;background:#ffffff22;border-radius:5mm;padding:4mm 6mm;margin-top:auto;text-align:start}
 .cqr .qr{background:#fff;padding:2mm;border-radius:2mm}.cqr svg{width:30mm;height:30mm;display:block}
+.phones>div{grid-column:1/-1}
