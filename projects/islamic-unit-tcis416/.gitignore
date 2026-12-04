@@ -2,3 +2,5 @@ build/
 *.pdf
 ebook/img/
 build/
+guide/shots/
+guide/guide.html
