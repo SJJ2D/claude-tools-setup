@@ -1,0 +1,7 @@
+function houseSvg(k){
+  const P=[['الشَّهادَتانِ','shahada','#e2f4f3','0 0 60 60'],['الصَّلاةُ','p-sujud','#e5f0fc','0 0 100 115'],['الزَّكاةُ','coin','#fff4d6','0 0 60 60'],['الصَّوْمُ','moon','#efe9f7','0 0 60 60'],['الحَجُّ','kaaba','#fdebe6','0 0 60 60']];
+  const roof = k>=5 ? '<path d="M30 110 L320 18 L610 110 Z" fill="#0f8b8d" stroke="#1d2a44" stroke-width="4" stroke-linejoin="round"/><text x="320" y="92" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="800" font-size="40" fill="#fff">الإِسْلامُ</text><rect x="40" y="108" width="560" height="16" rx="4" fill="#f2b632" stroke="#1d2a44" stroke-width="3"/>' : '<path d="M30 110 L320 18 L610 110 Z" fill="none" stroke="#b9c0cc" stroke-width="3" stroke-dasharray="8 8"/>';
+  return roof + '<rect x="30" y="296" width="580" height="22" rx="6" fill="#c7b88f" stroke="#1d2a44" stroke-width="3"/>' + P.map((p,i)=>{const x=500-i*112;
+    return i<k ? `<rect x="${x}" y="124" width="84" height="172" rx="8" fill="${p[2]}" stroke="#1d2a44" stroke-width="3"/><svg x="${x+17}" y="150" width="50" height="50" viewBox="${p[3]}"><use href="#${p[1]}"/></svg><text x="${x+42}" y="240" text-anchor="middle" font-family="Noto Naskh Arabic" font-weight="700" font-size="16" fill="#1d2a44">${p[0]}</text>`
+               : `<rect x="${x}" y="124" width="84" height="172" rx="8" fill="none" stroke="#b9c0cc" stroke-width="3" stroke-dasharray="8 8"/><text x="${x+42}" y="216" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-size="30" fill="#b9c0cc">${'١٢٣٤٥'[i]}</text>`;}).join('');
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, calm for 7-year-olds; one task at a time.
+   IDEA: a page from the pupil's booklet that comes alive (same characters, colours, star tiles).
+   PICTURE: the lesson's big scene (house of pillars / prayer path / mosque door / fareej) that fills as the child answers.
+   COLOUR and TYPE: lesson colour + gold stars on warm paper; Baloo Bhaijaan 2 headings, Noto Naskh Arabic with full tashkeel.
+   LAYOUT: header with character, three game tabs, one big stage, large answer buttons; stacks on phones. */
+:root{color-scheme:light;--c:{{COLOR}};--cl:{{COLOR_L}};--ink:#1d2a44;--paper:#fffdf7;--gold:#f2b632;--ok:#2f9e5b;--bad:#e2674f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='none' stroke='%23ecebe5' stroke-width='1.2'%3E%3Crect x='10' y='10' width='20' height='20'/%3E%3Crect x='10' y='10' width='20' height='20' transform='rotate(45 20 20)'/%3E%3Ccircle cx='20' cy='20' r='4'/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font:18px/1.9 'Noto Naskh Arabic',serif;overflow-x:clip}
+header{background:var(--c);color:#fff;padding:14px max(4vw,14px) 18px;display:flex;align-items:center;gap:14px;border-bottom:6px solid var(--gold)}
+header svg{width:64px;height:82px;flex:none;background:#fff;border-radius:18px;padding:4px}
+h1{font:800 clamp(26px,6vw,40px)/1.2 'Baloo Bhaijaan 2',sans-serif;margin:0}
+.sub{font-size:15px;opacity:.95;line-height:1.6}
+.stars{margin-inline-start:auto;font:800 22px 'Baloo Bhaijaan 2';background:#fff;color:var(--ink);border-radius:30px;padding:4px 14px;white-space:nowrap}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px max(4vw,14px) 0;max-width:980px;margin:auto}
+nav button{flex:1 1 180px;font:700 17px 'Baloo Bhaijaan 2';border:2.5px solid var(--c);background:#fff;color:var(--c);border-radius:16px;padding:8px 10px;min-height:48px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--c);color:#fff}
+nav button .done{color:var(--gold)}
+main{max-width:980px;margin:auto;padding:14px max(4vw,14px) 40px}
+.card{background:#fff;border:2px solid #e6dfcf;border-radius:22px;padding:18px clamp(14px,3vw,28px);box-shadow:0 6px 0 #e6dfcf}
+.task{font:700 20px/1.7 'Noto Naskh Arabic';color:var(--c);margin:0 0 10px}
+.scene{width:100%;height:auto;display:block;margin:4px 0 12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt{font:700 19px/1.6 'Noto Naskh Arabic';background:var(--cl);color:var(--ink);border:2.5px solid var(--c);border-radius:16px;padding:10px 12px;min-height:56px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.opt svg{width:54px;height:54px;flex:none}
+.opt:focus-visible,nav button:focus-visible,.btn:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{animation:shake .4s;background:#fdebe6;border-color:var(--bad)}
+.opt[disabled]{opacity:.35;cursor:default}
+.opt.ok[disabled]{opacity:1}
+@keyframes shake{25%{transform:translateX(6px)}50%{transform:translateX(-6px)}75%{transform:translateX(4px)}}
+.q{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.q svg{width:96px;height:96px;flex:none;background:var(--cl);border-radius:18px;padding:6px}
+.q p{margin:0;font-size:21px;line-height:1.8}
+.bar{height:12px;background:#eee8da;border-radius:10px;overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.feedback{min-height:34px;font-weight:700;margin-top:10px}
+.feedback.ok{color:var(--ok)}.feedback.bad{color:var(--bad)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.slot{flex:1 1 120px;min-height:64px;border:2.5px dashed var(--c);border-radius:14px;display:flex;align-items:center;justify-content:center;gap:6px;font:700 16px/1.5 'Noto Naskh Arabic';text-align:center;padding:6px;color:#9aa3b2;background:#fff}
+.slot.fill{border-style:solid;background:var(--cl);color:var(--ink)}
+.slot svg{width:42px;height:42px;flex:none}
+.cloze{font:21px/2.3 'Noto Naskh Arabic';color:#5a3a12;background:linear-gradient(#fffaf0,#fff4dc);border:2px solid #e9cf91;border-radius:18px;padding:12px 18px;margin-bottom:14px}
+.blank{display:inline-block;min-width:90px;border-bottom:3px dotted var(--c);text-align:center;color:var(--c);font-weight:700}
+.blank.cur{background:var(--cl);border-radius:8px}
+.win{text-align:center;padding:10px}
+.win h2{font:800 32px 'Baloo Bhaijaan 2';color:var(--c);margin:6px 0}
+.btn{font:700 18px 'Baloo Bhaijaan 2';background:var(--gold);color:var(--ink);border:0;border-radius:16px;padding:10px 26px;min-height:48px;cursor:pointer;margin:6px}
+.note{font-size:14px;color:#4a5874;text-align:center;margin-top:18px;line-height:1.6}
+.pop{animation:pop .5s}@keyframes pop{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){header svg{width:48px;height:62px}.q{flex-direction:column;text-align:center}.q p{font-size:19px}}
+</style>
+</head>
+<body>
+{{DEFS}}
+<header><svg viewBox="0 0 100 130"><use href="#{{HERO}}"/></svg><div><h1>{{TITLE}}</h1><div class="sub">{{SUB}}</div></div><div class="stars" aria-live="polite">⭐ <span id="sc">٠</span></div></header>
+<nav id="tabs" role="tablist"></nav>
+<main><div class="card" id="stage" aria-live="polite"></div>
+<p class="note">من حقيبة «أنا المسلمُ الصغير» · التربية الإسلامية · الصف الثاني الابتدائي</p></main>
+<script>
+{
+{{EXTRA}}
+const G = {{DATA}};
+const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const ic = (id, vb) => id ? `<svg viewBox="${vb || '0 0 100 115'}"><use href="#${id}"/></svg>` : '';
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const stage = document.getElementById('stage'), tabs = document.getElementById('tabs'), sc = document.getElementById('sc');
+let score = 0, done = new Set(), cur = 0;
+const addStar = () => { score++; sc.textContent = ar(score); sc.parentElement.classList.remove('pop'); void sc.offsetWidth; sc.parentElement.classList.add('pop'); };
+const drawTabs = () => { tabs.innerHTML = G.games.map((g, i) => `<button role="tab" aria-selected="${i === cur}" data-i="${i}">${g.name} ${done.has(i) ? '<span class="done">★</span>' : ''}</button>`).join(''); };
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = +b.dataset.i; drawTabs(); play(); });
+const win = (g) => { done.add(cur); drawTabs(); stage.innerHTML = `<div class="win">${G.winPic || ''}<h2>أَحْسَنْتَ يا بَطَلُ!</h2><p>${g.end || ''}</p><button class="btn" id="again">أَلْعَبُ مَرَّةً أُخْرى</button>${cur < G.games.length - 1 ? '<button class="btn" id="next">اللُّعْبَةُ التّالِيَةُ ←</button>' : ''}</div>`;
+  document.getElementById('again').onclick = play; const n = document.getElementById('next'); if (n) n.onclick = () => { cur++; drawTabs(); play(); }; };
+const fb = (el, ok, msg) => { el.className = 'feedback ' + (ok ? 'ok' : 'bad'); el.textContent = msg; };
+
+function playOrder(g) {
+  let k = 0; const items = g.items.map((t, i) => ({ ...t, i }));
+  const render = () => {
+    stage.innerHTML = `<p class="task">${g.task}</p>${g.scene ? g.scene(k) : ''}<div class="slots" ${g.scene ? 'hidden' : ''}>${g.items.map((t, i) => `<div class="slot ${i < k ? 'fill' : ''}">${i < k ? ic(t.icon, t.vb) + t.label : ar(i + 1)}</div>`).join('')}</div><div class="opts">${pool.map(t => `<button class="opt" data-i="${t.i}">${ic(t.icon, t.vb)}${t.label}</button>`).join('')}</div><div class="feedback" id="fb"></div>`;
+  };
+  let pool = shuffle(items); render();
+  stage.onclick = e => { const b = e.target.closest('.opt'); if (!b) return; const i = +b.dataset.i; const f = document.getElementById('fb');
+    if (i === k) { k++; addStar(); pool = pool.filter(t => t.i !== i); if (k === items.length) return win(g); render(); fb(document.getElementById('fb'), true, g.items[i].praise || 'صَحيحٌ! أَحْسَنْتَ.'); }
+    else { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); fb(f, false, g.hint ? g.hint(k) : 'فَكِّرْ مَرَّةً أُخْرى…'); } };
+}
+function playMcq(g) {
+  const qs = g.shuffle === false ? g.qs : shuffle(g.qs); let k = 0;
+  const render = () => { const q = qs[k]; const opts = q.keep ? q.opts.map((o, i) => ({ o, i })) : shuffle(q.opts.map((o, i) => ({ o, i })));
+    stage.innerHTML = `<p class="task">${g.task}</p><div class="bar"><i style="width:${k / qs.length * 100}%"></i></div><div class="q">${ic(q.icon, q.vb)}<p>${q.p}</p></div><div class="opts">${opts.map(x => `<button class="opt" data-i="${x.i}">${typeof x.o === 'object' ? ic(x.o.icon, x.o.vb) + x.o.t : x.o}</button>`).join('')}</div><div class="feedback" id="fb"></div>`; };
+  render();
+  stage.onclick = e => { const b = e.target.closest('.opt'); if (!b || b.disabled) return; const q = qs[k], f = document.getElementById('fb');
+    if (+b.dataset.i === q.a) { b.classList.add('ok'); stage.querySelectorAll('.opt').forEach(x => x.disabled = true); addStar(); fb(f, true, q.why || 'صَحيحٌ! أَحْسَنْتَ.'); setTimeout(() => { k++; k === qs.length ? win(g) : render(); }, 1400); }
+    else { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); fb(f, false, q.hint || 'حاوِلْ مَرَّةً أُخْرى…'); } };
+}
+function playCloze(g) {
+  let k = 0; const words = g.blanks; const pool = shuffle(words.map((w, i) => ({ w, i })).concat((g.extra || []).map(w => ({ w, i: -1 }))));
+  const render = () => { let n = 0; const text = g.text.replace(/_/g, () => { const i = n++; return `<span class="blank ${i === k ? 'cur' : ''}">${i < k ? words[i] : '………'}</span>`; });
+    stage.innerHTML = `<p class="task">${g.task}</p><div class="cloze">${text}${g.ref ? ` <small style="color:#4a5874;font-size:14px">${g.ref}</small>` : ''}</div><div class="opts">${pool.map((x, j) => `<button class="opt" data-j="${j}" ${x.used ? 'disabled' : ''}>${x.w}</button>`).join('')}</div><div class="feedback" id="fb"></div>`; };
+  render();
+  stage.onclick = e => { const b = e.target.closest('.opt'); if (!b || b.disabled) return; const x = pool[+b.dataset.j], f = document.getElementById('fb');
+    if (x.w === words[k]) { x.used = true; k++; addStar(); if (k === words.length) return win(g); render(); fb(document.getElementById('fb'), true, 'صَحيحٌ!'); }
+    else { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); fb(f, false, 'لَيْسَتْ هذِهِ الكَلِمَةَ… حاوِلْ مَرَّةً أُخْرى.'); } };
+}
+function play() { const g = G.games[cur]; stage.onclick = null; ({ order: playOrder, mcq: playMcq, cloze: playCloze })[g.type](g); }
+drawTabs(); play();
+}
+</script>
+</body>
+</html>
