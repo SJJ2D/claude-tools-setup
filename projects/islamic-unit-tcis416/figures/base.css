@@ -1,0 +1,7 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1d2a44;--ink2:#4a5874;--paper:#fffdf7;--line:#e6dfcf;--teal:#0f8b8d;--teal-l:#e2f4f3;--blue:#2f7fd1;--blue-l:#e5f0fc;--coral:#d95f45;--coral-l:#fdebe6;--gold:#f2b632;--gold-l:#fff4d6;--plum:#6b4c9a;--plum-l:#efe9f7;--green:#3a9d5d;--green-l:#e6f5eb}
+html,body{background:transparent}
+body{font-family:'Tajawal',sans-serif;color:var(--ink);direction:rtl}
+.fig{width:1000px;position:relative;overflow:hidden;background:var(--paper);border-radius:28px;border:2px solid var(--line)}
+.bgpat{position:absolute;inset:0;opacity:.05}
+h1,h2,h3,.disp{font-family:'Baloo Bhaijaan 2','Tajawal',sans-serif;line-height:1.3}
