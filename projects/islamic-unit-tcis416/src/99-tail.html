@@ -1,0 +1,45 @@
+<script>
+(function(){
+  const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const pages = [...document.querySelectorAll('.page')];
+  pages.forEach((pg, i) => {
+    pg.dataset.pn = i + 1;
+    if (pg.hasAttribute('data-nochrome')) return;
+    pg.insertAdjacentHTML('afterbegin',
+      '<svg class="pattern" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#star8)"/></svg>' +
+      '<div class="topband"><span>' + (pg.dataset.sec || '') + '</span><span class="unit">حقيبة «أنا المسلمُ الصغير» · TCIS 416</span></div>');
+    pg.insertAdjacentHTML('beforeend',
+      '<div class="foot"><span>التربية الإسلامية · الصف الثاني الابتدائي · الفصل الدراسي الثاني</span><span class="pn">' + ar(i + 1) + '</span></div>');
+  });
+  // TOC
+  const toc = document.getElementById('toc');
+  if (toc) {
+    let html = '';
+    document.querySelectorAll('[data-toc]').forEach(el => {
+      const pg = el.closest('.page'); const n = pg.dataset.pn;
+      const sub = el.hasAttribute('data-toc-sub');
+      const cls = [...pg.classList].find(c => /^l[1-4gy]$/.test(c)) || 'lg';
+      html += '<div class="toc-row ' + cls + (sub ? ' sub' : '') + '"><span class="t">' + el.dataset.toc + '</span><span class="dots"></span><span class="n">' + ar(n) + '</span></div>';
+    });
+    toc.innerHTML = html;
+  }
+  // glossary page refs: first content page (optionally within a lesson) containing the term
+  const norm = s => s.replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g,'ي');
+  document.querySelectorAll('[data-find]').forEach(el => {
+    const term = norm(el.dataset.find), within = el.dataset.in;
+    const pg = pages.find(p => !p.hasAttribute('data-noindex') && !p.hasAttribute('data-nochrome') && !p.querySelector('#toc')
+      && (!within || (p.dataset.sec||'').includes(within)) && norm(p.innerText).includes(term));
+    el.textContent = pg ? ar(pg.dataset.pn) : '—';
+  });
+})();
+</script>
+<style>
+.toc-row{ display:flex; align-items:baseline; gap:2mm; padding:1.1mm 3mm; margin-bottom:1mm; border-radius:2.5mm; background:var(--cl); font-weight:700; font-size:11pt; line-height:1.6; }
+.toc-row .t{ color:var(--c); }
+.toc-row .dots{ flex:1; border-bottom:2px dotted #b9c0cc; transform:translateY(-1mm); }
+.toc-row .n{ background:var(--c); color:#fff; border-radius:2mm; min-width:9mm; text-align:center; font-size:10.5pt; }
+.toc-row.sub{ margin-right:8mm; background:#fff; font-weight:400; font-size:10.5pt; padding:.3mm 3mm; line-height:1.5; }
+.qr{ width:26mm; height:26mm; margin:0 auto 1mm; border:2px dashed var(--c); border-radius:2mm; display:flex; align-items:center; justify-content:center; color:var(--c); font-size:8pt; }
+.qr:empty::after{ content:"QR"; font-weight:700; font-size:14pt; opacity:.5; }
+</style>
+</body></html>

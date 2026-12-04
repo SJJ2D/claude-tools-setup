@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>حقيبة تعليمية: أنا المسلم الصغير</title>
+<style>
+@page { size: A4; margin: 0; }
+:root{
+  --ink:#1d2a44; --ink2:#4a5874; --paper:#fffdf7; --line:#e6dfcf;
+  --teal:#0f8b8d; --teal-l:#e2f4f3;
+  --blue:#2f7fd1; --blue-l:#e5f0fc;
+  --green:#3a9d5d; --green-l:#e6f5eb;
+  --coral:#e2674f; --coral-l:#fdebe6;
+  --gold:#f2b632; --gold-l:#fff4d6;
+  --plum:#7b5ea7; --plum-l:#efe9f7;
+  --c: var(--teal); --cl: var(--teal-l);
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ background:#9aa3b2; }
+body{ font-family:'Tajawal','Almarai',sans-serif; color:var(--ink); font-size:11.3pt; line-height:1.75; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.page{ width:210mm; height:297mm; margin:8mm auto; background:var(--paper); position:relative; overflow:hidden; padding:20mm 15mm 19mm; page-break-after:always; break-after:page; }
+@media print{ html,body{background:none} .page{ margin:0; } }
+.l1{ --c:var(--teal); --cl:var(--teal-l);} .l2{ --c:var(--blue); --cl:var(--blue-l);} .l3{ --c:var(--green); --cl:var(--green-l);} .l4{ --c:var(--coral); --cl:var(--coral-l);} .lg{ --c:var(--plum); --cl:var(--plum-l);} .ly{--c:#c98a07; --cl:var(--gold-l);}
+/* page chrome */
+.pattern{ position:absolute; inset:0; opacity:.05; pointer-events:none; }
+.topband{ position:absolute; top:0; right:0; left:0; height:11mm; background:var(--c); display:flex; align-items:center; justify-content:space-between; padding:0 15mm; color:#fff; font-size:9.5pt; font-weight:700; }
+.topband .unit{ opacity:.9; font-weight:400; }
+.topband::after{ content:""; position:absolute; bottom:-3mm; right:0; left:0; height:3mm; background:repeating-linear-gradient(90deg, var(--gold) 0 8mm, transparent 8mm 10mm); opacity:.7; }
+.foot{ position:absolute; bottom:7mm; right:15mm; left:15mm; display:flex; justify-content:space-between; align-items:center; font-size:8.5pt; color:var(--ink2); border-top:1px solid var(--line); padding-top:2mm; }
+.foot .pn{ background:var(--c); color:#fff; border-radius:50%; width:8mm; height:8mm; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:10pt; }
+/* typography */
+h1,h2,h3,.kid-title{ font-family:'Baloo Bhaijaan 2','Tajawal',sans-serif; line-height:1.35; }
+h1.sec{ font-size:24pt; color:var(--c); margin-bottom:3mm; display:flex; align-items:center; gap:3mm; }
+h1.sec .num{ background:var(--c); color:#fff; border-radius:3mm; font-size:14pt; padding:0 3mm; height:10mm; display:inline-flex; align-items:center; }
+h2{ font-size:15pt; color:var(--c); margin:3.5mm 0 1.5mm; display:flex; align-items:center; gap:2mm; }
+h2::before{ content:""; width:3.2mm; height:3.2mm; background:var(--gold); transform:rotate(45deg); border-radius:.6mm; flex:none; }
+h3{ font-size:12.5pt; color:var(--ink); margin:2mm 0 1mm; }
+p{ margin-bottom:2mm; text-align:justify; }
+.lead{ font-size:12pt; color:var(--ink2); margin-bottom:4mm; }
+ul.dots{ list-style:none; margin:1mm 0 2mm; }
+ul.dots li{ position:relative; padding-right:5.5mm; margin-bottom:1mm; }
+ul.dots li::before{ content:""; position:absolute; right:0; top:2.6mm; width:2.4mm; height:2.4mm; border-radius:50%; background:var(--c); }
+ol.steps{ list-style:none; counter-reset:s; }
+ol.steps li{ counter-increment:s; position:relative; padding-right:8mm; margin-bottom:1.4mm; }
+ol.steps li::before{ content:counter(s, arabic-indic); position:absolute; right:0; top:.6mm; width:5.6mm; height:5.6mm; border-radius:50%; background:var(--cl); color:var(--c); font-weight:700; font-size:9.5pt; display:flex; align-items:center; justify-content:center; border:1px solid var(--c); }
+b,strong{ font-weight:700; }
+.c{ color:var(--c); }
+/* boxes */
+.box{ background:#fff; border:1.4px solid var(--line); border-radius:4mm; padding:3.5mm 4.5mm; margin-bottom:3mm; position:relative; }
+.box.tint{ background:var(--cl); border-color:transparent; }
+.box.side{ border-right:4px solid var(--c); }
+.tag{ display:inline-block; font-size:8.5pt; font-weight:700; padding:.2mm 2.6mm; border-radius:10mm; background:var(--cl); color:var(--c); border:1px solid var(--c); margin-left:1.5mm; vertical-align:middle; line-height:1.6; }
+.tag.solid{ background:var(--c); color:#fff; }
+.tag.g{ --c:var(--green); --cl:var(--green-l);} .tag.b{ --c:var(--blue); --cl:var(--blue-l);} .tag.r{ --c:var(--coral); --cl:var(--coral-l);} .tag.y{ --c:#b07800; --cl:var(--gold-l);} .tag.p{ --c:var(--plum); --cl:var(--plum-l);} .tag.t{ --c:var(--teal); --cl:var(--teal-l);}
+.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:3mm; }
+.grid3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:3mm; }
+.grid4{ display:grid; grid-template-columns:repeat(4,1fr); gap:2.5mm; }
+/* tables */
+table{ width:100%; border-collapse:separate; border-spacing:0; font-size:10pt; line-height:1.55; margin-bottom:3mm; border:1.4px solid var(--c); border-radius:3mm; overflow:hidden; background:#fff; }
+th{ background:var(--c); color:#fff; font-weight:700; padding:2mm 2mm; text-align:right; }
+td{ padding:1.7mm 2mm; border-top:1px solid var(--line); vertical-align:top; }
+tr:nth-child(even) td{ background:var(--cl); }
+td.ctr, th.ctr{ text-align:center; }
+/* sacred text */
+.ayah{ font-family:'Amiri',serif; font-size:16pt; line-height:2; color:#0c5e4f; text-align:center; }
+.ayah .ref{ font-family:'Tajawal'; font-size:9pt; color:var(--ink2); }
+.hadith{ font-family:'Noto Naskh Arabic',serif; font-size:13.5pt; line-height:2; text-align:center; color:#5a3a12; }
+.hadith .ref{ font-family:'Tajawal'; font-size:9pt; color:var(--ink2); }
+.sacred{ background:linear-gradient(#fffaf0,#fff4dc); border:1.5px solid #e9cf91; border-radius:4mm; padding:3mm 5mm; margin:2mm 0 3mm; position:relative; }
+.sacred .lbl{ position:absolute; top:-3.2mm; right:6mm; background:#c98a07; color:#fff; font-size:8.5pt; font-weight:700; padding:0 3mm; border-radius:2mm; }
+/* kid pages */
+.kid{ font-family:'Noto Naskh Arabic',serif; font-size:14pt; line-height:2.05; }
+.kid-title{ font-size:30pt; color:var(--c); text-align:center; }
+.bubble{ background:#fff; border:2px solid var(--c); border-radius:6mm; padding:3mm 5mm; position:relative; }
+.bubble::after{ content:""; position:absolute; bottom:-3.2mm; right:12mm; width:5mm; height:5mm; background:#fff; border-left:2px solid var(--c); border-bottom:2px solid var(--c); transform:rotate(-45deg); }
+.chip{ display:inline-flex; align-items:center; gap:1.5mm; background:var(--c); color:#fff; border-radius:10mm; padding:.6mm 4mm; font-family:'Baloo Bhaijaan 2'; font-size:12pt; font-weight:700; }
+.digital{ background:linear-gradient(135deg,#1d2a44,#2c3e66); color:#fff; border-radius:4mm; padding:3mm 4.5mm; margin-bottom:3mm; position:relative; }
+.digital h3{ color:var(--gold); margin-top:0; }
+.digital .tag{ background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.4); }
+.idea{ background:var(--gold-l); border:2px dashed var(--gold); border-radius:4mm; padding:3mm 4.5mm; margin-bottom:3mm; }
+.idea h3{ color:#9a6700; margin-top:0; }
+.write{ border-bottom:1.5px dotted #9aa3b2; height:9mm; }
+.ico{ width:12mm; height:12mm; flex:none; }
+.row{ display:flex; gap:3mm; align-items:center; }
+.small{ font-size:9.5pt; color:var(--ink2); line-height:1.6; }
+.center{ text-align:center; }
+.scale td.ctr{ font-size:9pt; }
+.check{ display:inline-block; width:5mm; height:5mm; border:1.5px solid var(--c); border-radius:1.2mm; vertical-align:middle; }
+table.obj td{ padding:1.05mm 2mm; } table.obj th{ padding:1.4mm 2mm; }
+table.tight td{ padding:1.1mm 2mm; } table.tight th{ padding:1.3mm 2mm; }
+.lesson-cover{ padding:0; }
+</style>
+</head>
+<body>
