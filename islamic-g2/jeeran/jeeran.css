@@ -1,0 +1,154 @@
+/* نشاط ٣: يوسف وجاره (أنماط خاصة بهذا النشاط فقط) */
+
+/* ---------- الحديث الشريف ---------- */
+.hadith {
+  position: relative;
+  background: var(--card);
+  border: 3px solid #e7d3ef;
+  border-inline-start: 8px solid var(--akhlaq);
+  border-radius: 20px;
+  padding: 12px 16px 10px;
+  margin: 12px 0;
+}
+.hadith .h-intro { margin: 0; font-weight: 700; color: var(--ink-2); font-size: .98rem; }
+.hadith .h-text {
+  margin: 2px 0 0;
+  font-family: var(--font-quran);
+  font-size: 1.6rem; line-height: 2.1;
+  color: #3c1f4e; text-align: center;
+}
+.hadith .h-ref { display: block; text-align: center; font-size: .9rem; color: var(--ink-2); }
+.hadith .h-note { margin: 6px 0 0; font-size: .95rem; font-weight: 700; color: #47245a; background: #f6eefa; border-radius: 12px; padding: 4px 12px; }
+.hq { font-family: var(--font-quran); font-weight: 400; font-size: 1.12em; color: #47245a; }
+
+/* ---------- المشهد الافتتاحي ---------- */
+.forms-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .forms-list { grid-template-columns: 1fr 1fr; } }
+.forms-list li {
+  display: flex; gap: 10px; align-items: center;
+  background: #f6eefa; border-radius: 14px; padding: 8px 12px; font-weight: 700; line-height: 1.5;
+}
+.forms-list .fi { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 12px; background: #fff; display: grid; place-items: center; font-size: 1.15rem; }
+
+/* ---------- ماذا أفعل؟ ---------- */
+.sit-grid { display: grid; gap: 14px; }
+@media (min-width: 860px) {
+  .sit-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: start; }
+  .hood-panel { position: sticky; top: 92px; }
+}
+.hood-panel { margin: 0; }
+.hood-figure { margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--teal-100); background: #2d3e6e; }
+.hood-figure svg { width: 100%; height: auto; }
+.win { transition: fill .5s ease; }
+.win.on { fill: #ffd76a; }
+.win-glow { opacity: 0; transition: opacity .6s ease; }
+.win-glow.on { opacity: 1; }
+#sadCloud { opacity: 0; transition: opacity .35s ease; }
+#sadCloud.show { opacity: 1; }
+
+.happy-meter {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card); border: 2px solid var(--line); border-radius: 18px;
+  padding: 8px 12px; margin-top: 10px;
+}
+.happy-meter .face { font-size: 2rem; line-height: 1; flex: 0 0 auto; transition: transform .3s; }
+.happy-meter.dip .face { transform: scale(1.15); }
+.happy-meter.dip { animation: shake .45s ease; border-color: #f1c3b6; }
+.hm-body { flex: 1 1 auto; min-width: 0; }
+.hm-label { font-weight: 800; font-size: .92rem; color: var(--ink-2); display: flex; justify-content: space-between; gap: 8px; }
+.hm-track { height: 18px; border-radius: 999px; background: var(--cream-2); overflow: hidden; margin-top: 4px; position: relative; }
+.hm-fill {
+  position: absolute; inset-block: 0; inset-inline-start: 0; width: 0;
+  background: linear-gradient(90deg, #f3c34f, #f08aa8);
+  border-radius: 999px; transition: width .6s cubic-bezier(.2,.9,.3,1.2), background .3s;
+}
+.happy-meter.dip .hm-fill { background: #b9b0a0; }
+@media (prefers-reduced-motion: reduce) { .happy-meter.dip { animation: none; } }
+
+.sit-card { margin-bottom: 0; }
+.sit-counter { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.sit-dots { display: flex; gap: 5px; flex-wrap: wrap; }
+.sit-dots span { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+.sit-dots span.on { background: var(--akhlaq); }
+.sit-dots span.done { background: var(--ok); }
+.mini-meter { display: none; align-items: center; gap: 6px; flex: 1 1 auto; max-width: 150px; }
+.mini-meter .mm-face { font-size: 1.4rem; line-height: 1; }
+.mini-meter .mm-track { flex: 1 1 auto; height: 12px; border-radius: 999px; background: var(--cream-2); position: relative; overflow: hidden; }
+.mini-meter .mm-fill { position: absolute; inset-block: 0; inset-inline-start: 0; width: 0; border-radius: 999px; background: linear-gradient(90deg, #f3c34f, #f08aa8); transition: width .6s ease; }
+.mini-meter.dip .mm-fill { background: #b9b0a0; }
+.mini-meter.dip { animation: shake .45s ease; }
+@media (max-width: 859px) { .sit-dots { display: none; } .mini-meter { display: flex; } }
+.sit-pic { margin: 0 0 10px; border-radius: 16px; overflow: hidden; background: #f6eefa; border: 1px solid #ecdcf3; }
+.sit-pic svg { width: 100%; height: auto; max-height: 200px; }
+.sit-text { font-size: 1.15rem; font-weight: 800; line-height: 1.7; margin: 0 0 4px; }
+.sit-q { color: var(--akhlaq); font-weight: 800; margin: 0 0 8px; }
+.sit-choices .choice { font-size: 1.05rem; min-height: 60px; }
+
+/* ---------- الكلمات الملوّنة ---------- */
+.word-pool {
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  background: var(--cream); border: 2px dashed var(--line); border-radius: var(--radius);
+  padding: 14px 10px; min-height: 90px; margin-bottom: 14px;
+}
+.word, .wslot {
+  min-height: var(--tap); min-width: 84px;
+  border-radius: 16px; border: 3px solid; padding: 4px 12px;
+  font-weight: 800; font-size: 1.15rem; line-height: 1.3; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  touch-action: manipulation; transition: transform .12s, background .2s, opacity .2s;
+}
+.word:active { transform: scale(.95); }
+.word .shape, .row-shape { font-size: .8em; line-height: 1; }
+.c-orange { --c: #e07b12; --c-bg: #fff1df; --c-ink: #6a3700; }
+.c-green  { --c: #2f9a52; --c-bg: #e3f5e8; --c-ink: #155a2c; }
+.c-blue   { --c: #3c5fc8; --c-bg: #e6ecfb; --c-ink: #1d3375; }
+.word { border-color: var(--c); background: var(--c-bg); color: var(--c-ink); }
+.word.used { visibility: hidden; }
+.pool-done { margin: 0; align-self: center; font-weight: 800; color: var(--ok); }
+
+.adab-rows { display: grid; gap: 12px; }
+.adab-row {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  border-radius: 18px; padding: 8px 10px; background: var(--c-bg);
+  border: 2px solid transparent; transition: border-color .3s, background .3s;
+}
+.adab-row .row-shape { color: var(--c); font-size: 1.3rem; flex: 0 0 auto; width: 26px; text-align: center; }
+.adab-row .slots { display: flex; align-items: center; gap: 4px; flex: 1 1 auto; flex-wrap: nowrap; min-width: 0; }
+.adab-row .arrow { color: var(--c); font-weight: 900; flex: 0 0 auto; font-size: 1rem; }
+.wslot {
+  flex: 1 1 0; min-width: 0; padding: 4px 6px;
+  border-style: dashed; border-color: var(--c); background: #fff; color: var(--c-ink);
+  font-size: 1.05rem;
+}
+.wslot:empty::after { content: "؟"; opacity: .35; }
+.wslot.filled { border-style: solid; background: var(--c-bg); }
+.wslot.good { border-color: var(--ok); background: var(--ok-100); color: #1d5a39; }
+.wslot.bad { border-color: var(--bad); background: var(--bad-100); color: #7a2e1e; animation: shake .4s ease; }
+.adab-row.solved { border-color: var(--ok); background: var(--ok-100); }
+.adab-row .row-done { flex: 0 0 auto; font-size: 1.3rem; }
+@media (max-width: 640px) {
+  .word { font-size: 1.05rem; min-width: 74px; padding: 4px 8px; }
+  .wslot { font-size: .9rem; padding: 2px 3px; border-width: 2px; min-height: 48px; }
+  .adab-row { padding: 8px 6px; gap: 4px; }
+  .adab-row .slots { gap: 2px; }
+  .adab-row .arrow { font-size: .75rem; }
+  .adab-row .row-shape { width: 18px; font-size: 1.05rem; }
+}
+
+/* ---------- أفكر ---------- */
+.think-grid { display: grid; gap: 10px; }
+@media (min-width: 700px) { .think-grid { grid-template-columns: 1fr 1fr; } }
+.think-grid .choice { min-height: 64px; font-size: 1.08rem; }
+.choice .tick {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px;
+  border: 3px solid var(--teal-300); background: #fff;
+  display: grid; place-items: center; font-size: 1rem; line-height: 1; color: transparent;
+}
+.choice[aria-pressed="true"] .tick { background: var(--gold); border-color: var(--gold-600); color: #3a2a05; }
+.choice.is-correct .tick { background: var(--ok); border-color: var(--ok); color: #fff; }
+.choice.is-wrong .tick { background: var(--bad); border-color: var(--bad); color: #fff; }
+.think-head { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.think-head svg { width: 70px; height: 92px; flex: 0 0 auto; }
+
+/* ---------- الختام ---------- */
+.end-card .hadith { text-align: start; }

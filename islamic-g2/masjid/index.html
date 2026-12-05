@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلتي إلى المسجد</title>
+<meta name="description" content="نشاط رقمي تفاعلي لدرس آداب المسجد: خريطة الطريق إلى المسجد، وترتيب الآداب، ودعاء الدخول والخروج، وصواب أم خطأ، وقصة علي وخالد. التربية الإسلامية، الصف الثاني الابتدائي.">
+<meta name="theme-color" content="#0f5e5a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f5e5a'/%3E%3Cpath d='M14 52V36h30v16zM16 36a13 13 0 0 1 26 0z' fill='%23fff'/%3E%3Crect x='47' y='18' width='6' height='34' fill='%23e0a526'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="masjid.css">
+</head>
+<body>
+
+<!-- رموز (بلا ملامح وجه) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="kid" viewBox="0 0 40 92">
+      <ellipse cx="20" cy="89" rx="14" ry="3" fill="rgba(0,0,0,.18)"/>
+      <path d="M9 30 Q20 24 31 30 L35 86 Q20 90 5 86 Z" fill="#fdfcf8" stroke="#d8d2c4" stroke-width="1.2"/>
+      <path d="M20 30 L20 46" stroke="#d8d2c4" stroke-width="1.2"/>
+      <circle cx="20" cy="16" r="10" fill="#e6b48a"/>
+      <path d="M10 14 Q20 2 30 14 Z" style="fill:var(--cap,#0f5e5a)"/>
+      <rect x="11" y="84" width="7" height="4" rx="2" fill="#6b4a33"/>
+      <rect x="22" y="84" width="7" height="4" rx="2" fill="#6b4a33"/>
+    </symbol>
+    <symbol id="kid-talk" viewBox="0 0 40 92">
+      <ellipse cx="20" cy="89" rx="14" ry="3" fill="rgba(0,0,0,.18)"/>
+      <path d="M29 34 L40 22" stroke="#fdfcf8" stroke-width="6" stroke-linecap="round"/>
+      <path d="M9 30 Q20 24 31 30 L35 86 Q20 90 5 86 Z" fill="#fdfcf8" stroke="#d8d2c4" stroke-width="1.2"/>
+      <circle cx="20" cy="16" r="10" fill="#e6b48a"/>
+      <path d="M10 14 Q20 2 30 14 Z" style="fill:var(--cap,#0f5e5a)"/>
+      <circle cx="40" cy="21" r="3" fill="#e6b48a"/>
+    </symbol>
+    <symbol id="kid-sit" viewBox="0 0 64 70">
+      <ellipse cx="32" cy="66" rx="28" ry="4" fill="rgba(0,0,0,.15)"/>
+      <path d="M18 30 Q32 22 46 30 L50 50 Q58 52 60 62 Q32 70 4 62 Q6 52 14 50 Z" fill="#fdfcf8" stroke="#d8d2c4" stroke-width="1.2"/>
+      <circle cx="32" cy="16" r="10" fill="#e6b48a"/>
+      <path d="M22 14 Q32 2 42 14 Z" style="fill:var(--cap,#0f5e5a)"/>
+    </symbol>
+    <symbol id="man" viewBox="0 0 50 124">
+      <ellipse cx="25" cy="121" rx="18" ry="3.5" fill="rgba(0,0,0,.18)"/>
+      <path d="M11 36 Q25 28 39 36 L44 118 Q25 123 6 118 Z" fill="#fdfcf8" stroke="#d8d2c4" stroke-width="1.2"/>
+      <circle cx="25" cy="20" r="11" fill="#d9a47c"/>
+      <path d="M12 20 Q12 4 25 4 Q38 4 38 20 L42 46 Q25 40 8 46 Z" fill="#ffffff" stroke="#d8d2c4" stroke-width="1"/>
+      <path d="M14 18 Q14 13 25 13 Q36 13 36 18" fill="#d9a47c"/>
+      <rect x="12" y="7" width="26" height="4" rx="2" fill="#2a2a2a"/>
+      <rect x="13" y="11.5" width="24" height="2.5" rx="1.2" fill="#2a2a2a"/>
+    </symbol>
+    <symbol id="man-sit" viewBox="0 0 70 80">
+      <ellipse cx="35" cy="76" rx="30" ry="4" fill="rgba(0,0,0,.15)"/>
+      <path d="M20 34 Q35 26 50 34 L54 58 Q64 60 66 72 Q35 80 4 72 Q6 60 16 58 Z" fill="#fdfcf8" stroke="#d8d2c4" stroke-width="1.2"/>
+      <circle cx="35" cy="20" r="10" fill="#d9a47c"/>
+      <path d="M23 20 Q23 6 35 6 Q47 6 47 20 L50 42 Q35 36 20 42 Z" fill="#fff" stroke="#d8d2c4"/>
+      <path d="M25 18 Q25 14 35 14 Q45 14 45 18" fill="#d9a47c"/>
+      <rect x="23" y="8" width="24" height="3.5" rx="1.7" fill="#2a2a2a"/>
+    </symbol>
+    <symbol id="palm" viewBox="0 0 80 150">
+      <path d="M40 148 Q34 100 42 42" stroke="#8a6a44" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M38 130h8M37 112h8M38 94h8M39 76h8M40 58h8" stroke="#6f5233" stroke-width="2"/>
+      <g stroke="#3f7d3a" stroke-width="7" fill="none" stroke-linecap="round">
+        <path d="M42 42 Q14 30 2 52"/><path d="M42 42 Q66 24 78 46"/><path d="M42 42 Q26 14 8 14"/><path d="M42 42 Q58 12 74 16"/><path d="M42 42 Q42 20 46 4"/>
+      </g>
+      <g fill="#a8661e"><circle cx="38" cy="50" r="4"/><circle cx="46" cy="51" r="4"/></g>
+    </symbol>
+    <symbol id="mosque" viewBox="0 0 220 200">
+      <rect x="10" y="96" width="170" height="104" fill="#f7f1e3" stroke="#d9cba8" stroke-width="2"/>
+      <path d="M10 96h170" stroke="#0f5e5a" stroke-width="6"/>
+      <path d="M40 96a55 55 0 0 1 110 0z" fill="#0f5e5a"/>
+      <path d="M52 92a43 43 0 0 1 30-36" stroke="#2f8a84" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="92" y="30" width="6" height="14" fill="#e0a526"/>
+      <path d="M95 14a8 8 0 1 0 6 12a6.5 6.5 0 1 1 -6 -12z" fill="#e0a526"/>
+      <g fill="#7fbfb8"><path d="M30 150v-22a10 10 0 0 1 20 0v22z"/><path d="M140 150v-22a10 10 0 0 1 20 0v22z"/></g>
+      <path d="M78 200v-46a17 17 0 0 1 34 0v46z" fill="#8a5a3a"/>
+      <path d="M95 200v-63" stroke="#6b4228" stroke-width="2"/>
+      <g fill="#f7f1e3" stroke="#d9cba8" stroke-width="2">
+        <rect x="188" y="42" width="20" height="158"/>
+        <rect x="183" y="82" width="30" height="8" rx="2"/>
+      </g>
+      <path d="M186 42 L198 14 L210 42 Z" fill="#0f5e5a"/>
+      <path d="M198 2a5 5 0 1 0 4 8a4 4 0 1 1 -4 -8z" fill="#e0a526"/>
+      <g fill="#7fbfb8"><rect x="194" y="56" width="8" height="14" rx="4"/><rect x="194" y="110" width="8" height="14" rx="4"/></g>
+      <path d="M10 112h170" stroke="#e0a526" stroke-width="3" stroke-dasharray="8 6"/>
+    </symbol>
+    <symbol id="foot-r" viewBox="0 0 60 100">
+      <path d="M31 97C17 97 13 84 15 70c1.5-11-3-21-1-32 2-11 13-16 22-14 10 2 12 12 11 22-1 9-4 16-3 26 1 10 0 19-13 19z" fill="currentColor"/>
+      <circle cx="16" cy="16" r="7" fill="currentColor"/>
+      <circle cx="28" cy="10" r="5.2" fill="currentColor"/>
+      <circle cx="38" cy="11" r="4.6" fill="currentColor"/>
+      <circle cx="46" cy="16" r="4" fill="currentColor"/>
+      <circle cx="51" cy="24" r="3.4" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="act-header">
+  <div class="wrap header-row">
+    <div class="header-icon" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M5 27V17h17v10z" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M7 17a6.5 6.5 0 0 1 13 0" stroke="#fff" stroke-width="2"/><path d="M24 27V10h3v17" stroke="#e0a526" stroke-width="2" stroke-linejoin="round"/><path d="M25.5 4v3" stroke="#e0a526" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="header-text">
+      <h1 class="act-title">رحلتي إلى المسجد</h1>
+      <p class="act-sub"><span class="badge badge--akhlaq">الأخلاق والتهذيب</span><span>آداب المسجد</span><span aria-hidden="true">·</span><span>النشاط ٤ من ٤</span></p>
+    </div>
+    <div class="header-tools">
+      <span class="points-pill" id="points" aria-live="polite"><span class="star" aria-hidden="true">★</span><span class="n">٠</span></span>
+      <button class="icon-btn" id="soundToggle" type="button" aria-pressed="true" aria-label="إيقاف الصوت"></button>
+    </div>
+  </div>
+</header>
+
+<nav class="progress" aria-label="خطوات النشاط">
+  <div class="wrap progress-row"><ol class="progress-steps" id="progressSteps"></ol></div>
+  <div class="progress-bar" aria-hidden="true"><span></span></div>
+</nav>
+
+<main class="wrap" id="main">
+
+  <!-- ١) خريطة الرحلة -->
+  <section class="step" data-label="الطريق" aria-labelledby="h-map">
+    <div class="card">
+      <div class="card-title">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span>
+        <h2 id="h-map">الطريقُ إلى المسجد</h2>
+      </div>
+      <p class="lead">سمعَ يوسفُ الأذان، فاستعدَّ ليذهبَ إلى المسجدِ القريبِ من بيتِه. المسجدُ بيتُ الله، وله آدابٌ نحافظُ عليها.</p>
+      <figure class="map-figure">
+        <svg id="mapSvg" viewBox="0 0 640 320" role="img" aria-labelledby="mapTitle">
+          <title id="mapTitle">خريطة الطريق من بيت يوسف إلى المسجد، وعليها أربع محطات</title>
+          <defs>
+            <linearGradient id="mapSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9dcf2"/><stop offset="1" stop-color="#eaf6fb"/></linearGradient>
+          </defs>
+          <rect width="640" height="320" fill="url(#mapSky)"/>
+          <circle cx="330" cy="46" r="24" fill="#ffd34d"/>
+          <g fill="#fff" opacity=".9"><ellipse cx="460" cy="40" rx="36" ry="11"/><ellipse cx="484" cy="32" rx="20" ry="11"/><ellipse cx="190" cy="30" rx="28" ry="9"/></g>
+          <path d="M0 178 Q160 160 320 176 T640 170 V320 H0Z" fill="#ecd9a8"/>
+          <path d="M0 250 Q200 236 400 252 T640 248 V320 H0Z" fill="#e3cc94"/>
+          <use href="#palm" x="262" y="118" width="58" height="110"/>
+          <use href="#palm" x="402" y="132" width="50" height="96"/>
+          <use href="#palm" x="-6" y="140" width="50" height="96"/>
+          <use href="#palm" x="596" y="150" width="46" height="90"/>
+          <use href="#mosque" x="30" y="72" width="210" height="190"/>
+          <!-- بيت يوسف -->
+          <rect x="470" y="186" width="124" height="80" fill="#f8f2e6" stroke="#d8ccb2" stroke-width="2"/>
+          <path d="M470 186h124" stroke="#0f5e5a" stroke-width="5"/>
+          <g fill="#f8f2e6" stroke="#d8ccb2" stroke-width="2"><rect x="474" y="176" width="12" height="10"/><rect x="500" y="176" width="12" height="10"/><rect x="552" y="176" width="12" height="10"/><rect x="578" y="176" width="12" height="10"/></g>
+          <path d="M520 266v-34a12 12 0 0 1 24 0v34z" fill="#0f5e5a"/>
+          <g fill="#7fbfb8" stroke="#fff" stroke-width="2"><rect x="482" y="204" width="26" height="22" rx="3"/><rect x="558" y="204" width="26" height="22" rx="3"/></g>
+          <g font-family="Tajawal, sans-serif" font-weight="800" font-size="20" text-anchor="middle">
+            <rect x="478" y="138" width="108" height="32" rx="16" fill="#fff" opacity=".94"/><text x="532" y="161" fill="#0f5e5a">بيتُ يوسف</text>
+            <rect x="80" y="34" width="94" height="32" rx="16" fill="#fff" opacity=".94"/><text x="127" y="57" fill="#0f5e5a">المسجد</text>
+          </g>
+          <!-- الطريق -->
+          <path id="walkPath" d="M532 270 C 500 300, 430 292, 380 280 S 280 258, 236 276 S 160 290, 128 264" fill="none" stroke="#fbf3df" stroke-width="22" stroke-linecap="round"/>
+          <path d="M532 270 C 500 300, 430 292, 380 280 S 280 258, 236 276 S 160 290, 128 264" fill="none" stroke="#d9c08a" stroke-width="2.5" stroke-dasharray="8 9" stroke-linecap="round"/>
+          <g id="pins" font-family="Tajawal, sans-serif" font-weight="800" font-size="20" text-anchor="middle"></g>
+          <g id="yusufWalker"><use href="#kid" x="-15" y="-70" width="30" height="70"/></g>
+        </svg>
+      </figure>
+      <ol class="stations" id="stations"></ol>
+      <div class="station-caption" id="stationCap" aria-live="polite"><span class="cap-ico" aria-hidden="true">👆</span><span>اضغطْ على المحطّاتِ بالترتيب لتمشيَ مع يوسفَ إلى المسجد.</span></div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-primary btn-next" data-next disabled>
+          إلى ترتيب الآداب
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٢) رتّب الآداب -->
+  <section class="step" data-label="رتّب الآداب" aria-labelledby="h-order">
+    <div class="card">
+      <div class="card-title">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg></span>
+        <h2 id="h-order">رتّبِ الآداب</h2>
+      </div>
+      <p class="task">رتّبْ آدابَ المسجدِ كما يفعلُها يوسف: اضغطْ على البطاقةِ التي تأتي أوّلًا، ثم التي بعدها. يمكنك أيضًا سحبُ البطاقةِ إلى رقمِها.</p>
+      <div class="order-grid">
+        <div class="order-col">
+          <h3>البطاقات</h3>
+          <div class="pool" id="pool" aria-label="بطاقات الآداب"></div>
+        </div>
+        <div class="order-col">
+          <h3>الترتيب</h3>
+          <ol class="oslots" id="oslots" aria-label="ترتيب الآداب"></ol>
+        </div>
+      </div>
+      <div class="btn-row btn-row--center"><button type="button" class="btn btn-gold" id="orderCheck" disabled>تحقّقْ من الترتيب</button></div>
+      <div class="feedback" id="orderFb"></div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-ghost" data-prev>رجوع</button>
+        <button type="button" class="btn btn-primary btn-next" data-next disabled>إلى باب المسجد</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٣) عند الباب -->
+  <section class="step" data-label="عند الباب" aria-labelledby="h-door">
+    <div class="card">
+      <div class="card-title">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V9a7 7 0 0 1 14 0v12z"/><path d="M3 21h18M14 14h.01"/></svg></span>
+        <h2 id="h-door">عند بابِ المسجد</h2>
+      </div>
+      <div class="door-grid">
+        <figure class="door-figure">
+          <svg viewBox="0 0 400 250" role="img" id="doorSvg" aria-labelledby="doorTitle">
+            <title id="doorTitle">يوسف أمام باب المسجد</title>
+            <rect width="400" height="250" fill="#efe3c8"/>
+            <path d="M0 30h400" stroke="#0f5e5a" stroke-width="10"/>
+            <g fill="#e0a526"><path d="M20 30l8-8 8 8-8 8z"/><path d="M80 30l8-8 8 8-8 8z"/><path d="M140 30l8-8 8 8-8 8z"/><path d="M200 30l8-8 8 8-8 8z"/><path d="M260 30l8-8 8 8-8 8z"/><path d="M320 30l8-8 8 8-8 8z"/><path d="M380 30l8-8 8 8-8 8z"/></g>
+            <path d="M120 236V120a80 80 0 0 1 160 0v116z" fill="#d9c9a4"/>
+            <g id="viewIn">
+              <path d="M134 236V122a66 66 0 0 1 132 0v114z" fill="#f6efe0"/>
+              <path d="M134 236V200h132v36z" fill="#b8323a"/>
+              <path d="M134 214h132M134 226h132" stroke="#d65a5f" stroke-width="2"/>
+              <g fill="#e0a526"><circle cx="200" cy="96" r="7"/><path d="M200 60v28" stroke="#b9831a" stroke-width="2"/></g>
+              <path d="M170 196v-40a12 12 0 0 1 24 0v40zM206 196v-40a12 12 0 0 1 24 0v40z" fill="#e4d6b8"/>
+            </g>
+            <g id="viewOut" style="display:none">
+              <path d="M134 236V122a66 66 0 0 1 132 0v114z" fill="#a9dcf2"/>
+              <path d="M134 236V196q66 -14 132 0v40z" fill="#ecd9a8"/>
+              <circle cx="240" cy="110" r="14" fill="#ffd34d"/>
+              <use href="#palm" x="150" y="116" width="50" height="90"/>
+            </g>
+            <path d="M110 236h180v10H110z" fill="#a8744c"/>
+            <path d="M120 236V120l-26 14v108z" fill="#8a5a3a"/>
+            <path d="M280 236V120l26 14v108z" fill="#8a5a3a"/>
+            <g fill="#e0a526"><circle cx="106" cy="160" r="2.5"/><circle cx="106" cy="190" r="2.5"/><circle cx="294" cy="160" r="2.5"/><circle cx="294" cy="190" r="2.5"/></g>
+            <use href="#kid" id="doorKid" x="178" y="150" width="44" height="100"/>
+            <g font-family="Tajawal, sans-serif" font-weight="800" font-size="16" text-anchor="middle">
+              <rect x="140" y="48" width="120" height="26" rx="13" fill="#0f5e5a"/>
+              <text id="doorLabel" x="200" y="66" fill="#fff">يوسفُ يدخل</text>
+            </g>
+          </svg>
+        </figure>
+        <div>
+          <span class="phase-pill" id="doorPhase">١ من ٢: الدخول</span>
+          <p class="door-q" id="footQ">بأيِّ رجلٍ يبدأُ يوسفُ حين يدخلُ المسجد؟</p>
+          <div class="feet" id="feet">
+            <button type="button" class="foot-btn" data-foot="right">
+              <svg viewBox="0 0 60 100" aria-hidden="true" style="color:#0f5e5a"><use href="#foot-r"/></svg>
+              الرجلُ اليمنى
+            </button>
+            <button type="button" class="foot-btn" data-foot="left">
+              <svg viewBox="0 0 60 100" aria-hidden="true" style="color:#8a5a9e"><g transform="translate(60 0) scale(-1 1)"><use href="#foot-r"/></g></svg>
+              الرجلُ اليسرى
+            </button>
+          </div>
+          <div class="hidden" id="duaPart">
+            <p class="door-q" id="duaQ">ماذا يقولُ يوسفُ عند دخولِ المسجد؟</p>
+            <div class="dua-choices" id="duaChoices"></div>
+          </div>
+          <div class="feedback" id="doorFb"></div>
+          <div class="btn-row btn-row--end"><button type="button" class="btn btn-gold hidden" id="doorNextPhase">الآن يخرجُ يوسفُ من المسجد</button></div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-ghost" data-prev>رجوع</button>
+        <button type="button" class="btn btn-primary btn-next" data-next disabled>إلى داخل المسجد</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٤) صواب أم خطأ -->
+  <section class="step" data-label="صواب أم خطأ؟" aria-labelledby="h-tf">
+    <div class="card">
+      <div class="card-title">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 4 4 8-9"/><path d="m15 15 5 5m0-5-5 5"/></svg></span>
+        <h2 id="h-tf">داخلَ المسجد: صوابٌ أم خطأ؟</h2>
+      </div>
+      <p class="tf-counter" id="tfCounter"></p>
+      <div class="tf-wrap">
+        <figure class="tf-pic" id="tfPic"></figure>
+        <div>
+          <p class="tf-statement" id="tfQ"></p>
+          <div class="choices choices--2">
+            <button type="button" class="choice tf-btn" data-tf="true"><span class="sym" aria-hidden="true">✓</span> صواب</button>
+            <button type="button" class="choice tf-btn" data-tf="false"><span class="sym" aria-hidden="true">✗</span> خطأ</button>
+          </div>
+          <div class="feedback" id="tfFb"></div>
+          <div class="btn-row btn-row--end"><button type="button" class="btn btn-gold hidden" id="tfNext">السلوك التالي</button></div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-ghost" data-prev>رجوع</button>
+        <button type="button" class="btn btn-primary btn-next" data-next disabled>إلى القصة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٥) قصة علي وخالد -->
+  <section class="step" data-label="علي وخالد" aria-labelledby="h-story">
+    <div class="card">
+      <div class="card-title">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6"/></svg></span>
+        <h2 id="h-story">أقرأُ وأجيب: عليٌّ وخالد</h2>
+      </div>
+      <figure class="scene-figure">
+        <svg viewBox="0 0 640 260" role="img" aria-label="داخل المسجد قبل إقامة الصلاة: علي وخالد يتحدثان بصوت مرتفع، ورجلان جالسان يقرآن القرآن، والإمام يقترب منهما بلطف">
+          <rect width="640" height="260" fill="#f6efe0"/>
+          <g fill="#e9dcc0"><path d="M30 170V70a40 40 0 0 1 80 0v100z"/><path d="M150 170V70a40 40 0 0 1 80 0v100z"/><path d="M410 170V70a40 40 0 0 1 80 0v100z"/><path d="M530 170V70a40 40 0 0 1 80 0v100z"/></g>
+          <g fill="#7fbfb8" opacity=".55"><path d="M50 130V80a20 20 0 0 1 40 0v50z"/><path d="M170 130V80a20 20 0 0 1 40 0v50z"/><path d="M430 130V80a20 20 0 0 1 40 0v50z"/><path d="M550 130V80a20 20 0 0 1 40 0v50z"/></g>
+          <rect y="170" width="640" height="90" fill="#b8323a"/>
+          <path d="M0 196h640M0 226h640" stroke="#d65a5f" stroke-width="3"/>
+          <use href="#man-sit" x="30" y="150" width="70" height="80"/>
+          <use href="#man-sit" x="110" y="150" width="70" height="80"/>
+          <g transform="translate(66 244) scale(1.3)"><path d="M-14 0 L0 -12 L14 0" stroke="#8a5a3a" stroke-width="3" fill="none"/><path d="M-16 -12 q8 -5 16 0 q8 -5 16 0 v4 q-8 -5 -16 0 q-8 -5 -16 0z" fill="#0f5e5a"/></g>
+          <g transform="translate(146 244) scale(1.3)"><path d="M-14 0 L0 -12 L14 0" stroke="#8a5a3a" stroke-width="3" fill="none"/><path d="M-16 -12 q8 -5 16 0 q8 -5 16 0 v4 q-8 -5 -16 0z" fill="#0f5e5a"/></g>
+          <use href="#kid-talk" x="300" y="120" width="46" height="106" style="--cap:#2c6fa8"/>
+          <use href="#kid-talk" x="400" y="120" width="46" height="106" transform="scale(-1 1) translate(-846 0)" style="--cap:#c2563f"/>
+          <g stroke="#c2563f" stroke-width="4" fill="none" stroke-linecap="round">
+            <path d="M286 112q-10 14 0 28"/><path d="M272 104q-16 22 0 44"/>
+            <path d="M462 112q10 14 0 28"/><path d="M476 104q16 22 0 44"/>
+          </g>
+          <g fill="#fff" stroke="#c2563f" stroke-width="2"><path d="M330 70h80a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10h-30l-12 12 -2-12h-36a10 10 0 0 1-10-10V80a10 10 0 0 1 10-10z"/></g>
+          <g fill="#c2563f" font-family="Tajawal, sans-serif" font-weight="800" font-size="22" text-anchor="middle"><text x="370" y="100">!!  !!</text></g>
+          <use href="#man" x="530" y="96" width="56" height="138"/>
+          <path d="M520 110c-3-6-12-5-12 1 0 5 7 9 12 12 5-3 12-7 12-12 0-6-9-7-12-1z" fill="#e0a526"/>
+          <g font-family="Tajawal, sans-serif" font-size="15" font-weight="800" text-anchor="middle" fill="#fff">
+            <rect x="298" y="234" width="50" height="22" rx="11" fill="#1d2b2a" opacity=".75"/><text x="323" y="250">عليّ</text>
+            <rect x="398" y="234" width="50" height="22" rx="11" fill="#1d2b2a" opacity=".75"/><text x="423" y="250">خالد</text>
+            <rect x="524" y="234" width="68" height="22" rx="11" fill="#1d2b2a" opacity=".75"/><text x="558" y="250">الإمام</text>
+          </g>
+        </svg>
+      </figure>
+      <p class="scene-text">دخلَ عليٌّ المسجدَ قبلَ إقامةِ الصلاة، ورأى صاحبَه خالدًا، فدارَ بينهما حديثٌ بصوتٍ مرتفعٍ أزعجَ الموجودين في المسجد. فوجّههما إمامُ المسجدِ بلطفٍ إلى أن يستثمرا الوقتَ بما يفيد.</p>
+      <div class="story-q card card--soft">
+        <h3>١) ما الخطأُ الذي وقعَ فيه عليٌّ وخالد؟</h3>
+        <div class="choices" id="q1"></div>
+        <div class="feedback" id="q1Fb"></div>
+      </div>
+      <div class="story-q card card--soft hidden" id="q2Box">
+        <h3>٢) كيف يستثمرانِ الوقتَ في المسجدِ إلى أن تُقامَ الصلاة؟</h3>
+        <div class="choices" id="q2"></div>
+        <div class="feedback" id="q2Fb"></div>
+      </div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-ghost" data-prev>رجوع</button>
+        <button type="button" class="btn btn-primary btn-next" data-next disabled>إلى النهاية</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٦) الختام -->
+  <section class="step" data-label="الختام" aria-labelledby="h-end">
+    <div class="card end-card">
+      <h2 id="h-end">وصلتَ إلى المسجدِ بآدابِه!</h2>
+      <div id="endStars" class="stars--lg"></div>
+      <p class="lead" id="endScore"></p>
+      <div class="card card--gold" style="text-align:start">
+        <h3>تعلّمتُ اليوم</h3>
+        <ul class="learned">
+          <li>أتوضّأُ قبلَ ذهابي إلى المسجد، وأمشي إليه بهدوء.</li>
+          <li>أدخلُ المسجدَ مقدّمًا رجلي اليمنى، وأخرجُ منه مقدّمًا رجلي اليسرى، وأقولُ الدعاء.</li>
+          <li>أصلّي ركعتين تحيّةَ المسجد، وأجلسُ بهدوءٍ ووقار، وأذكرُ اللهَ وأقرأُ القرآنَ إلى أن تُقامَ الصلاة.</li>
+          <li>أحافظُ على نظافةِ المسجد.</li>
+        </ul>
+      </div>
+      <div class="dua-box" style="text-align:start">
+        <h4>دعاءُ دخولِ المسجد</h4>
+        <p class="dua">«بِسْمِ اللَّهِ، وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ»</p>
+      </div>
+      <div class="dua-box" style="text-align:start">
+        <h4>دعاءُ الخروجِ من المسجد</h4>
+        <p class="dua">«بِسْمِ اللَّهِ، وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ»</p>
+      </div>
+      <div class="btn-row btn-row--center next-link">
+        <button type="button" class="btn btn-gold" id="openCert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13.5-2 7.5 5-2.5 5 2.5-2-7.5"/></svg>
+          شهادتي
+        </button>
+        <a class="btn btn-primary" href="../tawheed/">ابدأِ الوحدةَ من جديد</a>
+        <a class="btn btn-ghost" href="../jeeran/">النشاط السابق</a>
+        <button type="button" class="btn btn-ghost" id="restart">أعِدِ النشاط</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<p class="footer-note">التربية الإسلامية · الصف الثاني الابتدائي · الوحدة: يوم في حياة يوسف</p>
+
+<!-- الشهادة -->
+<div class="cert-overlay" id="certOverlay" role="dialog" aria-modal="true" aria-labelledby="certTitle" hidden>
+  <div class="cert-shell">
+    <div class="certificate" id="certificate">
+      <div class="cert-top" aria-hidden="true"><svg viewBox="0 0 220 200"><use href="#mosque"/></svg></div>
+      <p class="cert-kicker">التربية الإسلامية · الصف الثاني · يومٌ في حياة يوسف</p>
+      <h2 class="cert-title" id="certTitle">شهادةُ مستكشفِ الآداب</h2>
+      <p class="cert-text">تُمنحُ هذه الشهادةُ إلى</p>
+      <div class="cert-name" id="certName">مستكشفِ الآدابِ الصغير</div>
+      <p class="cert-text">لأنّه أكملَ رحلتَه إلى المسجد، وتعلّمَ آدابَه، وأحسنَ إلى جيرانِه.</p>
+      <div id="certStars" class="center" style="display:flex;justify-content:center"></div>
+      <ul class="cert-stamps" id="certStamps"></ul>
+      <p class="cert-date" id="certDate"></p>
+    </div>
+    <div class="cert-controls">
+      <label for="certInput">اكتبِ اسمَك الأوّلَ إن أردت (اختياري)</label>
+      <input id="certInput" type="text" maxlength="20" autocomplete="off" placeholder="الاسمُ الأوّل">
+      <p class="muted">يُحفظُ الاسمُ في هذا الجهازِ فقط، ولا يُرسَلُ إلى أيِّ مكان. يمكنك تصويرُ الشاشةِ لتحتفظَ بشهادتِك.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" id="certPrint">طباعة</button>
+        <button type="button" class="btn btn-primary" id="certClose">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/common.js"></script>
+<script src="masjid.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+/* نشاط ٤: رحلتي إلى المسجد (أنماط خاصة بهذا النشاط فقط) */
+
+/* ---------- الخريطة ---------- */
+.map-figure { margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--teal-100); background: #dff0f7; }
+.map-figure svg { width: 100%; height: auto; }
+#yusufWalker { transition: none; }
+.pin circle { transition: fill .3s, stroke .3s; }
+.pin.visited circle { fill: var(--ok); }
+.pin.current circle { fill: var(--gold); stroke: #fff; }
+.stations { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+@media (min-width: 860px) { .stations { grid-template-columns: repeat(4, 1fr); } }
+.station-btn { justify-content: flex-start; min-height: 60px; font-size: 1rem; }
+.station-btn .snum {
+  flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--teal-100); color: var(--teal); font-weight: 800;
+}
+.station-btn.visited .snum { background: var(--ok); color: #fff; }
+.station-caption {
+  margin-top: 12px; min-height: 64px; display: flex; gap: 10px; align-items: center;
+  background: var(--gold-100); border: 2px solid #f1d99d; border-radius: 16px; padding: 10px 14px; font-weight: 800;
+}
+.station-caption .cap-ico { font-size: 1.6rem; line-height: 1; flex: 0 0 auto; }
+
+/* ---------- الدعاء ---------- */
+.dua {
+  font-family: var(--font-quran); font-size: 1.45rem; line-height: 2.1; color: #12403d; text-align: center; margin: 0;
+}
+.dua-box { background: var(--card); border: 3px solid var(--teal-100); border-inline-start: 8px solid var(--teal); border-radius: 18px; padding: 8px 14px; margin: 8px 0; }
+.dua-box h4 { margin: 0; font-size: 1rem; color: var(--ink-2); }
+
+/* ---------- الترتيب ---------- */
+.order-grid { display: grid; gap: 16px; }
+@media (min-width: 860px) { .order-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.order-col h3 { font-size: 1.02rem; color: var(--ink-2); margin-bottom: 8px; }
+.pool { display: grid; gap: 8px; min-height: 80px; background: var(--cream); border: 2px dashed var(--line); border-radius: var(--radius); padding: 10px; }
+.pool-empty { text-align: center; color: var(--ink-2); font-weight: 700; padding: 14px 0; }
+.adab-card {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  min-height: 64px; padding: 6px 10px; border-radius: 16px;
+  border: 2px solid var(--gold); background: var(--card);
+  font-weight: 800; font-size: 1rem; line-height: 1.45; text-align: start; cursor: grab;
+  box-shadow: 0 3px 0 rgba(185, 131, 26, .35);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.adab-card:hover { background: var(--gold-100); }
+.adab-card .aic { flex: 0 0 auto; width: 50px; height: 50px; border-radius: 12px; background: var(--teal-50); display: grid; place-items: center; }
+.adab-card .aic svg { width: 44px; height: 44px; }
+.adab-card .atx { flex: 1 1 auto; min-width: 0; }
+.adab-card.dragging { cursor: grabbing; position: fixed; z-index: 90; pointer-events: none; transform: rotate(-2deg) scale(1.03); box-shadow: var(--shadow-lg); }
+.oslots { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.oslot { display: flex; align-items: stretch; gap: 8px; }
+.oslot .onum {
+  flex: 0 0 auto; width: 40px; border-radius: 14px; background: var(--teal); color: #fff;
+  display: grid; place-items: center; font-weight: 800; font-size: 1.1rem;
+}
+.oslot .odrop {
+  flex: 1 1 auto; min-width: 0; min-height: 68px; border-radius: 16px; border: 2px dashed var(--teal-300);
+  background: var(--teal-50); display: flex; align-items: center; justify-content: center;
+  color: var(--ink-2); font-weight: 700; padding: 0; cursor: pointer;
+}
+.oslot .odrop.has { border: 0; background: none; }
+.pool.over { border-color: var(--gold); background: var(--gold-100); }
+.oslot .odrop.over, .oslot .odrop.target { border-color: var(--gold); background: var(--gold-100); border-style: solid; }
+.oslot .odrop .adab-card { box-shadow: none; border-color: var(--teal-300); margin: 0; }
+.oslot.ok .onum { background: var(--ok); }
+.oslot.ok .adab-card { border-color: var(--ok); background: var(--ok-100); cursor: default; }
+.oslot.bad .onum { background: var(--bad); }
+.oslot.bad .adab-card { border-color: var(--bad); background: var(--bad-100); animation: shake .4s ease; }
+@media (max-width: 640px) {
+  .adab-card { font-size: .95rem; gap: 8px; padding: 6px 8px; }
+  .adab-card .aic { width: 42px; height: 42px; }
+  .adab-card .aic svg { width: 36px; height: 36px; }
+  .oslot .onum { width: 32px; }
+}
+
+/* ---------- عند الباب ---------- */
+.door-grid { display: grid; gap: 14px; }
+@media (min-width: 860px) { .door-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; } }
+.door-figure { margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--teal-100); }
+.door-figure svg { width: 100%; height: auto; }
+.phase-pill { display: inline-flex; gap: 6px; align-items: center; font-weight: 800; border-radius: 999px; padding: 2px 14px; background: var(--teal); color: #fff; }
+.door-q { font-weight: 800; font-size: 1.12rem; margin: 10px 0 8px; }
+.feet { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.foot-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  min-height: 150px; border-radius: 20px; border: 3px solid var(--line); background: var(--card);
+  cursor: pointer; font-weight: 800; font-size: 1.1rem; padding: 10px 6px;
+  transition: border-color .2s, background .2s, transform .12s; touch-action: manipulation;
+}
+.foot-btn svg { width: 64px; height: 104px; }
+.foot-btn:hover:not(:disabled) { border-color: var(--teal-300); background: var(--teal-50); }
+.foot-btn:active:not(:disabled) { transform: scale(.97); }
+.foot-btn.is-correct { border-color: var(--ok); background: var(--ok-100); }
+.foot-btn.is-wrong { border-color: var(--bad); background: var(--bad-100); animation: shake .4s ease; }
+.foot-btn:disabled { cursor: default; }
+.dua-choices { display: grid; gap: 10px; }
+.dua-choices .choice { display: block; text-align: center; }
+.dua-choices .choice .dua { font-size: 1.3rem; line-height: 2; }
+
+/* ---------- صواب أم خطأ ---------- */
+.tf-wrap { display: grid; gap: 12px; }
+@media (min-width: 860px) { .tf-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; } }
+.tf-pic { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--teal-100); background: var(--teal-50); }
+.tf-pic svg { width: 100%; height: auto; }
+.tf-statement { font-size: 1.25rem; font-weight: 800; line-height: 1.7; text-align: center; margin: 0 0 12px; }
+.tf-counter { text-align: center; color: var(--ink-2); font-weight: 700; margin: 0 0 8px; }
+
+/* ---------- القصة ---------- */
+.story-q { margin-top: 14px; }
+.story-q h3 { font-size: 1.08rem; }
+.imam-say { margin-top: 10px; }
+
+/* ---------- الشهادة ---------- */
+.cert-overlay {
+  position: fixed; inset: 0; z-index: 110; overflow-y: auto;
+  background: rgba(15, 50, 48, .55); padding: 16px;
+  display: none;
+}
+.cert-overlay.open { display: block; animation: stepIn .3s ease both; }
+.cert-shell { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
+.certificate {
+  position: relative; text-align: center;
+  background:
+    linear-gradient(#fffdf6, #fffdf6) padding-box,
+    repeating-linear-gradient(45deg, var(--gold) 0 10px, #f3d48a 10px 20px, var(--teal) 20px 26px, #f3d48a 26px 36px) border-box;
+  border: 12px solid transparent; border-radius: 28px;
+  padding: 20px 18px 18px; box-shadow: var(--shadow-lg);
+}
+.certificate::before {
+  content: ""; position: absolute; inset: 8px; border: 2px solid var(--gold); border-radius: 18px; pointer-events: none;
+}
+.cert-top svg { width: 120px; height: 90px; margin: 0 auto; }
+.cert-kicker { color: var(--ink-2); font-weight: 700; margin: 4px 0 0; font-size: 1rem; }
+.cert-title { font-size: 2rem; color: var(--teal); margin: 0; }
+.cert-name {
+  display: inline-block; min-width: 60%; margin: 6px auto 4px;
+  font-size: 1.7rem; font-weight: 800; color: #6a4a10;
+  border-bottom: 3px dotted var(--gold); padding: 0 12px; line-height: 1.6;
+}
+.cert-text { font-weight: 700; font-size: 1.08rem; margin: 6px 0; }
+.cert-stamps { list-style: none; padding: 0; margin: 12px 0 6px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.cert-stamps li { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .82rem; font-weight: 800; line-height: 1.3; color: var(--ink-2); }
+.cert-stamps .st {
+  width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
+  border: 3px dashed var(--line); font-size: 1.4rem; color: var(--line);
+}
+.cert-stamps li.done .st { border: 3px solid var(--ok); background: var(--ok-100); color: var(--ok); }
+.cert-date { font-size: .9rem; color: var(--ink-2); margin: 4px 0 0; }
+.cert-controls { background: var(--card); border-radius: 20px; padding: 14px; box-shadow: var(--shadow); }
+.cert-controls label { display: block; font-weight: 800; margin-bottom: 6px; }
+.cert-controls input {
+  width: 100%; min-height: var(--tap); border-radius: 14px; border: 2px solid var(--teal-300);
+  padding: 6px 14px; font-size: 1.1rem; background: var(--cream);
+}
+.cert-controls .muted { font-size: .85rem; margin: 6px 0 0; }
+@media (max-width: 640px) {
+  .cert-title { font-size: 1.5rem; }
+  .cert-name { font-size: 1.35rem; }
+  .cert-stamps .st { width: 44px; height: 44px; font-size: 1.15rem; }
+  .cert-stamps li { font-size: .72rem; }
+  .certificate { border-width: 9px; padding: 16px 10px 14px; }
+}
+@media print {
+  body > *:not(.cert-overlay) { display: none !important; }
+  .cert-overlay { position: static; background: none; padding: 0; display: block; }
+  .cert-controls { display: none; }
+}

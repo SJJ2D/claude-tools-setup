@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يوم يوسف مع الصلوات</title>
+<meta name="description" content="نشاط رقمي تفاعلي لدرس أوقات الصلاة: محاكاة الشمس والظل، وترتيب يوم يوسف، ومطابقة الصلوات بأوقاتها. التربية الإسلامية، الصف الثاني الابتدائي.">
+<meta name="theme-color" content="#0f5e5a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f5e5a'/%3E%3Ccircle cx='32' cy='30' r='12' fill='%23e0a526'/%3E%3Cpath d='M10 46h44' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="salah.css">
+</head>
+<body>
+
+<header class="act-header">
+  <div class="wrap header-row">
+    <div class="header-icon" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="14" r="6" fill="#e0a526"/><path d="M16 3v3M16 22v3M5 14h3M24 14h3M8.2 6.2l2.1 2.1M21.7 19.7l2.1 2.1M8.2 21.8l2.1-2.1M21.7 8.3l2.1-2.1" stroke="#e0a526" stroke-width="2" stroke-linecap="round"/><path d="M3 28h26" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </div>
+    <div class="header-text">
+      <h1 class="act-title">يوم يوسف مع الصلوات الخمس</h1>
+      <p class="act-sub"><span class="badge badge--ibadat">العبادات</span><span>أوقات الصلاة</span><span class="sep" aria-hidden="true">·</span><span>النشاط ٢ من ٤</span></p>
+    </div>
+    <div class="header-tools">
+      <span class="points-pill" id="points" aria-live="polite"><span class="star" aria-hidden="true">★</span><span class="n">٠</span></span>
+      <button class="icon-btn" id="soundToggle" type="button" aria-pressed="true" aria-label="إيقاف الصوت"></button>
+    </div>
+  </div>
+</header>
+
+<nav class="progress" aria-label="خطوات النشاط">
+  <div class="wrap progress-row"><ol class="progress-steps" id="progressSteps"></ol></div>
+  <div class="progress-bar" aria-hidden="true"><span></span></div>
+</nav>
+
+<main class="wrap" id="main">
+
+  <!-- ١) محاكاة الشمس والظل -->
+  <section class="step" data-label="الشمس والظل" aria-labelledby="h-sim">
+    <div class="card">
+      <div class="card-title">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10" r="4"/><path d="M12 2v2M4 10H2M22 10h-2M5.6 3.6 7 5M18.4 3.6 17 5M3 20h18M12 14v6"/></svg></span>
+        <h2 id="h-sim">مختبر الشمس والظل</h2>
+      </div>
+      <p class="intro-text">جعلَ اللهُ لكلِّ صلاةٍ من الصلواتِ الخمسِ وقتًا محدّدًا، لا يصحُّ تقديمُ الصلاةِ عليه، ولا يجوزُ تأخيرُها عنه. قالَ اللهُ تعالى:</p>
+      <p class="ayah ayah-intro">إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا</p>
+      <span class="ayah-ref">سورة النساء، من الآية ١٠٣</span>
+
+      <div class="sim-grid">
+        <div class="sim-stage">
+          <figure class="sim-figure" id="simFigure">
+            <svg id="simSvg" viewBox="0 0 600 340" role="img" aria-labelledby="simTitle simDesc">
+              <title id="simTitle">مشهدُ الشمسِ والظلّ</title>
+              <desc id="simDesc">سماءٌ ونخلةٌ وعصا مغروسةٌ في الرمل. تتحرّكُ الشمسُ من الشرقِ إلى الغرب، ويتغيّرُ ظلُّ العصا.</desc>
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop id="skyTop" offset="0" stop-color="#07102a"/>
+                  <stop id="skyBot" offset="1" stop-color="#0f1d40"/>
+                </linearGradient>
+                <radialGradient id="eastGlow" cx="1" cy="1" r=".75" fx="1" fy="1">
+                  <stop offset="0" stop-color="#ffe2a6" stop-opacity="1"/>
+                  <stop offset=".45" stop-color="#f6b77a" stop-opacity=".55"/>
+                  <stop offset="1" stop-color="#f6b77a" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="westGlow" cx="0" cy="1" r=".8" fx="0" fy="1">
+                  <stop offset="0" stop-color="#ff5a36" stop-opacity="1"/>
+                  <stop offset=".5" stop-color="#d9433a" stop-opacity=".55"/>
+                  <stop offset="1" stop-color="#d9433a" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="sunGlow" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/>
+                  <stop offset="1" stop-color="#fff3c4" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop id="gTop" offset="0" stop-color="#e3c890"/>
+                  <stop id="gBot" offset="1" stop-color="#cfae6e"/>
+                </linearGradient>
+                <clipPath id="skyClip"><rect x="0" y="0" width="600" height="252"/></clipPath>
+                <clipPath id="groundClip"><rect x="0" y="250" width="600" height="90"/></clipPath>
+              </defs>
+
+              <rect width="600" height="252" fill="url(#skyGrad)"/>
+              <rect id="eastGlowRect" x="250" y="40" width="350" height="212" fill="url(#eastGlow)" opacity="0"/>
+              <rect id="westGlowRect" x="0" y="40" width="380" height="212" fill="url(#westGlow)" opacity="0"/>
+              <g id="stars" fill="#fff">
+                <circle cx="40" cy="30" r="1.4"/><circle cx="110" cy="64" r="1.1"/><circle cx="170" cy="22" r="1.7"/><circle cx="230" cy="92" r="1.1"/>
+                <circle cx="290" cy="40" r="1.5"/><circle cx="350" cy="76" r="1.1"/><circle cx="410" cy="26" r="1.8"/><circle cx="470" cy="60" r="1.2"/>
+                <circle cx="530" cy="34" r="1.4"/><circle cx="575" cy="96" r="1.1"/><circle cx="70" cy="130" r="1"/><circle cx="260" cy="150" r="1"/>
+                <circle cx="520" cy="140" r="1"/><circle cx="390" cy="128" r="1.2"/><circle cx="140" cy="170" r="1"/>
+              </g>
+              <g id="moon"><path d="M92 58a22 22 0 1 0 18 34a18 18 0 1 1 -18 -34z" fill="#f6e3a1"/></g>
+
+              <g clip-path="url(#skyClip)">
+                <circle id="sunHalo" cx="300" cy="60" r="46" fill="url(#sunGlow)"/>
+                <circle id="sun" cx="300" cy="60" r="20" fill="#ffd34d" stroke="#ffb627" stroke-width="3"/>
+              </g>
+
+              <g id="land">
+              <!-- المسجد البعيد والكثبان -->
+              <g id="farLand">
+                <path d="M0 236 Q90 214 190 230 T400 226 T600 230 V252 H0Z" fill="#c9a96d" id="dune"/>
+                <g id="mosque" fill="#8c7a5c">
+                  <rect x="452" y="214" width="66" height="30"/>
+                  <path d="M466 214 a19 19 0 0 1 38 0z"/>
+                  <rect x="528" y="180" width="9" height="64"/>
+                  <path d="M526 180 h13 l-6.5 -12z"/>
+                  <rect x="525" y="196" width="15" height="4"/>
+                </g>
+              </g>
+              <rect x="0" y="250" width="600" height="90" fill="url(#groundGrad)" id="ground"/>
+
+              <!-- الظلال -->
+              <g clip-path="url(#groundClip)">
+                <path id="palmShadow" d="" fill="#3b2a12" opacity="0"/>
+                <path id="stickShadow" d="" fill="#3b2a12" opacity="0"/>
+                <g id="lenMark" opacity="0">
+                  <circle id="lenDot" cx="0" cy="0" r="6" fill="#e0a526" stroke="#fff" stroke-width="2"/>
+                </g>
+              </g>
+
+              <!-- النخلة -->
+              <g id="palm" transform="translate(0 -24)">
+                <path d="M112 280 Q104 220 118 150" stroke="#8a6a44" stroke-width="10" fill="none" stroke-linecap="round"/>
+                <path d="M110 260 h10 M108 240 h10 M109 220 h10 M111 200 h10 M113 180 h10" stroke="#6f5233" stroke-width="2"/>
+                <g stroke="#3f7d3a" stroke-width="9" fill="none" stroke-linecap="round">
+                  <path d="M118 150 Q80 136 58 162"/><path d="M118 150 Q150 128 182 152"/>
+                  <path d="M118 150 Q96 116 70 116"/><path d="M118 150 Q140 112 168 114"/>
+                  <path d="M118 150 Q118 120 124 102"/>
+                </g>
+                <g fill="#a8661e"><circle cx="112" cy="160" r="5"/><circle cx="122" cy="162" r="5"/><circle cx="117" cy="168" r="5"/></g>
+              </g>
+
+              <!-- العصا -->
+              <ellipse cx="350" cy="286" rx="10" ry="3" fill="#7a5a32" opacity=".5"/>
+              <rect id="stick" x="347" y="214" width="6" height="72" rx="3" fill="#7a4a22"/>
+              <circle cx="350" cy="214" r="4.5" fill="#e0a526"/>
+              </g>
+
+              <g font-family="Tajawal, sans-serif" font-weight="800" font-size="19" id="sceneLabels" fill="#5a4220">
+                <text id="lblEast" x="562" y="272" text-anchor="middle">الشرق</text>
+                <text id="lblWest" x="38" y="272" text-anchor="middle">الغرب</text>
+                <text id="lblStick" x="386" y="234" text-anchor="middle" font-size="16">العصا</text>
+              </g>
+            </svg>
+          </figure>
+
+          <div class="slider-box">
+            <label for="time" class="slider-label">حرّكِ الشمسَ عبرَ اليوم</label>
+            <input type="range" id="time" class="time-slider" min="70" max="430" step="1" value="80">
+            <div class="slider-ends" aria-hidden="true"><span>🌙 قبلَ الفجر</span><span>☀️ النهار</span><span>الليل 🌙</span></div>
+            <div class="btn-row sim-btns">
+              <button type="button" class="btn btn-ghost" id="playBtn" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 5v14L6 12z"/></svg>
+                <span>شغّلِ اليوم</span>
+              </button>
+              <button type="button" class="btn btn-ghost" id="backBtn" aria-label="أرجعِ الشمسَ قليلًا">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                <span>أرجِعْ قليلًا</span>
+              </button>
+              <button type="button" class="btn btn-ghost" id="fwdBtn" aria-label="قدّمِ الشمسَ قليلًا">
+                <span>قدِّمْ قليلًا</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sim-panel" aria-live="polite">
+          <div class="phase-card" id="phaseCard">
+            <p class="phase-kicker">الآن</p>
+            <p class="phase-name" id="phaseName">وقتُ العشاء</p>
+            <p class="phase-def" id="phaseDef"></p>
+            <p class="phase-obs" id="phaseObs"></p>
+          </div>
+          <div class="shadow-meter" id="shadowMeter">
+            <p class="meter-title">ظلُّ العصا = طولُ العصا؟</p>
+            <div class="meter-row"><span class="meter-lbl">العصا</span><span class="meter-track"><span class="meter-bar meter-bar--stick" id="barStick"></span></span></div>
+            <div class="meter-row"><span class="meter-lbl">الظلّ</span><span class="meter-track"><span class="meter-bar meter-bar--shadow" id="barShadow"></span><span class="meter-eq" id="meterEq"></span></span></div>
+            <p class="meter-verdict" id="meterVerdict"></p>
+            <p class="meter-note"><span class="gold-dot" aria-hidden="true"></span> النقطةُ الذهبيةُ على الظلّ تُبيّنُ طولَ العصا.</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="missions card card--soft">
+        <h3>مهمّاتُك: ساعدْ يوسفَ ليعرفَ أوقاتَ الصلاة</h3>
+        <p class="mission-now" id="missionNow"></p>
+        <ol class="mission-list" id="missionList"></ol>
+        <div class="feedback" id="simFb"></div>
+      </div>
+
+      <div class="nav-row">
+        <button type="button" class="btn btn-primary btn-next" data-next disabled>إلى يوم يوسف</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٢) رتّب يوم يوسف -->
+  <section class="step" data-label="رتّب يوم يوسف" aria-labelledby="h-order">
+    <div class="card">
+      <div class="card-title">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg></span>
+        <h2 id="h-order">رتّبْ يومَ يوسف</h2>
+      </div>
+      <p class="task" id="orderTask">اضغطْ على مشاهدِ يومِ يوسفَ بالترتيب: من الصباحِ إلى الليل.</p>
+      <ol class="timeline" id="timeline" aria-label="يوم يوسف مرتّبًا"></ol>
+      <div class="scene-pool" id="scenePool"></div>
+      <div class="prayer-pick hidden" id="prayerPick">
+        <p class="pick-q" id="pickQ"></p>
+        <div class="prayer-btns" id="prayerBtns"></div>
+      </div>
+      <div class="feedback" id="orderFb"></div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-ghost" data-prev>رجوع</button>
+        <button type="button" class="btn btn-primary btn-next" data-next disabled>إلى التوصيل</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٣) صِل الصلاة بوقتها -->
+  <section class="step" data-label="صِل الصلاة بوقتها" aria-labelledby="h-match">
+    <div class="card">
+      <div class="card-title">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="M7 7c6 0 4 10 10 10"/></svg></span>
+        <h2 id="h-match">صِلِ الصلاةَ بوقتِها</h2>
+      </div>
+      <p class="task">اضغطْ على صلاة، ثم اضغطْ على وقتِها.</p>
+      <div class="match-grid">
+        <div class="match-col" id="colPrayers"><h3>(أ) الصلاة</h3></div>
+        <div class="match-col" id="colTimes"><h3>(ب) وقتُها</h3></div>
+      </div>
+      <div class="feedback" id="matchFb"></div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-ghost" data-prev>رجوع</button>
+        <button type="button" class="btn btn-primary btn-next" data-next disabled>إلى الموقف</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٤) موقف -->
+  <section class="step" data-label="ماذا تنصح؟" aria-labelledby="h-sit">
+    <div class="card">
+      <div class="card-title">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 10a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5"/><path d="M12 16.5h.01"/></svg></span>
+        <h2 id="h-sit">موقف: ماذا تنصحُهم؟</h2>
+      </div>
+      <figure class="sit-figure">
+        <svg viewBox="0 0 600 220" role="img" aria-label="يوسف ووالده في طريقهما إلى المسجد، وزملاء يلعبون الكرة في الملعب، والشمس مائلة بعد الظهر">
+          <defs><linearGradient id="sitSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc7ec"/><stop offset="1" stop-color="#f6e2b4"/></linearGradient></defs>
+          <rect width="600" height="220" fill="url(#sitSky)"/>
+          <circle cx="262" cy="50" r="22" fill="#ffd34d"/>
+          <rect x="0" y="160" width="600" height="60" fill="#7fb466"/>
+          <rect x="250" y="150" width="340" height="56" rx="6" fill="#8fc370" stroke="#fff" stroke-width="3"/>
+          <path d="M420 150 v56" stroke="#fff" stroke-width="3"/>
+          <rect x="562" y="160" width="20" height="36" fill="none" stroke="#fff" stroke-width="4"/>
+          <g fill="#2c6fa8"><circle cx="330" cy="138" r="8"/><path d="M322 148 h16 l3 34 h-22z"/></g>
+          <g fill="#c2563f"><circle cx="400" cy="132" r="8"/><path d="M392 142 h16 l3 34 h-22z"/></g>
+          <g fill="#e0a526"><circle cx="480" cy="140" r="8"/><path d="M472 150 h16 l3 34 h-22z"/></g>
+          <circle cx="440" cy="188" r="7" fill="#fff" stroke="#333" stroke-width="2"/>
+          <g transform="translate(40 96)">
+            <rect x="0" y="40" width="90" height="70" fill="#f4ead6"/>
+            <path d="M15 40 a30 30 0 0 1 60 0z" fill="#0f5e5a"/>
+            <rect x="96" y="0" width="12" height="110" fill="#f4ead6"/><path d="M94 0 h16 l-8 -14z" fill="#0f5e5a"/>
+            <path d="M35 110 v-28 a10 10 0 0 1 20 0 v28z" fill="#8a6a44"/>
+          </g>
+          <g transform="translate(160 110)">
+            <path d="M8 30 Q20 24 32 30 L36 92 Q20 96 4 92 Z" fill="#fff" stroke="#d8d2c4"/>
+            <circle cx="20" cy="18" r="11" fill="#d9a47c"/>
+            <path d="M8 18 Q8 4 20 4 Q32 4 32 18 L35 40 Q20 34 5 40Z" fill="#fff" stroke="#d8d2c4"/>
+            <rect x="9" y="7" width="22" height="3.5" rx="1.7" fill="#2a2a2a"/>
+          </g>
+          <g transform="translate(226 130)">
+            <path d="M7 24 Q16 19 25 24 L28 72 Q16 75 4 72 Z" fill="#fff" stroke="#d8d2c4"/>
+            <circle cx="16" cy="13" r="9" fill="#e6b48a"/>
+            <path d="M7 12 Q16 1 25 12Z" fill="#0f5e5a"/>
+          </g>
+          <g font-family="Tajawal, sans-serif" font-weight="800" font-size="17" fill="#1d2b2a" text-anchor="middle">
+            <text x="244" y="216">يوسف</text><text x="180" y="216">والده</text><text x="262" y="100">وقتُ العصر</text>
+          </g>
+        </svg>
+      </figure>
+      <p class="sit-text">كانَ يوسفُ ذاهبًا مع والدِه لأداءِ صلاةِ العصرِ في المسجد، فوجدَ مجموعةً من زملائِه يلعبونَ الكرة. <b>بماذا ينصحُهم؟</b></p>
+      <div class="choices" id="sitChoices"></div>
+      <div class="feedback" id="sitFb"></div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-ghost" data-prev>رجوع</button>
+        <button type="button" class="btn btn-primary btn-next" data-next disabled>التالي</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٥) أوقات الصلاة اليوم في البحرين -->
+  <section class="step" data-label="أوقات اليوم" aria-labelledby="h-bh">
+    <div class="card">
+      <div class="card-title">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+        <h2 id="h-bh">أوقاتُ الصلاةِ اليومَ في البحرين</h2>
+      </div>
+      <div class="bh-grid">
+        <div>
+          <p>تختلفُ أوقاتُ الصلاةِ قليلًا من يومٍ إلى يوم، لأنَّ الشمسَ تشرقُ وتغربُ في أوقاتٍ مختلفة.</p>
+          <ol class="bh-steps">
+            <li>اجلسْ مع أحدِ والديك.</li>
+            <li>انظرا معًا في <b>تقويمِ أوقاتِ الصلاةِ في مملكةِ البحرين</b> ليومِ اليوم.</li>
+            <li>اكتبْ وقتَ كلِّ صلاةٍ في ورقةِ العملِ في الكتابِ الإلكتروني.</li>
+          </ol>
+          <button type="button" class="choice bh-check" id="bhCheck" aria-pressed="false">
+            <span class="box" aria-hidden="true"></span>
+            سأنظرُ في التقويمِ مع أحدِ والديّ، وأكتبُ الأوقاتَ في ورقةِ العمل.
+          </button>
+        </div>
+        <div class="sheet" aria-label="شكل ورقة العمل">
+          <p class="sheet-title">ورقةُ العمل: أوقاتُ صلواتِ اليوم</p>
+          <ul class="sheet-rows">
+            <li><span class="pn p-fajr">الفجر</span><span class="dots" aria-label="فراغ للكتابة"></span></li>
+            <li><span class="pn p-dhuhr">الظهر</span><span class="dots" aria-label="فراغ للكتابة"></span></li>
+            <li><span class="pn p-asr">العصر</span><span class="dots" aria-label="فراغ للكتابة"></span></li>
+            <li><span class="pn p-maghrib">المغرب</span><span class="dots" aria-label="فراغ للكتابة"></span></li>
+            <li><span class="pn p-isha">العشاء</span><span class="dots" aria-label="فراغ للكتابة"></span></li>
+          </ul>
+          <p class="muted sheet-note">تُكتبُ الأوقاتُ في الكتابِ الإلكتروني، لا هنا.</p>
+        </div>
+      </div>
+      <div class="feedback" id="bhFb"></div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-ghost" data-prev>رجوع</button>
+        <button type="button" class="btn btn-primary btn-next" data-next disabled>إلى النهاية</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٦) الختام -->
+  <section class="step" data-label="الختام" aria-labelledby="h-end">
+    <div class="card end-card">
+      <h2 id="h-end">بارك اللهُ فيك!</h2>
+      <div id="endStars" class="stars--lg"></div>
+      <p class="lead" id="endScore"></p>
+      <div class="card card--gold" style="text-align:start">
+        <h3>تعلّمتُ اليوم</h3>
+        <ul class="learned">
+          <li>لكلِّ صلاةٍ وقتٌ خاصٌّ بها، يجبُ أن نؤدّيَها فيه.</li>
+          <li>زوالُ الشمس: ميلُ الشمسِ عن وسطِ السماءِ نحوَ الغرب.</li>
+          <li>الشفقُ الأحمر: الحمرةُ الباقيةُ من آثارِ ضوءِ الشمسِ بعدَ الغروب.</li>
+          <li>الفجر: ضوءٌ ينتشرُ في جهةِ الشرق.</li>
+        </ul>
+      </div>
+      <div class="btn-row btn-row--center next-link">
+        <a class="btn btn-primary" href="../jeeran/">
+          النشاط التالي: الإحسان إلى الجيران
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="../tawheed/">النشاط السابق</a>
+        <button type="button" class="btn btn-ghost" id="restart">أعِدِ النشاط</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<p class="footer-note">التربية الإسلامية · الصف الثاني الابتدائي · الوحدة: يوم في حياة يوسف</p>
+
+<script src="../assets/common.js"></script>
+<script src="salah.js"></script>
+</body>
+</html>

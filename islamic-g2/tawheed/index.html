@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يوسف والسؤال الكبير</title>
+<meta name="description" content="نشاط رقمي تفاعلي لدرس وحدانية الله تعالى، التربية الإسلامية، الصف الثاني الابتدائي.">
+<meta name="theme-color" content="#0f5e5a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f5e5a'/%3E%3Cpath d='M40 14a18 18 0 1 0 0 36a14 14 0 1 1 0-36z' fill='%23e0a526'/%3E%3C/svg%3E">
+<style>
+  .story-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .story-nav .btn-next-scene { margin-inline-start: auto; }
+  .scene { display: none; }
+  .scene.is-on { display: block; animation: stepIn .4s ease both; }
+  .scene h3 { margin-top: 2px; }
+  .ayah-inline { margin: 6px 0 0; font-size: 1.45rem; }
+  .ayah-btn {
+    display: inline; background: none; border: 0; padding: 2px 4px; margin: 0;
+    font: inherit; color: inherit; cursor: pointer; border-radius: 12px;
+    line-height: inherit; transition: background .2s;
+  }
+  .ayah-btn:hover { background: var(--gold-100); }
+  .ayah-btn.is-read { background: var(--teal-50); }
+  .ayah-btn[aria-expanded="true"] { background: var(--gold-100); box-shadow: inset 0 -3px 0 var(--gold); }
+  .surah-lines { font-size: 2rem; line-height: 2.4; }
+  .meaning {
+    margin-top: 12px; padding: 12px 16px; border-radius: 16px;
+    background: var(--gold-100); border: 2px solid #f1d99d; font-weight: 700;
+    display: flex; gap: 10px; align-items: flex-start; min-height: 56px;
+  }
+  .read-count { font-weight: 700; color: var(--teal); }
+  .deck-label { position: absolute; top: 8px; inset-inline-start: 12px; font-size: .85rem; font-weight: 700; color: var(--ink-2); }
+  .deck-count { position: absolute; top: 8px; inset-inline-end: 12px; font-size: .85rem; font-weight: 800; color: var(--teal); }
+  .deck .drag-card { margin-top: 18px; }
+  .tf-q { font-size: 1.3rem; font-weight: 800; line-height: 1.6; text-align: center; padding: 14px 10px; min-height: 96px; display: grid; place-items: center; }
+  .tf-counter { text-align: center; color: var(--ink-2); font-weight: 700; }
+  @media (max-width: 640px) { .surah-lines { font-size: 1.55rem; line-height: 2.3; } .tf-q { font-size: 1.12rem; } }
+</style>
+</head>
+<body>
+
+<!-- رموز الشخصيات (بلا ملامح وجه) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="kid" viewBox="0 0 40 92">
+      <ellipse cx="20" cy="89" rx="14" ry="3" fill="rgba(0,0,0,.18)"/>
+      <path d="M9 30 Q20 24 31 30 L35 86 Q20 90 5 86 Z" fill="#fdfcf8" stroke="#d8d2c4" stroke-width="1.2"/>
+      <path d="M20 30 L20 46" stroke="#d8d2c4" stroke-width="1.2"/>
+      <circle cx="20" cy="16" r="10" fill="#e6b48a"/>
+      <path d="M10 14 Q20 2 30 14 Z" style="fill:var(--cap,#0f5e5a)"/>
+      <rect x="11" y="84" width="7" height="4" rx="2" fill="#6b4a33"/>
+      <rect x="22" y="84" width="7" height="4" rx="2" fill="#6b4a33"/>
+    </symbol>
+    <symbol id="kid-point" viewBox="0 0 40 92">
+      <ellipse cx="20" cy="89" rx="14" ry="3" fill="rgba(0,0,0,.18)"/>
+      <path d="M29 34 L40 10" stroke="#fdfcf8" stroke-width="6" stroke-linecap="round"/>
+      <path d="M9 30 Q20 24 31 30 L35 86 Q20 90 5 86 Z" fill="#fdfcf8" stroke="#d8d2c4" stroke-width="1.2"/>
+      <circle cx="20" cy="16" r="10" fill="#e6b48a"/>
+      <path d="M10 14 Q20 2 30 14 Z" style="fill:var(--cap,#0f5e5a)"/>
+      <circle cx="40" cy="9" r="3" fill="#e6b48a"/>
+    </symbol>
+    <symbol id="man" viewBox="0 0 50 124">
+      <ellipse cx="25" cy="121" rx="18" ry="3.5" fill="rgba(0,0,0,.18)"/>
+      <path d="M11 36 Q25 28 39 36 L44 118 Q25 123 6 118 Z" fill="#fdfcf8" stroke="#d8d2c4" stroke-width="1.2"/>
+      <circle cx="25" cy="20" r="11" fill="#d9a47c"/>
+      <path d="M12 20 Q12 4 25 4 Q38 4 38 20 L42 46 Q25 40 8 46 Z" fill="#ffffff" stroke="#d8d2c4" stroke-width="1"/>
+      <path d="M14 18 Q14 13 25 13 Q36 13 36 18" fill="#d9a47c"/>
+      <rect x="12" y="7" width="26" height="4" rx="2" fill="#2a2a2a"/>
+      <rect x="13" y="11.5" width="24" height="2.5" rx="1.2" fill="#2a2a2a"/>
+    </symbol>
+    <symbol id="kid-sit" viewBox="0 0 64 70">
+      <ellipse cx="32" cy="66" rx="28" ry="4" fill="rgba(0,0,0,.15)"/>
+      <path d="M18 30 Q32 22 46 30 L50 50 Q58 52 60 62 Q32 70 4 62 Q6 52 14 50 Z" fill="#fdfcf8" stroke="#d8d2c4" stroke-width="1.2"/>
+      <circle cx="32" cy="16" r="10" fill="#e6b48a"/>
+      <path d="M22 14 Q32 2 42 14 Z" fill="#0f5e5a"/>
+    </symbol>
+    <symbol id="person-old" viewBox="0 0 40 96">
+      <ellipse cx="20" cy="93" rx="14" ry="3" fill="rgba(0,0,0,.16)"/>
+      <path d="M8 30 Q20 24 32 30 L36 90 Q20 94 4 90 Z" fill="#a9825a"/>
+      <path d="M9 18 Q9 4 20 4 Q31 4 31 18 L34 40 Q20 34 6 40 Z" fill="#7d5c3c"/>
+      <circle cx="20" cy="19" r="8" fill="#c99a72"/>
+    </symbol>
+    <symbol id="idol" viewBox="0 0 40 80">
+      <rect x="6" y="66" width="28" height="12" rx="3" fill="#8a8072"/>
+      <path d="M10 66 L12 30 Q20 24 28 30 L30 66 Z" fill="#a59a8a"/>
+      <ellipse cx="20" cy="20" rx="9" ry="11" fill="#b3a898"/>
+      <path d="M13 40 L27 40 M14 52 L26 52" stroke="#8f8576" stroke-width="2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="act-header">
+  <div class="wrap header-row">
+    <div class="header-icon" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M16 9c-3-2.2-7-2.6-11-1.6v17c4-1 8-.6 11 1.6 3-2.2 7-2.6 11-1.6v-17c-4-1-8-.6-11 1.6z" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M16 9v17" stroke="#fff" stroke-width="2"/><path d="M22.5 3.5l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#e0a526"/></svg>
+    </div>
+    <div class="header-text">
+      <h1 class="act-title">يوسف والسؤال الكبير</h1>
+      <p class="act-sub"><span class="badge badge--aqeedah">العقيدة</span><span>وحدانية الله تعالى</span><span class="sep" aria-hidden="true">·</span><span>النشاط ١ من ٤</span></p>
+    </div>
+    <div class="header-tools">
+      <span class="points-pill" id="points" aria-live="polite"><span class="star" aria-hidden="true">★</span><span class="n">٠</span></span>
+      <button class="icon-btn" id="soundToggle" type="button" aria-pressed="true" aria-label="إيقاف الصوت"></button>
+    </div>
+  </div>
+</header>
+
+<nav class="progress" aria-label="خطوات النشاط">
+  <div class="wrap progress-row"><ol class="progress-steps" id="progressSteps"></ol></div>
+  <div class="progress-bar" aria-hidden="true"><span></span></div>
+</nav>
+
+<main class="wrap" id="main">
+
+  <!-- ١) القصة المصوّرة -->
+  <section class="step" data-label="القصة" aria-labelledby="h-story">
+    <div class="card">
+      <div class="card-title">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6"/></svg></span>
+        <h2 id="h-story">أقرأُ القصةَ وأفهم</h2>
+      </div>
+
+      <div id="scenes">
+        <!-- المشهد ١ -->
+        <article class="scene" aria-label="المشهد الأول">
+          <figure class="scene-figure">
+            <svg viewBox="0 0 640 300" role="img" aria-label="ليلٌ في البرّ: سماءٌ فيها نجومٌ وهلال، وخيمة، ويوسف يشير إلى السماء مع العم سلمان وحمد">
+              <defs>
+                <linearGradient id="s1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1633"/><stop offset="1" stop-color="#27427a"/></linearGradient>
+                <radialGradient id="s1fire" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".75"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect width="640" height="300" fill="url(#s1sky)"/>
+              <g fill="#fff">
+                <circle cx="40" cy="30" r="1.6"/><circle cx="90" cy="70" r="1.2"/><circle cx="140" cy="24" r="2"/><circle cx="200" cy="58" r="1.3"/>
+                <circle cx="250" cy="20" r="1.6"/><circle cx="300" cy="80" r="1.1"/><circle cx="340" cy="36" r="2.1"/><circle cx="390" cy="66" r="1.3"/>
+                <circle cx="450" cy="22" r="1.5"/><circle cx="520" cy="48" r="1.2"/><circle cx="600" cy="30" r="1.8"/><circle cx="560" cy="90" r="1.1"/>
+                <circle cx="20" cy="110" r="1.1"/><circle cx="170" cy="110" r="1.3"/><circle cx="420" cy="110" r="1.2"/><circle cx="610" cy="120" r="1.4"/>
+                <path d="M120 54 l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="#ffe7a3"/>
+                <path d="M470 80 l1.6 4 4 .6-3 2.6.8 4-3.4-2-3.4 2 .8-4-3-2.6 4-.6z" fill="#ffe7a3"/>
+              </g>
+              <path d="M95 30a26 26 0 1 0 22 40a21 21 0 1 1-22-40z" fill="#f6e3a1"/>
+              <path d="M0 215 Q120 170 250 205 T520 195 Q590 185 640 200 V300 H0Z" fill="#6c5640"/>
+              <path d="M0 245 Q160 210 330 240 T640 235 V300 H0Z" fill="#5a4634"/>
+              <g transform="translate(470 150)">
+                <path d="M0 70 L60 0 L120 70 Z" fill="#7b3f2a"/>
+                <path d="M20 47 L100 47 M10 58 L110 58" stroke="#e0a526" stroke-width="3"/>
+                <path d="M50 70 L60 30 L70 70 Z" fill="#2e1a12"/>
+              </g>
+              <circle cx="410" cy="232" r="40" fill="url(#s1fire)"/>
+              <path d="M398 236 Q405 214 410 222 Q414 206 420 236 Z" fill="#ffb347"/>
+              <path d="M404 236 Q410 222 414 236 Z" fill="#ffe28a"/>
+              <path d="M396 238 L424 238" stroke="#3b2618" stroke-width="4" stroke-linecap="round"/>
+              <use href="#kid-point" x="250" y="152" width="44" height="98"/>
+              <use href="#man" x="315" y="122" width="56" height="134"/>
+              <use href="#kid" x="200" y="166" width="38" height="86" style="--cap:#e0a526"/>
+              <g font-family="Tajawal, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">
+                <text x="272" y="272">يوسف</text><text x="343" y="272">العمّ سلمان</text><text x="219" y="272">حمد</text>
+              </g>
+            </svg>
+          </figure>
+          <div class="scene-text">
+            <h3>ليلةٌ في البَرّ</h3>
+            <p>خرجَ يوسفُ مع جارِه العمِّ سلمانَ وابنِه حمدٍ إلى البَرّ. نظرَ يوسفُ إلى السماءِ وسأل:</p>
+            <p class="speech"><b>يوسف:</b> يا عمّ، مَنْ خلقَ هذه النجومَ كلَّها؟</p>
+            <p class="speech"><b>العمّ سلمان:</b> خلقَها اللهُ الواحد. انظرْ: الشمسُ والقمرُ والنجومُ تسيرُ في نظامٍ واحد. قالَ اللهُ تعالى:</p>
+            <p class="ayah ayah-inline">لَوْ كَانَ فِيهِمَا آلِهَةٌ إِلَّا اللَّهُ لَفَسَدَتَا ۚ فَسُبْحَانَ اللَّهِ رَبِّ الْعَرْشِ عَمَّا يَصِفُونَ</p>
+            <span class="ayah-ref">سورة الأنبياء، الآية ٢٢</span>
+          </div>
+        </article>
+
+        <!-- المشهد ٢ -->
+        <article class="scene" aria-label="المشهد الثاني">
+          <figure class="scene-figure">
+            <svg viewBox="0 0 640 300" role="img" aria-label="صحراءٌ قديمة فيها أصنامٌ من حجارة، والناسُ قديمًا يقفون عندها">
+              <defs>
+                <linearGradient id="s2sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d7a6"/><stop offset="1" stop-color="#f7e8c8"/></linearGradient>
+                <radialGradient id="s2vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#6b4a22" stop-opacity="0"/><stop offset="1" stop-color="#6b4a22" stop-opacity=".35"/></radialGradient>
+              </defs>
+              <rect width="640" height="300" fill="url(#s2sky)"/>
+              <circle cx="540" cy="70" r="34" fill="#f7c96a" opacity=".8"/>
+              <path d="M0 200 Q150 160 320 190 T640 180 V300 H0Z" fill="#dcb47a"/>
+              <path d="M0 240 Q200 205 400 235 T640 230 V300 H0Z" fill="#cfa266"/>
+              <g transform="translate(70 120)">
+                <path d="M14 100 Q10 60 18 10" stroke="#8a6a44" stroke-width="7" fill="none" stroke-linecap="round"/>
+                <path d="M18 10 Q-10 0 -24 18 M18 10 Q40 -6 58 10 M18 10 Q2 -16 -10 -18 M18 10 Q34 -18 50 -14 M18 10 Q20 -14 22 -24" stroke="#7a8f4a" stroke-width="7" fill="none" stroke-linecap="round"/>
+              </g>
+              <rect x="250" y="226" width="200" height="16" rx="4" fill="#b79062"/>
+              <use href="#idol" x="262" y="150" width="44" height="82"/>
+              <use href="#idol" x="326" y="134" width="50" height="96"/>
+              <use href="#idol" x="396" y="152" width="44" height="80"/>
+              <use href="#person-old" x="500" y="168" width="38" height="90"/>
+              <use href="#person-old" x="548" y="178" width="34" height="80"/>
+              <use href="#person-old" x="170" y="176" width="34" height="80"/>
+              <rect width="640" height="300" fill="url(#s2vig)"/>
+              <g font-family="Tajawal, sans-serif" font-size="16" font-weight="800" fill="#6b4a22"><text x="575" y="32" text-anchor="middle">قبلَ الإسلام</text></g>
+            </svg>
+          </figure>
+          <div class="scene-text">
+            <h3>قبلَ الإسلام</h3>
+            <p class="speech"><b>حمد:</b> يا أبي، هل كانَ الناسُ قديمًا يعبدونَ اللهَ وحدَه؟</p>
+            <p class="speech"><b>العمّ سلمان:</b> كانَ العربُ قبلَ الإسلامِ يعبدونَ الأصنام. والأصنامُ حجارةٌ صنعوها بأيديهم، لا تسمعُ ولا تنفع.</p>
+          </div>
+        </article>
+
+        <!-- المشهد ٣ -->
+        <article class="scene" aria-label="المشهد الثالث">
+          <figure class="scene-figure">
+            <svg viewBox="0 0 640 300" role="img" aria-label="شروقُ الشمس، والأصنامُ ساقطةٌ متروكةٌ في الرمل، والناسُ يبتعدون عنها">
+              <defs>
+                <linearGradient id="s3sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d8ea"/><stop offset=".7" stop-color="#ffe2a8"/><stop offset="1" stop-color="#ffd08a"/></linearGradient>
+              </defs>
+              <rect width="640" height="300" fill="url(#s3sky)"/>
+              <g transform="translate(560 190)" stroke="#ffd36b" stroke-width="5" stroke-linecap="round" opacity=".7">
+                <path d="M0 -60 V-86 M-42 -42 L-60 -60 M42 -42 L60 -60 M-60 0 H-86"/>
+              </g>
+              <circle cx="560" cy="190" r="44" fill="#ffc94d"/>
+              <path d="M0 200 Q160 175 330 196 T640 186 V300 H0Z" fill="#e2bf86"/>
+              <path d="M0 238 Q220 214 420 236 T640 232 V300 H0Z" fill="#d6ad72"/>
+              <g transform="translate(40 222) rotate(-78)"><use href="#idol" x="0" y="0" width="40" height="74" opacity=".85"/></g>
+              <g transform="translate(150 246) rotate(84)"><use href="#idol" x="-60" y="-40" width="36" height="66" opacity=".85"/></g>
+              <path d="M100 244 l10 -6 8 7 -9 4z M86 250 l8 -3 4 5z" fill="#9b907f"/>
+              <path d="M20 252 Q110 238 200 254" stroke="#d6ad72" stroke-width="10" fill="none"/>
+              <g fill="#5f9b4f"><path d="M300 250 q4 -14 8 0z"/><path d="M380 246 q4 -16 8 0z"/><path d="M470 244 q4 -14 8 0z"/><path d="M520 250 q3 -12 6 0z"/></g>
+              <use href="#person-old" x="320" y="160" width="40" height="94"/>
+              <use href="#person-old" x="380" y="166" width="36" height="86"/>
+              <use href="#person-old" x="430" y="172" width="32" height="78"/>
+              <path d="M300 268 h40 M290 262 h20" stroke="#c29a62" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+            </svg>
+          </figure>
+          <div class="scene-text">
+            <h3>جاءَ الإسلام</h3>
+            <p>فلمّا جاءَ الإسلامُ، أمرَ اللهُ المسلمينَ بعبادتِه وحدَه، وتركِ عبادةِ الأصنام.</p>
+            <p>الركنُ الأوّلُ من أركانِ الإسلام:</p>
+            <p class="highlight-box">شهادةُ أنْ لا إلهَ إلّا اللهُ، وأنَّ محمّدًا رسولُ الله</p>
+          </div>
+        </article>
+
+        <!-- المشهد ٤ -->
+        <article class="scene" aria-label="المشهد الرابع">
+          <figure class="scene-figure">
+            <svg viewBox="0 0 640 300" role="img" aria-label="يوسف في غرفته ليلًا يجلس أمام المصحف على الحامل ويقرأ">
+              <defs>
+                <linearGradient id="s4win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1d40"/><stop offset="1" stop-color="#24407a"/></linearGradient>
+                <radialGradient id="s4lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe6a6" stop-opacity=".9"/><stop offset="1" stop-color="#ffe6a6" stop-opacity="0"/></radialGradient>
+                <pattern id="s4pat" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 4 L36 20 L20 36 L4 20 Z" fill="none" stroke="#e8d5ae" stroke-width="2"/></pattern>
+              </defs>
+              <rect width="640" height="300" fill="#f6ead2"/>
+              <rect width="640" height="300" fill="url(#s4pat)" opacity=".7"/>
+              <path d="M80 200 V90 Q80 40 140 40 Q200 40 200 90 V200 Z" fill="url(#s4win)" stroke="#c9a46a" stroke-width="8"/>
+              <path d="M150 70a16 16 0 1 0 14 26a13 13 0 1 1 -14 -26z" fill="#f6e3a1"/>
+              <circle cx="110" cy="120" r="1.6" fill="#fff"/><circle cx="175" cy="140" r="1.4" fill="#fff"/><circle cx="120" cy="170" r="1.2" fill="#fff"/>
+              <path d="M140 40 V200 M80 130 H200" stroke="#c9a46a" stroke-width="4"/>
+              <circle cx="520" cy="110" r="70" fill="url(#s4lamp)"/>
+              <path d="M510 60 h20 l6 30 h-32z" fill="#e0a526"/><path d="M520 40 v20" stroke="#8a6a44" stroke-width="3"/>
+              <rect x="0" y="226" width="640" height="74" fill="#0f5e5a"/>
+              <path d="M0 236 H640 M0 290 H640" stroke="#e0a526" stroke-width="4" stroke-dasharray="14 8"/>
+                            <use href="#kid-sit" x="270" y="164" width="96" height="104"/>
+              <g transform="translate(283 206)">
+                <path d="M10 64 L60 6 M60 64 L10 6" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/>
+                <path d="M2 20 Q35 4 35 24 Q35 4 68 20 L68 32 Q35 18 35 36 Q35 18 2 32 Z" fill="#fffdf6" stroke="#2e7d4f" stroke-width="3"/>
+                <path d="M10 22 Q22 16 30 22 M40 22 Q50 16 60 22" stroke="#9bb" stroke-width="1.5" fill="none"/>
+              </g>
+              <g font-family="Tajawal, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff"><text x="318" y="284">يوسف</text></g>
+            </svg>
+          </figure>
+          <div class="scene-text">
+            <h3>السؤالُ الكبير</h3>
+            <p>عادَ يوسفُ إلى البيت، وسألَ نفسَه: <b>ما صفاتُ اللهِ الواحد؟</b></p>
+            <p>ففتحَ المصحفَ، وقرأَ سورةَ الإخلاص. هيّا نقرأُها معه!</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="scene-dots" id="sceneDots" aria-hidden="true"></div>
+      <p class="sr-only" id="sceneStatus" aria-live="polite"></p>
+      <div class="story-nav">
+        <button type="button" class="btn btn-ghost" id="scenePrev">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          المشهدُ السابق
+        </button>
+        <button type="button" class="btn btn-primary btn-next-scene" id="sceneNext">
+          المشهدُ التالي
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٢) سورة الإخلاص -->
+  <section class="step" data-label="سورة الإخلاص" aria-labelledby="h-surah">
+    <div class="card">
+      <div class="card-title">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2-1.5-5-2-8-1v13c3-1 6-.5 8 1 2-1.5 5-2 8-1V6c-3-1-6-.5-8 1z"/><path d="M12 7v13"/></svg></span>
+        <h2 id="h-surah">أقرأُ سورةَ الإخلاص</h2>
+      </div>
+      <p class="task">اضغطْ على كلِّ آيةٍ لتعرفَ ماذا تعلّمُنا عن الله.</p>
+      <div class="ayah-frame">
+        <span class="surah-name">سُورَةُ الإِخْلَاصِ</span>
+        <p class="basmala">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ</p>
+        <p class="ayah no-brackets surah-lines">
+          <button type="button" class="ayah-btn" data-ayah="0" aria-expanded="false" aria-controls="meaning">قُلْ هُوَ اللَّهُ أَحَدٌ<span class="ayah-num" aria-label="الآية ١">١</span></button>
+          <button type="button" class="ayah-btn" data-ayah="1" aria-expanded="false" aria-controls="meaning">اللَّهُ الصَّمَدُ<span class="ayah-num" aria-label="الآية ٢">٢</span></button>
+          <button type="button" class="ayah-btn" data-ayah="2" aria-expanded="false" aria-controls="meaning">لَمْ يَلِدْ وَلَمْ يُولَدْ<span class="ayah-num" aria-label="الآية ٣">٣</span></button>
+          <button type="button" class="ayah-btn" data-ayah="3" aria-expanded="false" aria-controls="meaning">وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ<span class="ayah-num" aria-label="الآية ٤">٤</span></button>
+        </p>
+      </div>
+      <div class="meaning" id="meaning" aria-live="polite">
+        <span aria-hidden="true">👆</span><span>اختر آيةً من السورة.</span>
+      </div>
+      <p class="muted" style="margin-top:10px">قرأتَ <span class="read-count" id="readCount">٠</span> من ٤ آيات.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="https://quran.com/112" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2.5" y="14" width="5" height="7" rx="2"/><rect x="16.5" y="14" width="5" height="7" rx="2"/></svg>
+          استمع إلى السورة
+        </a>
+        <span class="muted" style="font-size:.85rem">تُفتحُ في صفحةٍ جديدة</span>
+      </div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-ghost" data-prev>رجوع</button>
+        <button type="button" class="btn btn-primary btn-next" data-next>إلى اللعبة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٣) لعبة صفات الله الواحد -->
+  <section class="step" data-label="اللعبة" aria-labelledby="h-sort">
+    <div class="card">
+      <div class="card-title">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/></svg></span>
+        <h2 id="h-sort">لعبة: صفاتُ اللهِ الواحد</h2>
+      </div>
+      <p class="task">اقرأ البطاقة، ثم اسحبْها إلى الصندوق المناسب، أو اضغطْ على الصندوق.</p>
+      <div class="sort-area">
+        <div class="deck" id="deck">
+          <span class="deck-label">هل هذا صحيحٌ عن الله؟</span>
+          <span class="deck-count" id="deckCount"></span>
+          <div class="drag-card" id="dragCard" tabindex="0" aria-live="polite"></div>
+        </div>
+        <div class="bins">
+          <button type="button" class="bin bin--yes" data-bin="yes" aria-describedby="dragCard">
+            <span class="bin-head"><span class="big" aria-hidden="true">✓</span>صفةٌ للهِ في سورةِ الإخلاص</span>
+            <span class="bin-items" id="binYes"></span>
+          </button>
+          <button type="button" class="bin bin--no" data-bin="no" aria-describedby="dragCard">
+            <span class="bin-head"><span class="big" aria-hidden="true">✗</span>قولٌ خطأ، ليسَ من صفاتِ الله</span>
+            <span class="bin-items" id="binNo"></span>
+          </button>
+        </div>
+      </div>
+      <div class="feedback" id="sortFb"></div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-ghost" data-prev>رجوع</button>
+        <button type="button" class="btn btn-primary btn-next" data-next disabled>إلى الأسئلة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٤) صح أم خطأ -->
+  <section class="step" data-label="صح أم خطأ" aria-labelledby="h-tf">
+    <div class="card">
+      <div class="card-title">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 4 4 8-9"/><path d="m15 15 5 5m0-5-5 5"/></svg></span>
+        <h2 id="h-tf">صحٌّ أم خطأ؟</h2>
+      </div>
+      <p class="tf-counter" id="tfCounter"></p>
+      <div class="card card--soft tf-q" id="tfQ"></div>
+      <div class="choices choices--2">
+        <button type="button" class="choice tf-btn" data-tf="true"><span class="sym" aria-hidden="true">✓</span> صحيح</button>
+        <button type="button" class="choice tf-btn" data-tf="false"><span class="sym" aria-hidden="true">✗</span> خطأ</button>
+      </div>
+      <div class="feedback" id="tfFb"></div>
+      <div class="btn-row btn-row--end"><button type="button" class="btn btn-gold hidden" id="tfNext">السؤال التالي</button></div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-ghost" data-prev>رجوع</button>
+        <button type="button" class="btn btn-primary btn-next" data-next disabled>إلى النهاية</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٥) البطاقة الختامية -->
+  <section class="step" data-label="الختام" aria-labelledby="h-end">
+    <div class="card end-card">
+      <h2 id="h-end">أحسنتَ يا بطل!</h2>
+      <div id="endStars" class="stars--lg"></div>
+      <p class="lead" id="endScore"></p>
+      <div class="card card--gold" style="text-align:start">
+        <h3>تعلّمتُ اليوم</h3>
+        <ul class="learned">
+          <li>اللهُ تعالى واحدٌ لا شريكَ له.</li>
+          <li>اللهُ تعالى ليسَ له ولدٌ ولا والد، ولا شبيهَ له ولا مثيل.</li>
+          <li>المسلمُ يعبدُ اللهَ تعالى، ولا يعبدُ إلهًا سواه.</li>
+        </ul>
+      </div>
+      <div class="btn-row btn-row--center next-link">
+        <a class="btn btn-primary" href="../salah/">
+          النشاط التالي: يوم يوسف مع الصلوات الخمس
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+        </a>
+        <button type="button" class="btn btn-ghost" id="restart">أعِدِ النشاط</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<p class="footer-note">التربية الإسلامية · الصف الثاني الابتدائي · الوحدة: يوم في حياة يوسف</p>
+
+<script src="../assets/common.js"></script>
+<script src="tawheed.js"></script>
+</body>
+</html>
