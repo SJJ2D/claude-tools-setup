@@ -20,7 +20,7 @@ SHADES = {
     "cit": "FFF3E0", "gen": "ECEFF1", "head": "DCE6F0",
 }
 
-LATIN = re.compile(r"[A-Za-z0-9][A-Za-z0-9 .,:;/&()\-–'’%+=_?!#]*[A-Za-z0-9).%]|[A-Za-z0-9]")
+LATIN = re.compile(r"[A-Za-z][A-Za-z0-9 .,:;/&\-–'’%+=_?!#]*[A-Za-z0-9.%]|[A-Za-z]")
 
 
 def _rfonts(rpr):
