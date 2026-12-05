@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صحني الملوّن: رحلة أبطال الغذاء الصحي</title>
+<meta name="description" content="لعبة تعليمية تفاعلية للصف الثاني عن الصحن الصحي والسكر في المشروبات وصندوق الغداء والسلامة.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23fff' stroke='%23e6d6bd' stroke-width='3'/%3E%3Ccircle cx='24' cy='28' r='3.5' fill='%232b2b3a'/%3E%3Ccircle cx='40' cy='28' r='3.5' fill='%232b2b3a'/%3E%3Cpath d='M22 38c5 7 15 7 20 0' stroke='%232b2b3a' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى اللعبة</a>
+
+<header class="topbar">
+  <button class="icon-btn" id="btnHome" type="button" aria-label="الصفحة الرئيسية">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+  </button>
+  <p class="brand"><span class="brand-full">صحني الملوّن</span></p>
+  <div class="stars-pill" id="starsPill" role="status" aria-live="polite">
+    <span class="star-ico" aria-hidden="true"></span>
+    <span><span id="starsNow">٠</span> / <span id="starsMax">٩</span></span>
+    <span class="sr-only">نجوم</span>
+  </div>
+  <button class="icon-btn" id="btnMute" type="button" aria-pressed="false" aria-label="كتم الصوت">
+    <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+</header>
+
+<main id="main">
+
+<!-- 1) الرئيسية -->
+<section class="screen" id="scr-home" data-screen="home" aria-labelledby="h-home">
+  <div class="hero card">
+    <div class="mascot bob" id="homeMascot"></div>
+    <div class="hero-text">
+      <h1 id="h-home" tabindex="-1"><span id="greet">أهلًا بك!</span> أنا صحّون</h1>
+      <p class="lead">صحني ملوّن بأطعمة كثيرة. ساعدني في ثلاث مهمات لنصبح <strong>أبطال الغذاء الصحي</strong>!</p>
+      <form class="name-form" id="nameForm" autocomplete="off">
+        <label for="nameInput">اسمك الأول (اختياري):</label>
+        <div class="name-row">
+          <input id="nameInput" name="name" maxlength="16" placeholder="اكتب اسمك">
+          <button class="btn btn-small" type="submit">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <h2 class="section-title">اختر مهمة</h2>
+  <div class="missions">
+    <button class="mission-card m1" type="button" data-go="plate">
+      <span class="m-num">المهمة ١</span>
+      <span class="m-art" data-art="plate"></span>
+      <span class="m-title">الصحن الملوّن</span>
+      <span class="m-desc">ضع كل طعام في مجموعته.</span>
+      <span class="m-stars" data-stars="m1"></span>
+    </button>
+    <button class="mission-card m2" type="button" data-go="sugar">
+      <span class="m-num">المهمة ٢</span>
+      <span class="m-art" data-art="sugar"></span>
+      <span class="m-title">محقّق السكر</span>
+      <span class="m-desc">كم مكعب سكر في كل مشروب؟</span>
+      <span class="m-stars" data-stars="m2"></span>
+    </button>
+    <button class="mission-card m3" type="button" data-go="lunch">
+      <span class="m-num">المهمة ٣</span>
+      <span class="m-art" data-art="lunch"></span>
+      <span class="m-title">صندوق الغداء البطل</span>
+      <span class="m-desc">حضّر صندوقًا متوازنًا وآمنًا.</span>
+      <span class="m-stars" data-stars="m3"></span>
+    </button>
+  </div>
+  <div class="finish-cta" id="finishCta" hidden>
+    <button class="btn btn-big btn-yellow" type="button" data-go="finish">أنهيت المهمات! شهادتي</button>
+  </div>
+</section>
+
+<!-- 2) الصحن الملوّن -->
+<section class="screen" id="scr-plate" data-screen="plate" aria-labelledby="h-plate" hidden>
+  <div class="mission-head">
+    <h2 id="h-plate" tabindex="-1">المهمة ١: الصحن الملوّن</h2>
+    <p class="hint">اسحب كل بطاقة إلى مجموعتها في الصحن، أو اضغط البطاقة ثم اضغط المجموعة.</p>
+  </div>
+  <div class="plate-layout">
+    <div class="plate-wrap">
+      <div class="plate" id="plate">
+        <button type="button" class="zone z-veg" data-zone="veg" data-drop><span class="z-name">الخضراوات</span><span class="z-items"></span></button>
+        <button type="button" class="zone z-fruit" data-zone="fruit" data-drop><span class="z-name">الفواكه</span><span class="z-items"></span></button>
+        <button type="button" class="zone z-protein" data-zone="protein" data-drop><span class="z-name">البروتين</span><span class="z-items"></span></button>
+        <button type="button" class="zone z-grain" data-zone="grain" data-drop><span class="z-name">الحبوب</span><span class="z-items"></span></button>
+      </div>
+      <button type="button" class="zone z-dairy cup" data-zone="dairy" data-drop><span class="z-name">الألبان</span><span class="z-items"></span></button>
+      <div class="water-note"><span class="wn-ico" data-food="water"></span><span>والماء أفضل شراب!</span></div>
+    </div>
+    <div class="side">
+      <div class="feedback" id="fbPlate" role="status" aria-live="polite">
+        <span class="fb-mascot"></span><span class="fb-text">لنبدأ! أين نضع كل طعام؟</span>
+      </div>
+      <div class="tray" id="tray" aria-label="بطاقات الطعام"></div>
+      <div class="summary card" id="plateSummary" hidden>
+        <h3>أحسنت! هذا عمل كل مجموعة:</h3>
+        <ul class="jobs" id="jobsList"></ul>
+        <div class="summary-actions">
+          <button class="btn" type="button" data-go="home">عُد إلى المهمات</button>
+          <button class="btn btn-ghost" type="button" id="plateAgain">العب مرة أخرى</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3) محقّق السكر -->
+<section class="screen" id="scr-sugar" data-screen="sugar" aria-labelledby="h-sugar" hidden>
+  <div class="mission-head">
+    <h2 id="h-sugar" tabindex="-1">المهمة ٢: محقّق السكر</h2>
+    <ol class="steps" id="sugarSteps">
+      <li data-step="1">اقرأ وعُدّ</li>
+      <li data-step="2">رتّب</li>
+      <li data-step="3">اختر</li>
+    </ol>
+  </div>
+
+  <div class="sugar-stage" id="sugarStage1">
+    <div class="drink-tabs" id="drinkTabs" aria-label="المشروبات"></div>
+    <div class="sugar-grid">
+      <div class="label-card card">
+        <div class="drink-big" id="drinkBig"></div>
+        <div class="nlabel" id="nlabel">
+          <p class="nl-title">حقائق غذائية مبسّطة</p>
+          <button type="button" class="nl-row" data-row="size"><span>حجم العبوة</span><b id="nlSize"></b></button>
+          <button type="button" class="nl-row" data-row="sugar"><span>السكر</span><b id="nlSugar"></b></button>
+          <button type="button" class="nl-row" data-row="calcium"><span>الكالسيوم</span><b id="nlCal"></b></button>
+          <p class="nl-note">القيم تقريبية، اقرأ الملصق الحقيقي.</p>
+        </div>
+      </div>
+      <div class="glass-card card">
+        <div class="tool" id="sugarTool" aria-live="polite"><span>اضغط على سطر <b>السكر</b> في الملصق.</span></div>
+        <div class="cube-key"><span class="cube-ico"></span><span>مكعب واحد ≈ ٤ غرامات سكر</span></div>
+        <div class="glass-row">
+          <button type="button" class="bowl" id="sugarBowl" aria-label="أضف مكعب سكر إلى الكوب">
+            <span class="bowl-cubes"></span><span class="bowl-label">وعاء السكر</span>
+          </button>
+          <div class="glass" id="glass" data-drop aria-label="الكوب">
+            <div class="glass-cubes" id="glassCubes"></div>
+            <span class="glass-count" id="glassCount">٠</span>
+          </div>
+        </div>
+        <div class="glass-actions">
+          <button type="button" class="btn btn-small btn-ghost" id="cubeMinus">أخرج مكعبًا</button>
+          <button type="button" class="btn btn-small btn-ghost" id="cubePlus">أضف مكعبًا</button>
+          <button type="button" class="btn" id="cubeCheck">تحقّق</button>
+        </div>
+      </div>
+    </div>
+    <div class="feedback" id="fbSugar" role="status" aria-live="polite"><span class="fb-mascot"></span><span class="fb-text">اقرأ ملصق المشروب، ثم ضع مكعبات السكر في الكوب.</span></div>
+  </div>
+
+  <div class="sugar-stage" id="sugarStage2" hidden>
+    <p class="hint">رتّب المشروبات من <b>الأقل</b> سكرًا إلى <b>الأكثر</b> سكرًا. اضغط المشروبات بالترتيب أو اسحبها.</p>
+    <div class="rank-slots" id="rankSlots"></div>
+    <div class="rank-pool" id="rankPool"></div>
+    <div class="rank-actions">
+      <button type="button" class="btn btn-ghost" id="rankReset">ابدأ الترتيب من جديد</button>
+      <button type="button" class="btn" id="rankCheck">تحقّق من الترتيب</button>
+    </div>
+    <div class="feedback" id="fbRank" role="status" aria-live="polite"><span class="fb-mascot"></span><span class="fb-text">أي مشروب فيه أقل سكر؟</span></div>
+  </div>
+
+  <div class="sugar-stage" id="sugarStage3" hidden>
+    <p class="hint big-q">ما أفضل مشروب تأخذه إلى المدرسة كل يوم؟</p>
+    <div class="best-pick" id="bestPick"></div>
+    <div class="feedback" id="fbBest" role="status" aria-live="polite"><span class="fb-mascot"></span><span class="fb-text">فكّر في المكعبات التي عددتها.</span></div>
+    <div class="summary-actions" id="sugarDone" hidden>
+      <button class="btn" type="button" data-go="home">عُد إلى المهمات</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4) صندوق الغداء البطل -->
+<section class="screen" id="scr-lunch" data-screen="lunch" aria-labelledby="h-lunch" hidden>
+  <div class="mission-head">
+    <h2 id="h-lunch" tabindex="-1">المهمة ٣: صندوق الغداء البطل</h2>
+    <p class="hint">ضع ٤ أشياء في الصندوق: فاكهة أو خضار، وحبوب، وبروتين أو ألبان، وماء.</p>
+  </div>
+  <div class="lunch-layout">
+    <div class="lunch-side">
+      <div class="lunchbox" id="lunchbox" data-drop aria-label="صندوق الغداء">
+        <div class="lb-lid"></div>
+        <div class="lb-slots" id="lbSlots"></div>
+        <div class="lb-mini" aria-hidden="true"><span class="lbm-bar"><i id="miniFill"></i></span><span id="miniVal">٠ / ٤</span></div>
+      </div>
+      <div class="meter card" id="meter">
+        <div class="meter-row">
+          <span class="meter-label">توازن الصندوق</span>
+          <div class="meter-bar" role="meter" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-label="توازن الصندوق" id="meterBar"><span id="meterFill"></span></div>
+          <span class="meter-val" id="meterVal">٠ / ٤</span>
+        </div>
+        <ul class="checks" id="checks">
+          <li data-check="fv">فاكهة أو خضار</li>
+          <li data-check="grain">حبوب</li>
+          <li data-check="pd">بروتين أو ألبان</li>
+          <li data-check="water">ماء</li>
+        </ul>
+        <p class="sometimes">أطعمة أحيانًا في الصندوق: <b id="someCount">٠</b></p>
+      </div>
+      <div class="feedback" id="fbLunch" role="status" aria-live="polite"><span class="fb-mascot"></span><span class="fb-text">اختر طعامًا لصندوقك.</span></div>
+      <div class="lunch-actions">
+        <button type="button" class="btn btn-ghost" id="lunchClear">أفرغ الصندوق</button>
+        <button type="button" class="btn btn-yellow" id="lunchClose" disabled>أغلق الصندوق</button>
+      </div>
+    </div>
+    <div class="pantry card">
+      <h3>المطبخ</h3>
+      <div class="pantry-grid" id="pantry"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5) النهاية -->
+<section class="screen" id="scr-finish" data-screen="finish" aria-labelledby="h-finish" hidden>
+  <div class="mission-head">
+    <h2 id="h-finish" tabindex="-1">أنت بطل الغذاء الصحي!</h2>
+    <p class="hint">جمعت <b id="finStars">٠ نجوم</b> من ٩.</p>
+  </div>
+  <div class="finish-layout">
+    <article class="certificate" id="certificate" aria-label="شهادة بطل الغذاء الصحي">
+      <div class="cert-inner">
+        <div class="cert-mascot" id="certMascot"></div>
+        <p class="cert-kicker">شهادة</p>
+        <h3 class="cert-title">بطل الغذاء الصحي</h3>
+        <p class="cert-to">تُمنح هذه الشهادة إلى</p>
+        <p class="cert-name blank" id="certName">&nbsp;</p>
+        <p class="cert-why">تقديرًا لإكمال مهمات: الصحن الملوّن، ومحقّق السكر، وصندوق الغداء البطل.</p>
+        <div class="cert-stars" id="certStars" aria-label="النجوم"></div>
+        <div class="cert-foods" id="certFoods"></div>
+        <p class="cert-date" id="certDate"></p>
+      </div>
+    </article>
+    <aside class="family card" id="familyCard">
+      <h3>تحدّي الأسرة</h3>
+      <div class="family-art" id="familyArt"></div>
+      <p class="family-task">حضّر صندوقًا بطلًا مع أسرتك ٣ أيام هذا الأسبوع.</p>
+      <p class="family-sub">ضعوا علامة على كل يوم تنجحون فيه:</p>
+      <div class="days" id="days"></div>
+      <p class="family-tip">تذكّروا: فاكهة أو خضار، وحبوب، وبروتين أو ألبان، وماء.</p>
+    </aside>
+  </div>
+  <div class="summary-actions no-print">
+    <button class="btn btn-yellow" type="button" id="btnPrint">اطبع الشهادة</button>
+    <button class="btn btn-ghost" type="button" id="btnRestart">العب من جديد</button>
+  </div>
+</section>
+</main>
+
+<!-- نوافذ السلامة -->
+<dialog class="safety" id="dlgWash" aria-labelledby="dlgWashT">
+  <div class="safety-head"><span class="badge">تنبيه السلامة</span><h2 id="dlgWashT">اغسل يديك قبل أن تأكل!</h2></div>
+  <p>الماء والصابون يزيلان الجراثيم. افرك يديك <b>٢٠ ثانية</b> كاملة.</p>
+  <ol class="wash-steps" id="washSteps"></ol>
+  <div class="wash-timer">
+    <div class="ring" id="washRing" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="ring-bg"/><circle cx="22" cy="22" r="19" class="ring-fg" id="ringFg"/></svg><span id="washSec">٢٠</span></div>
+    <button class="btn" type="button" id="washStart">ابدأ الغسل (٢٠ ثانية)</button>
+    <button class="btn btn-yellow" type="button" id="washDone" disabled>يداي نظيفتان، لنبدأ!</button>
+  </div>
+  <p class="sr-only" id="washLive" aria-live="polite"></p>
+</dialog>
+
+<dialog class="safety" id="dlgShare" aria-labelledby="dlgShareT">
+  <div class="safety-head"><span class="badge">تنبيه السلامة</span><h2 id="dlgShareT">طعام آمن لنا ولأصدقائنا</h2></div>
+  <div class="share-grid">
+    <div class="share-box">
+      <div class="grape-cut" id="grapeCut"></div>
+      <p>حبّة العنب الكاملة قد تَعْلَق في حلق الأطفال الصغار. نقطّعها <b>أربع قطع</b> قبل أن نعطيها لإخوتنا الصغار.</p>
+    </div>
+    <div class="share-box">
+      <p class="allergy"><b>اسأل قبل أن تشارك طعامك مع صديقك، فبعض الأصدقاء لديهم حساسية.</b></p>
+      <p class="q">صديقك يريد أن يأكل من صندوقك. ماذا تفعل أولًا؟</p>
+      <div class="q-opts" id="shareOpts">
+        <button type="button" class="opt" data-ok="0">أعطيه الطعام فورًا.</button>
+        <button type="button" class="opt" data-ok="1">أسأله: هل عندك حساسية من طعام؟</button>
+      </div>
+      <p class="q-fb" id="shareFb" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="dlg-actions"><button class="btn btn-yellow" type="button" id="shareDone" disabled>فهمت!</button></div>
+</dialog>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="drag-ghost" id="ghost" aria-hidden="true"></div>
+
+<script src="js/art.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
