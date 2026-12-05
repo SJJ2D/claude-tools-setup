@@ -11,7 +11,7 @@
      طول الظل = طول العصا ÷ ظل زاوية الارتفاع (مع مركّبة نحو الشمال).
      ====================================================== */
   var FAJR = 4.75, SUNRISE = 6, NOON = 12, SUNSET = 18, ISHA = 19.25;
-  var BETA = 75 * Math.PI / 180, SB = Math.sin(BETA), CB = Math.cos(BETA);
+  var BETA = 90 * Math.PI / 180, SB = Math.sin(BETA), CB = Math.cos(BETA);
   var T_ASR = 6 + 12 * (Math.PI - Math.asin(1 / (Math.SQRT2 * SB))) / Math.PI; /* لحظة: الظل = طول العصا */
   var EQ = 0.08;          /* هامش «الظل يساوي العصا» بالساعات (±٥ دقائق تقريباً) */
   var H = 72;             /* طول العصا بالبكسل */
@@ -369,7 +369,7 @@
   function startMatchPhase() {
     $("#scenePool").classList.add("hidden");
     $("#prayerPick").classList.remove("hidden");
-    $("#orderTask").textContent = "أحسنت! رتّبتَ اليوم. الآن اخترْ الصلاةَ المناسبةَ لكلِّ مشهد.";
+    $("#orderTask").textContent = "أحسنت! رتّبتَ اليوم. الآن اخترِ الصلاةَ المناسبةَ لكلِّ مشهد.";
     var box = $("#prayerBtns");
     box.innerHTML = "";
     PRAYERS.forEach(function (p) {
