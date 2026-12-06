@@ -272,7 +272,7 @@ slide('act3',
         f'<p>أكواب فردية مغطاة تُوزّع والتلاميذ جالسون، وفق قائمة الحساسية، ثم يلوّن كل طفل مقياس «جربتها»: {faces}</p></div></div>'
       + '<div style="position:absolute;left:110px;top:320px;width:780px">'
         f'<div class="card a d6" style="padding:20px"><span class="lbl" style="--c:{SKY}">لعبة «سوق الفطور» الرقمية · جولتان</span>'
-        f'<img src="img/game_market.png" style="width:100%;border-radius:18px;margin-top:6px;display:block;aspect-ratio:16/9;object-fit:cover;object-position:top" onerror="this.style.display=\'none\'"></div>'
+        f'<img src="img/game_market.png" style="width:100%;border-radius:18px;margin-top:6px;display:block;aspect-ratio:16/7.6;object-fit:cover;object-position:top" onerror="this.style.display=\'none\'"></div>'
         f'<div class="card a d7" style="margin-top:22px"><span class="lbl" style="--c:{POM}">بطاقة الخروج «صينيتي للغد» · تقويم فردي</span><p>يختار كل تلميذ فطوره المتوازن لغد، ويتسلم تقويم «أسبوع الفطور البطل» ورسالة الأسرة.</p></div></div>')
 
 # ───────── 10 AIDS
