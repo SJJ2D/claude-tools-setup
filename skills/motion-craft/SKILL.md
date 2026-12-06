@@ -95,7 +95,8 @@ description: قواعد جودة لأي فيديو أو رسوم متحركة أ
 | شخصيات 2D | 2d-character-rig-animation، character-design-continuity، pixel-art-sprites |
 | حركة على الموسيقى | audio-reactive-video-composition، beat-sync-editing |
 | لون وتصحيح | color-motion، color-grading-finishing، ffmpeg-lut-grade |
-| After Effects (إن طلبه) | after-effects (تعابير، تصدير، أداء) |
+| After Effects (إن طلبه) | after-effects (تعابير، تصدير، أداء)، `skills/promo-reel-ae` (ريل إعلاني كامل: قالب بناء + مكتبة حركات) |
+| إعلان/ريل بكاميرا تتنقل بين مشاهد | قواعد `skills/promo-reel-ae` (كاميرا على نلاط بلا مفاتيح، منحنيات Out/In، تداخل 13–20 فريم، خيط يربط المشاهد) حتى خارج AE |
 التنوّع: قبل كل فيديو اختر من الجدول نوعين على الأقل لم تُستخدم في الفيديو السابق (مثلاً انتقال GLSL + جزيئات)، وثبّت لوحة لون وخطّين ومنحنيات الجدول أعلاه للفيديو كله حتى يبقى متناسقاً.
 
 ## 8) الصوت المصاحب
