@@ -1,0 +1,64 @@
+/* الطباعة على A4: بطاقة «صينيتي للغد» وتقويم «أسبوع الفطور البطل» */
+@page { size: A4 portrait; margin: 10mm; }
+
+html { font-size: 12pt; }
+body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; min-height: 0; }
+body > *:not(#printArea):not(svg) { display: none !important; }
+#printArea { display: block !important; color: #13262B; }
+
+.pcard, .pcal { width: 190mm; max-width: 100%; margin: 0 auto; font-family: "Plex Arabic", sans-serif; break-inside: avoid; page-break-inside: avoid; }
+.p-awning {
+  height: 9mm; border-radius: 3mm 3mm 0 0;
+  background: repeating-linear-gradient(90deg, #F2A93B 0 12mm, #0E5E6F 12mm 24mm);
+  position: relative; margin-bottom: 4mm;
+}
+.p-awning::after {
+  content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 6mm;
+  background:
+    radial-gradient(circle at 6mm 0, #F2A93B 5.9mm, transparent 6mm) 0 0 / 24mm 100% repeat-x,
+    radial-gradient(circle at 18mm 0, #0E5E6F 5.9mm, transparent 6mm) 0 0 / 24mm 100% repeat-x;
+}
+.p-head { display: flex; align-items: center; gap: 6mm; margin: 6mm 0 2mm; }
+.p-bot { width: 22mm; flex: none; }
+.p-bot .mascot .mseg { opacity: 1; }
+.p-head h1 { font-family: "Marhey", sans-serif; font-size: 28pt; color: #0E5E6F; line-height: 1.3; }
+.p-head p { font-size: 13pt; color: #3D5257; }
+.p-name { font-size: 14pt; margin: 1mm 0 4mm; display: flex; align-items: flex-end; gap: 3mm; }
+.p-line { display: inline-block; flex: 1; min-width: 60mm; border-bottom: .5mm solid #13262B; height: 8mm; }
+.p-line.short { min-width: 70mm; flex: none; }
+.p-filled { font-family: "Marhey", sans-serif; font-size: 16pt; color: #0E5E6F; border-bottom: .5mm solid #13262B; padding: 0 3mm; }
+
+/* بطاقة الصينية */
+.p-tray {
+  width: 98mm; height: 98mm; margin: 0 auto 5mm; border-radius: 50%; display: grid; place-items: center; padding: 11mm;
+  background: radial-gradient(circle at 50% 45%, #FBEBC6 0 55%, #F1D592 85%);
+  box-shadow: inset 0 0 0 2.2mm #E3BD6B, inset 0 0 0 3.4mm #F7E4B8, inset 0 0 0 4.4mm #D9AE57;
+}
+.p-tray-in { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 1.5mm 2mm; }
+.p-food { width: 25mm; display: flex; flex-direction: column; align-items: center; }
+.p-food .sticker { width: 20mm; }
+.p-food small { font-size: 8.5pt; font-weight: 700; text-align: center; line-height: 1.2; }
+.p-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.p-box { border: .6mm solid var(--c); border-radius: 4mm; padding: 3mm 4mm; border-inline-start-width: 3mm; }
+.p-box-h { display: flex; align-items: center; gap: 2mm; font-family: "Marhey", sans-serif; font-size: 14pt; }
+.p-box-h .picon { width: 8mm; height: 8mm; color: var(--c); }
+.p-items { font-size: 12.5pt; font-weight: 700; margin-top: 1mm; }
+.p-job { font-size: 10pt; color: #3D5257; }
+.p-pledge { margin-top: 5mm; border: .5mm dashed #0E5E6F; border-radius: 4mm; padding: 4mm 5mm; font-size: 13pt; display: grid; gap: 3mm; }
+.p-pledge p { display: flex; align-items: flex-end; gap: 2mm; }
+.p-foot { text-align: center; color: #6B7B7F; font-size: 9pt; margin-top: 5mm; }
+
+/* التقويم */
+.p-cal { width: 100%; border-collapse: separate; border-spacing: 2mm; margin: 0 -2mm; table-layout: fixed; }
+.p-cal th, .p-cal td { border: .5mm solid #13262B; border-radius: 3mm; text-align: center; vertical-align: middle; }
+.p-cal thead th { padding: 2mm 1mm; font-family: "Marhey", sans-serif; font-size: 13pt; background: #FBF6EE; }
+.p-cal thead th:first-child { width: 30mm; }
+.p-cal thead th .picon { width: 7mm; height: 7mm; margin: 0 auto 1mm; color: var(--c); }
+.p-cal thead th span { color: #13262B; display: block; border-bottom: 1.2mm solid var(--c); }
+.p-cal tbody th { font-family: "Marhey", sans-serif; font-size: 14pt; font-weight: 700; background: #FBF6EE; height: 23mm; }
+.p-cal td .picon.colour-me { width: 16mm; height: 16mm; margin: 0 auto; color: #13262B; stroke-width: 1.1; }
+.p-note { margin-top: 4mm; border: .6mm dashed #F2A93B; background: #FFF6E4; border-radius: 4mm; padding: 3mm 5mm; font-size: 12pt; }
+.p-family { margin-top: 3mm; border-radius: 4mm; padding: 3mm 5mm; font-size: 11.5pt; background: #DCEDEB; }
+.p-sign { margin-top: 5mm; font-size: 13pt; display: flex; align-items: flex-end; gap: 3mm; }
+
+body[data-print="card"] .pcal, body[data-print="calendar"] .pcard { display: none; }
