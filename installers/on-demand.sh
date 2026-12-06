@@ -41,6 +41,15 @@ blender(){ need_gb 2 || return; local B="$T/blender"
   fi
   "$B/blender" -b --version 2>/dev/null | head -1 | grep -q Blender && ok "Blender: $B/blender -b -P script.py (headless، رندر EEVEE/Cycles على CPU بطيء)" || bad "blender لا يعمل"; }
 
+# Blender 5.3 بجانب 4.5 (لا يستبدله: مشاريع المستودع مكتوبة على API 4.5). تحتاجه مهارات blender-* من el4cteo (5.2+).
+blender5(){ need_gb 2 || return; local B="$T/blender5"
+  if [ ! -x "$B/blender" ]; then
+    local ver=5.3.0 url; url="https://download.blender.org/release/Blender5.3/blender-$ver-linux-x64.tar.xz"
+    curl -fsSL "$url" | tar -xJ -C "$T" && rm -rf "$B" && mv "$T/blender-$ver-linux-x64" "$B" || { bad blender5; return; }
+    ldconfig -p | grep -q libEGL.so.1 || { apt-get update -qq >/dev/null 2>&1; apt-get install -y -qq libegl1 libxkbcommon0 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 >/dev/null 2>&1; }
+  fi
+  "$B/blender" -b --version 2>/dev/null | head -1 | grep -q Blender && ok "Blender 5.3: BLENDER_EXE=$B/blender (لمهارات blender-*)" || bad "blender5 لا يعمل"; }
+
 # ── عربي / مستندات: venv تعلّم آلي مشترك مع التشكيل (arabic-venv، فيه torch CPU) ──
 mlvenv(){ local v; v=$(venv arabic-venv); "$v/bin/python" -c "import torch" 2>/dev/null || pipi "$v" "${TORCH_IDX[@]}" torch; echo "$v"; }
 docling(){ need_gb 3 || return; local v; v=$(mlvenv)
@@ -113,11 +122,11 @@ tts(){ need_gb 6 || return; local v="$HOME/tts/.venv"
   "$v/bin/python" -c "from huggingface_hub import snapshot_download as d; d('ResembleAI/chatterbox', allow_patterns=['ve.pt','t3_mtl23ls_v3.safetensors','s3gen.pt','grapheme_mtl_merged_expanded_v1.json','conds.pt','Cangjie5_TC.json'])" >/dev/null 2>&1 \
     && ok "TTS: $v (ChatterboxMultilingualTTS.from_pretrained(device='cpu', t3_model='v3'))" || bad "أوزان chatterbox"; }
 
-ALL="rembg upscale manim blender docling camel qari habibi acestep careerops edittools typst denoise tts"
+ALL="rembg upscale manim blender blender5 docling camel qari habibi acestep careerops edittools typst denoise tts"
 [ $# -eq 0 ] && set -- list
 for t in "$@"; do case "$t" in
   list) echo "الأدوات: $ALL"; for x in $ALL; do printf '  %-8s' "$x"; done; echo;;
-  rembg|upscale|manim|blender|docling|camel|qari|habibi|acestep|careerops|edittools|typst|denoise|tts) "$t";;
+  rembg|upscale|manim|blender|blender5|docling|camel|qari|habibi|acestep|careerops|edittools|typst|denoise|tts) "$t";;
   arabic) bash "$HERE/installers/arabic-nlp.sh" || RC=1;;
   *) bad "أداة غير معروفة: $t";;
 esac; done

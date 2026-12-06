@@ -58,4 +58,16 @@ if ! have arabic-rtl-fixer-ai-skill; then
   fi
 fi
 have arabic-rtl-fixer-ai-skill && ok "arabic-rtl-fixer-ai-skill (RTL في Word/PowerPoint/PDF/ويب)" || bad "arabic-rtl-fixer-ai-skill"
+
+# مبادئ ديزني الـ12 للحركة الإجرائية (vibe-motion/skills، ديسمبر 2026): نصوص إرشادية فقط، بلا سكربتات ولا شبكة. المستودع بلا ملف رخصة: للاستخدام الشخصي.
+have disney-animation-rule-skill || { fetch vibe-motion/skills f558ec411484b7b20893dff0a1d4408dd386044c "$WORK/dn" && put "$WORK/dn/disney-animation-rule-skill"; }
+have disney-animation-rule-skill && ok "disney-animation-rule-skill (مبادئ ديزني لأي حركة بالكود أو 3D)" || bad "disney-animation-rule-skill"
+
+# مهارات Blender من el4cteo (MIT، 1.4.2، ديسمبر 2026). راجعتها: bpy محلي، subprocess فقط لتشغيل Blender، بلا شبكة ولا hooks.
+# تحتاج Blender 5.2+: bash installers/on-demand.sh blender5 ثم BLENDER_EXE=~/tools/blender5/blender. نختار ما يخص الشخصيات والأنيميشن والرندر فقط.
+EL=(blender-core blender-character-rigging blender-animation blender-facial-shapekeys blender-stylized-npr blender-lighting-lookdev blender-rendering blender-scene-setup blender-sculpting blender-hair-grooming blender-clothing blender-pbr-materials blender-workflow-recipes blender-asset-qa)
+need_el=0; for s in "${EL[@]}"; do have "$s" || need_el=1; done
+[ $need_el = 1 ] && fetch EL4CTEO/blender-skills 9e2c3aa216bafc7561287b1dcd3a40a09e69f508 "$WORK/el" && for s in "${EL[@]}"; do have "$s" || put "$WORK/el/skills/$s"; done
+el_ok=1; for s in "${EL[@]}"; do have "$s" || el_ok=0; done
+[ $el_ok = 1 ] && ok "blender-* من el4cteo (${#EL[@]} مهارة: rigging، animation، تعابير الوجه، toon، إضاءة، رندر...)" || bad "blender-* من el4cteo"
 exit $FAIL
