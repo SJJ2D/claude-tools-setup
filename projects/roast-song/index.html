@@ -1,0 +1,164 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#000;overflow:hidden;font-family:'Inter Display','Inter',sans-serif}
+#title{position:absolute;top:255px;width:100%;text-align:center;color:#fff;font-weight:600;font-size:80px;line-height:1.12}
+#credit{position:absolute;top:1505px;width:100%;text-align:center;color:#fff;font-weight:600;font-size:46px}
+#band{position:absolute;left:0;top:656px;width:1080px;height:608px;overflow:hidden;background:#0b0908}
+#band canvas{position:absolute;left:0;top:0}
+.lay{position:absolute;inset:0;display:none}
+.w{position:absolute;color:#fff;font-weight:900;white-space:nowrap;text-shadow:0 0 18px rgba(0,0,0,.6)}
+.o{color:#ff7a2f}
+.mono{font-family:'JetBrains Mono',monospace}
+.hud{position:absolute;font-family:'JetBrains Mono',monospace;color:#ff7a2f;font-size:16px;letter-spacing:1px;white-space:nowrap;text-shadow:0 0 8px rgba(255,110,40,.6)}
+.hud b{color:#fff}
+.br{position:absolute;border:2px solid #ff7a2f;box-shadow:0 0 12px rgba(255,110,40,.55)}
+.fig{position:absolute;transform-origin:50% 100%}
+.fig img{display:block;width:100%}
+.term{position:absolute;left:150px;top:250px;width:780px;height:84px;border:1px solid rgba(255,122,47,.6);background:rgba(10,8,7,.85);box-shadow:0 0 30px rgba(255,100,30,.25)}
+.term .tx{position:absolute;left:26px;top:22px;font-family:'JetBrains Mono',monospace;font-size:30px;color:#eee}
+.tile{position:absolute;width:300px;height:228px;background-size:cover;border:2px solid rgba(255,255,255,.75);box-shadow:0 0 18px rgba(0,0,0,.8)}
+.eye{position:absolute;width:0;height:0}
+.eye:before{content:'';position:absolute;left:-70px;top:-70px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#fff 0,#cfeaff 9%,#3aa8ff 24%,rgba(30,130,255,.35) 46%,transparent 70%)}
+.eye:after{content:'';position:absolute;left:-170px;top:-2px;width:340px;height:4px;background:linear-gradient(90deg,transparent,#8fd0ff,#fff,#8fd0ff,transparent)}
+#flash{position:absolute;inset:0;background:#fff7ea;opacity:0;pointer-events:none}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:screen}
+</style><script src="timing.js"></script></head><body>
+<div id="title">The Boys are not<br>"Handsome"</div>
+<div id="band"><canvas id="bg" width="1080" height="608"></canvas><div id="L"></div><div id="flash"></div><canvas id="grain" width="540" height="304" style="width:1080px;height:608px"></canvas></div>
+<div id="credit">Roasted by Claude</div>
+<script>
+// ---------- timing (filled from the generated song: words with start times) ----------
+const TM = window.TIMING || {};
+const cl=x=>Math.max(0,Math.min(1,x)), oc=x=>1-Math.pow(1-x,3), ob=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+const $=id=>document.getElementById(id), L=$('L'), bg=$('bg'), g=bg.getContext('2d'), gr=$('grain').getContext('2d');
+function el(tag,cls,html,p=L){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;p.appendChild(e);return e}
+const IM={A:{w:788,h:1548,eyes:[[478,355],[656,318]],beard:[[300,420],[760,720]]},B:{w:1438,h:1910,eyes:[[821,236],[985,242]],glasses:[[700,180],[1100,320]]}};
+function fig(k,p){const d=el('div','fig',null,p);const i=el('img','',null,d);i.src=k+'.png';return d}
+const FILT='grayscale(1) sepia(.28) saturate(1.5) hue-rotate(-12deg) contrast(1.18) brightness(.92) drop-shadow(0 0 2px rgba(255,140,60,.9)) drop-shadow(0 0 14px rgba(255,100,30,.55))';
+// word time helper: T(i) = start of word i of the whole lyric (from whisper), with fallbacks
+const W=TM.words||[]; const T=i=>W[i]?W[i].t:0;
+const S=TM.scenes; // [{a,b}] six scenes
+// ---------- layers ----------
+const lay=S.map(()=>el('div','lay'));
+// S1 beard + selfie
+const s1={A:fig('A',lay[0])}; s1.A.style.width=IM.A.w*.52+'px';
+s1.br=el('div','br',null,lay[0]); s1.hud=el('div','hud','',lay[0]);
+s1.l1=el('div','w','',lay[0]); s1.big=el('div','w o','',lay[0]); s1.l2=el('div','w','',lay[0]);
+// S2 hoodie / servant / boss
+const s2={A:fig('A',lay[1]),B:fig('B',lay[1])}; s2.A.style.width=IM.A.w*.5+'px'; s2.B.style.width=IM.B.w*.36+'px';
+s2.small=el('div','hud','',lay[1]); s2.big=el('div','w','',lay[1]); s2.tag=el('div','hud','',lay[1]); s2.br=el('div','br',null,lay[1]);
+s2.crown=el('div','w o','♛',lay[1]);
+// S3 terminal
+const s3={A:fig('A',lay[2])}; s3.A.style.width=IM.A.w*.34+'px';
+s3.term=el('div','term','<div class="tx"></div>',lay[2]); s3.tx=s3.term.firstChild; s3.hud=el('div','hud','',lay[2]); s3.bar=el('div','hud','',lay[2]); s3.err=el('div','w o mono','',lay[2]);
+// S4 MY GLASSES FOG
+const s4={B:fig('B',lay[3])}; s4.B.style.width=IM.B.w*.44+'px'; s4.my=el('div','w','MY',lay[3]); s4.rest=el('div','w','',lay[3]); s4.fog=el('div','',null,lay[3]); s4.g=el('div','hud','',lay[3]);
+// S5 camera roll tunnel
+const s5={tiles:[]}; for(let i=0;i<14;i++){const t=el('div','tile',null,lay[4]);t.style.backgroundImage=`url(roof${i%6}.jpg)`;s5.tiles.push(t)}
+s5.sign=el('div','w','',lay[4]); s5.cnt=el('div','hud','',lay[4]);
+// S6 finale
+const s6={A:fig('A',lay[5]),B:fig('B',lay[5])}; s6.A.style.width=IM.A.w*.86+'px'; s6.B.style.width=IM.B.w*.98+'px';
+s6.words=['','','','',''].map(()=>el('div','w','',lay[5])); s6.eyes=[0,1].map(()=>el('div','eye',null,lay[5])); s6.hud=el('div','hud','',lay[5]); s6.q=el('div','w o','?',lay[5]);
+// ---------- backgrounds ----------
+function drawBG(t,si){g.clearRect(0,0,1080,608);g.fillStyle='#0b0908';g.fillRect(0,0,1080,608);const u=t-S[si].a;
+ g.lineWidth=1;
+ if(si===0){ // perspective grid + orange spark lines
+  g.strokeStyle='rgba(255,255,255,.10)';const hz=250+Math.sin(u*.4)*10;
+  for(let i=-20;i<=20;i++){g.beginPath();g.moveTo(540+i*40,hz);g.lineTo(540+i*240,608);g.stroke()}
+  for(let j=0;j<12;j++){const y=hz+Math.pow((j+(u*1.2)%1)/12,2)*360;g.beginPath();g.moveTo(0,y);g.lineTo(1080,y);g.stroke()}
+  g.strokeStyle='#ff7a2f';g.shadowColor='#ff7a2f';g.shadowBlur=10;g.lineWidth=2;for(let k=0;k<3;k++){const y=120+k*120+Math.sin(u*2+k)*12, x=(u*260+k*300)%1400-200;g.beginPath();g.moveTo(x-180,y);g.lineTo(x,y);g.stroke()}g.shadowBlur=0;
+ } else if(si===1||si===2){ // contour rings / terminal glow rings
+  const cx=si===1?700:540, cy=si===1?320:300;
+  if(si===2){const rg=g.createRadialGradient(cx,cy,10,cx,cy,330);rg.addColorStop(0,'rgba(255,110,40,.45)');rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(0,0,1080,608)}
+  for(let i=1;i<34;i++){const r=i*22+((u*30)%22);g.strokeStyle=`rgba(255,255,255,${si===1?.16:.10})`;g.beginPath();
+   for(let a=0;a<=64;a++){const th=a/64*Math.PI*2, wob=1+0.07*Math.sin(th*3+i*.5+u)+0.04*Math.sin(th*5-u*1.3);const x=cx+Math.cos(th)*r*1.5*wob,y=cy+Math.sin(th)*r*.62*wob;a?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+  if(si===1){g.strokeStyle='#ff7a2f';g.shadowColor='#ff7a2f';g.shadowBlur=12;g.lineWidth=2.5;g.beginPath();for(let x=0;x<=700;x+=6){const y=560-x*.35+Math.sin(x*.06+u*3)*14*(1-x/700);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.shadowBlur=0}
+ } else if(si===3){ g.fillStyle='#d9d6d0';g.fillRect(0,0,1080,608);
+ } else if(si===4){ // corridor vanishing lines
+  g.strokeStyle='rgba(255,255,255,.18)';for(let i=0;i<16;i++){const a=i/16*Math.PI*2;g.beginPath();g.moveTo(540,300);g.lineTo(540+Math.cos(a)*900,300+Math.sin(a)*700);g.stroke()}
+  for(let j=0;j<8;j++){const s=Math.pow(((j/8)+u*.35)%1,2.2);g.strokeRect(540-560*s,300-320*s,1120*s,640*s)}
+ } else { // finale: dark, slow rings, scanning
+  for(let i=1;i<24;i++){g.strokeStyle='rgba(255,255,255,.07)';g.beginPath();g.arc(760,320,i*30+((u*18)%30),0,Math.PI*2);g.stroke()}
+ }}
+function grain(t){const f=Math.floor(t*30);const id=gr.createImageData(540,304);for(let i=0;i<id.data.length;i+=4){const v=hash(i*.37+f*13.1)*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}gr.putImageData(id,0,0)}
+// typed text: reveal words whose time has come
+function typed(ws,t){return ws.filter(x=>t>=x.t).map(x=>x.w).join(' ')}
+function boot(d,u,dur=.5){const p=oc(cl(u/dur));d.style.clipPath=`inset(${(1-p)*100}% 0 0 0)`;d.style.opacity=u<dur?(hash(Math.floor(u*30))>.25?1:.4):1}
+function glitchOut(d,left){if(left<.25){const f=Math.floor(left*120);d.style.opacity=hash(f)>.45?.85:0;d.style.transform+=` translateX(${(hash(f*7)-.5)*40}px)`}}
+function lw(a,b){return W.filter(x=>x.t>=a-0.05&&x.t<b-0.05)} // words of a time range
+function seek(t){
+ const si=S.findIndex(s=>t>=s.a&&t<s.b); lay.forEach((l,i)=>l.style.display=i===si?'block':'none'); grain(t);
+ const fl=$('flash'); fl.style.opacity=0;
+ if(si<0)return; drawBG(t,si); const s=S[si], u=t-s.a, left=s.b-t, ws=lw(s.a,s.b);
+ if(si===0){ // "I see crumbs of breakfast in your BEARD / your selfie from the ceiling's lookin' weird"
+  const A=s1.A, sc=.52, x=40, y=110; A.style.left=x+'px';A.style.top=y+'px';A.style.filter=FILT;boot(A,u-0.2);
+  const half=ws.findIndex(w=>/beard/i.test(w.w)); const tb=half>=0?ws[half].t:s.a+3;
+  // selfie joke: from the "selfie" word the figure tilts like his upside-down selfie
+  const ts=(ws.find(w=>/selfie/i.test(w.w))||{t:s.b}).t; const tilt=t>ts?ob(cl((t-ts)/.6))*-38:0;
+  A.style.transform=`rotate(${tilt}deg) translateY(${Math.sin(u*2)*4}px)`; A.style.transformOrigin='50% 60%';
+  const b=IM.A.beard, bx=x+b[0][0]*sc, by=y+b[0][1]*sc, bw=(b[1][0]-b[0][0])*sc, bh=(b[1][1]-b[0][1])*sc, lp=cl((t-tb+.1)/.3);
+  Object.assign(s1.br.style,{display:t>tb-.1&&t<ts?'block':'none',left:bx-(1-oc(lp))*80+'px',top:by-(1-oc(lp))*50+'px',width:bw+(1-oc(lp))*160+'px',height:bh+(1-oc(lp))*100+'px'});
+  s1.hud.style.display=t>tb&&t<ts?'block':'none'; Object.assign(s1.hud.style,{left:bx+'px',top:by+bh+10+'px'}); s1.hud.innerHTML=`CRUMBS DETECTED: <b>${Math.floor(cl((t-tb)/.8)*47)}</b><br>croissant · za'atar · 1 fry`;
+  const pre=ws.slice(0,half>=0?half:ws.length).filter(w=>t>=w.t);
+  s1.l1.textContent=t<ts?pre.map(w=>w.w).join(' '):''; Object.assign(s1.l1.style,{left:'470px',top:'40px',fontSize:'44px',whiteSpace:'normal',width:'580px',lineHeight:'1.1'});
+  s1.big.textContent=t>=tb&&t<ts?'BEARD':''; Object.assign(s1.big.style,{left:'470px',top:'160px',fontSize:'150px',transform:`scale(${1.25-.25*ob(cl((t-tb)/.25))})`,transformOrigin:'0 50%'});
+  const sw=ws.filter(w=>w.t>=ts&&t>=w.t).map(w=>w.w).join(' ');
+  s1.l2.innerHTML=sw.replace(/(weird\W*)$/i,'<span class="o">$1</span>'); Object.assign(s1.l2.style,{left:'470px',top:'230px',fontSize:'44px',whiteSpace:'normal',width:'580px',lineHeight:'1.15'});
+  glitchOut(A,left);
+ }
+ if(si===1){ // hoodie / SERVANT / BOSS
+  const tSer=(ws.find(w=>/servant/i.test(w.w))||{t:s.a+4}).t, tBoss=(ws.slice().reverse().find(w=>/boss/i.test(w.w))||{t:s.b-1}).t;
+  const A=s2.A,B=s2.B; A.style.left='640px';A.style.top='170px';A.style.filter=FILT; B.style.left='590px';B.style.top='220px';B.style.filter=FILT;
+  const aOn=t<tBoss-.05; A.style.display=aOn?'block':'none'; B.style.display=aOn?'none':'block';
+  if(aOn){boot(A,u-.1);A.style.transform=`translateY(${Math.sin(u*2)*4}px)`}
+  else{const p=cl((t-tBoss+.05)/.28);B.style.opacity=cl((t-tBoss+.05)/.06);B.style.transform=`scale(${1.35-.35*oc(p)})`;glitchOut(B,left)}
+  s2.small.innerHTML=t<tSer?typed(ws.filter(w=>w.t<tSer),t).toUpperCase():(aOn?'NOW YOU\'RE HIS':'AND HE\'S THE');
+  Object.assign(s2.small.style,{left:'60px',top:'70px',fontSize:'22px',color:'#fff'});
+  // hoodie tag on the hoodie before SERVANT
+  s2.br.style.display=aOn&&t<tSer?'block':'none'; Object.assign(s2.br.style,{left:'650px',top:'470px',width:'330px',height:'130px'});
+  s2.tag.style.display=aOn?'block':'none'; Object.assign(s2.tag.style,{left:'650px',top:'440px'}); s2.tag.innerHTML=t<tSer?'HOODIE · est. <b>1987</b> · washed: <b>NEVER</b>':'ROLE: <b>SERVANT</b> · salary: <b>0 BHD</b>';
+  const word=t>=tBoss?'BOSS':t>=tSer?'SERVANT':''; const tw=t>=tBoss?tBoss:tSer, p=cl((t-tw)/.22);
+  s2.big.textContent=word; Object.assign(s2.big.style,{left:'50px',top:'110px',fontSize:word==='BOSS'?'190px':'150px',transform:`scale(${1.3-.3*ob(p)})`,transformOrigin:'0 50%',opacity:cl(p*4)});
+  s2.crown.style.display=t>=tBoss?'block':'none'; Object.assign(s2.crown.style,{left:'840px',top:'150px',fontSize:'90px',transform:`translateY(${(1-ob(cl((t-tBoss-.15)/.35)))*-120}px) rotate(-12deg)`});
+ }
+ if(si===2){ // terminal: "Barber, please, just find his face inside"
+  const A=s3.A; A.style.left='770px';A.style.top='330px';A.style.filter=FILT;boot(A,u-.15);A.style.transform=`translateX(${t>s.b-1.2?(hash(Math.floor(t*30))-.5)*10:0}px)`;
+  const tx=typed(ws,t); const shown=tx.length; s3.tx.innerHTML='&gt; <span style="color:#ff7a2f">'+tx.replace(/(inside\W*)$/i,'<span style="color:#fff;background:#ff7a2f">$1</span>')+'</span>'+(Math.floor(t*2.5)%2?'▍':'');
+  s3.term.style.opacity=cl(u/.2);
+  const pr=cl((t-s.a)/(s.b-s.a)); s3.bar.innerHTML=`face_search.exe  [${'█'.repeat(Math.floor(pr*18))}${'·'.repeat(18-Math.floor(pr*18))}] ${Math.floor(pr*3)}%`; Object.assign(s3.bar.style,{left:'150px',top:'350px',fontSize:'20px'});
+  s3.hud.innerHTML='PROMPT 01<br>T 0.7 · top-p 0.95 · beard_density: <b>MAX</b>'; Object.assign(s3.hud.style,{left:'150px',top:'190px'});
+  const te=s.b-1.0; s3.err.textContent=t>te?'ERROR 404: FACE NOT FOUND':''; Object.assign(s3.err.style,{left:'150px',top:'420px',fontSize:'34px',opacity:hash(Math.floor(t*20))>.2?1:.3});
+ }
+ if(si===3){ // white flash + MY GLASSES fog, ghutra too tight
+  fl.style.opacity=Math.max(0,1-u/0.45);
+  const B=s4.B, sc=.44, x=560, y=70; B.style.left=x+'px';B.style.top=y+'px';B.style.filter='grayscale(1) contrast(1.25) brightness(.95) drop-shadow(0 0 16px rgba(0,0,0,.35))';
+  const beats=ws.map(w=>w.t); let k=0;beats.forEach(b=>{if(t>=b)k=Math.max(k,Math.exp(-(t-b)*9))}); B.style.transform=`scale(${1+.05*k})`;
+  const p=cl(u/.3); Object.assign(s4.my.style,{left:'-10px',top:'-70px',fontSize:'470px',letterSpacing:'-20px',color:'#f4f2ee',textShadow:'0 10px 40px rgba(0,0,0,.25)',opacity:p,transform:`scale(${1.15-.15*oc(p)})`});
+  const rest=ws.slice(1).filter(w=>t>=w.t).map(w=>w.w).join(' ');
+  s4.rest.innerHTML=rest.replace(/(tight\W*)$/i,'<span class="o">$1</span>'); Object.assign(s4.rest.style,{left:'40px',top:'470px',fontSize:'52px',color:'#111',textShadow:'none'});
+  const gl=IM.B.glasses, fog=cl((t-(ws[1]?ws[1].t:s.a+.6))/.5);
+  Object.assign(s4.fog.style,{position:'absolute',left:x+gl[0][0]*sc+'px',top:y+gl[0][1]*sc+'px',width:(gl[1][0]-gl[0][0])*sc+'px',height:(gl[1][1]-gl[0][1])*sc+'px',background:'rgba(255,255,255,.85)',filter:'blur(10px)',borderRadius:'40%',opacity:fog*(0.85+0.15*Math.sin(t*6))});
+  s4.g.innerHTML=`GHUTRA PRESSURE: <b>${Math.floor(60+cl(u/2)*240)} PSI</b><br>visibility: <b>${Math.max(0,100-Math.floor(fog*100))}%</b>`; Object.assign(s4.g.style,{left:'40px',top:'400px',color:'#c4521a',textShadow:'none'});
+ }
+ if(si===4){ // tunnel of ceiling selfies
+  s5.tiles.forEach((d,i)=>{const z=((i/14)+u*.28)%1, sc=.15+z*z*2.6, side=i%2?1:-1, row=(i%4<2)?-1:1;
+   const x=540+side*(80+z*z*780)-150*sc, y=300+row*(40+z*z*330)-114*sc; Object.assign(d.style,{left:x+'px',top:y+'px',transform:`scale(${sc}) rotateY(${side*-25}deg)`,transformOrigin:'0 0',opacity:cl(z*4)*cl((1-z)*6),zIndex:Math.floor(z*100)})});
+  const tx=typed(ws,t); s5.sign.innerHTML=tx.replace(/(roofs?\W*)$/i,'<span class="o">$1</span>'); Object.assign(s5.sign.style,{left:'50%',top:'250px',transform:'translateX(-50%) perspective(600px) rotateX(8deg)',fontSize:'46px',background:'rgba(12,10,9,.88)',padding:'14px 28px',border:'1px solid rgba(255,122,47,.5)',zIndex:200,whiteSpace:'normal',width:'860px',textAlign:'center',lineHeight:'1.15'});
+  s5.cnt.innerHTML=`CAMERA ROLL · IMG_${String(Math.min(100,Math.floor(u*30))).padStart(4,'0')} · subject: <b>CEILING</b>`; Object.assign(s5.cnt.style,{left:'40px',top:'560px',zIndex:201});
+ }
+ if(si===5){ // finale ghosts + blue-light glasses eyes
+  const tEye=(ws.slice().reverse().find(w=>/eyes/i.test(w.w))||{t:s.b-3}).t, o=cl((t-(s.b-.6))/.6), i=oc(cl(u/1.2));
+  [[s6.A,-60,-40,.86,'linear-gradient(90deg,#000 45%,transparent 68%)',.75],[s6.B,-120,-20,.98,'linear-gradient(90deg,transparent 50%,#000 64%)',.45]].forEach(([d,x,y,sc,m,op],n)=>{
+   Object.assign(d.style,{left:x+'px',top:y+'px',opacity:op*i*(1-o),filter:'grayscale(1) contrast(1.35) brightness(.9)',webkitMaskImage:m,maskImage:m,transform:`scale(${1+u*.006})`,transformOrigin:'50% 30%'})});
+  const lines=[]; let cur=''; ws.forEach(w=>{if(t>=w.t)cur+=(cur?' ':'')+w.w}); // stacked HUD words on the left
+  const words=ws.filter(w=>t>=w.t).map(w=>w.w); const groups=[words.slice(0,2),words.slice(2,4),words.slice(4,7),words.slice(7,9),words.slice(9)];
+  s6.words.forEach((d,n)=>{const txt=(groups[n]||[]).join(' ').toUpperCase();d.innerHTML=/EYES/.test(txt)?txt.replace('EYES','<span class="o" style="color:#3aa8ff">EYES</span>'):txt;Object.assign(d.style,{left:'50px',top:(70+n*86)+'px',fontSize:n===4?'70px':'40px',opacity:1-o})});
+  const B=IM.B, sB=.98; const pts=B.eyes.map(e=>[-120+e[0]*sB,-20+e[1]*sB]); const ig=cl((t-tEye)/.15), flx=t>tEye?Math.exp(-(t-tEye)*2.5):0;
+  s6.eyes.forEach((e,n)=>{Object.assign(e.style,{display:t>tEye-.05?'block':'none',left:pts[n][0]+'px',top:pts[n][1]+'px',opacity:ig*(1-o),transform:`scale(${(.6+.4*ig)*(1+1.1*flx)})`})});
+  s6.hud.innerHTML='SUBJECT_02 · BLUE-LIGHT FILTER <b>ONLINE</b><br>SUBJECT_01 · face: <b>STILL LOADING…</b>'; Object.assign(s6.hud.style,{left:'560px',top:'470px',opacity:cl((t-tEye-.3)/.3)*(1-o)});
+  const A=IM.A; s6.q.style.display=t>(ws[3]?ws[3].t:s.a+1)?'block':'none'; Object.assign(s6.q.style,{left:(-60+((A.beard[0][0]+A.beard[1][0])/2)*.86-30)+'px',top:(-40+A.beard[0][1]*.86+40)+'px',fontSize:'130px',opacity:(1-o)*(hash(Math.floor(t*8))>.3?1:.4)});
+ }
+}
+window.seek=seek; window.ready=Promise.all([...document.images].map(i=>i.decode().catch(()=>0))).then(()=>document.fonts.load('900 64px "Inter Display"')).then(()=>document.fonts.load('17px "JetBrains Mono"'));
+</script></body></html>

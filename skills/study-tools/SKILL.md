@@ -64,7 +64,7 @@ chrome-devtools (متصفح حقيقي لفحص المواقع والألعاب)
 | `camel` | صرف عربي (جذر، وزن، نوع الكلمة)، لهجات | `~/tools/camel-venv/bin/python` + `camel_tools.morphology` (مثال مُختبر: المدرسة → د.ر.س) | ~2GB |
 | `qari` | OCR لكتاب عربي مصوّر | `~/tools/arabic-venv/bin/python <المستودع>/tools/arabic_ocr.py page.png` (دقائق للصفحة على CPU) | ~7GB |
 | `habibi` | صوت خليجي (سعودي/إماراتي) | `~/tools/habibi-venv/bin/habibi-tts_infer-cli --dialect SAU ...` (لا بحريني؛ SAU/UAE غير تجاري) | ~6GB |
-| `acestep` | توليد موسيقى حقيقية | `~/tools/ACE-Step-1.5` (اقرأ README) | ~15GB |
+| `acestep` | توليد أغنية بكلمات (مجاني محلي) | `ACESTEP_CPU_BF16=1 ~/tools/acestep-venv/bin/python -I projects/roast-song/gen.py <seed>`؛ بلا LM، 4 بذور واختيار الأفضل بتغطية whisper (`projects/roast-song/README.md`) | ~15GB |
 | `arabic` | تشكيل + مستوى القراءة | انظر القسم أعلاه | ~1.5GB |
 | `edittools` | قص تلقائي، كشف مشاهد، كابشن ASS، جهارة، تصدير لـ Premiere/Resolve، تتبع الوجه لـ9:16 | `~/tools/bin/auto-editor`، `scenedetect`، `ffmpeg-normalize`، `python3 -c 'import pysubs2, opentimelineio'`، `~/tools/models/face_detection_yunet_2023mar.onnx` | ~0.1GB |
 | `typst` | أوراق عمل وشهادات وبوسترات PDF عربية | `~/tools/bin/typst compile in.typ out.pdf --font-path ~/.local/share/fonts/arabic` + مهارة typst | ~0.05GB |

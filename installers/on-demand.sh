@@ -67,10 +67,15 @@ qari(){ need_gb 7 || return; local v; v=$(mlvenv)
 habibi(){ need_gb 6 || return; local v; v=$(venv habibi-venv)
   [ -x "$v/bin/habibi-tts_infer-cli" ] || pipi "$v" "${TORCH_IDX[@]}" torch torchaudio habibi-tts || { bad habibi; return; }
   ok "Habibi-TTS: $v/bin/habibi-tts_infer-cli --dialect SAU|UAE|MSA ... (لا يوجد بحريني؛ نماذج SAU/UAE غير تجارية CC-BY-NC-SA)"; }
-acestep(){ need_gb 15 || return; local d="$T/ACE-Step-1.5" v
-  [ -d "$d/.git" ] || git clone -q --depth 1 https://github.com/ace-step/ACE-Step-1.5 "$d" || { bad "ace-step clone"; return; }
-  v=$(venv acestep-venv); "$v/bin/python" -c "import acestep" 2>/dev/null || pipi "$v" "${TORCH_IDX[@]}" -e "$d" || { bad acestep; return; }
-  ok "ACE-Step 1.5: $d (اقرأ README للأوامر؛ النماذج تُنزّل أول تشغيل؛ على CPU دقائق للمقطع)"; }
+acestep(){ need_gb 15 || return; local d="$T/ACE-Step-1.5" v c=ca1e85fe9430179831e6bc6be790c332190a3866
+  # مثبّت على commit مُجرَّب (ديسمبر 2026). التركيب بـuv لأن nano-vllm مصدره محلي في [tool.uv.sources] (pip يفشل).
+  if [ "$(git -C "$d" rev-parse HEAD 2>/dev/null)" != "$c" ]; then rm -rf "$d"; git init -q "$d" && git -C "$d" remote add origin https://github.com/ace-step/ACE-Step-1.5 \
+    && git -C "$d" fetch -q --depth 1 origin "$c" && git -C "$d" checkout -q FETCH_HEAD || { bad "ace-step clone"; return; }; fi
+  v=$(venv acestep-venv); "$v/bin/python" -c "import acestep" 2>/dev/null || (cd "$d" && UV_NATIVE_TLS=1 uv pip install -q -p "$v/bin/python" "${TORCH_IDX[@]}" --index-strategy unsafe-best-match -e .) || { bad acestep; return; }
+  # CPU: float32 يستهلك ~14GB ويُقتل (الحد 15GB). نسمح بـbfloat16 عبر ACESTEP_CPU_BF16=1 (~نصف الذاكرة، 2.5 دقيقة لأغنية 38 ث).
+  local f="$d/acestep/core/generation/handler/init_service_orchestrator.py"
+  grep -q ACESTEP_CPU_BF16 "$f" || { sed -i 's/self.dtype = torch.bfloat16 if resolved_device == "xpu" else torch.float32/self.dtype = torch.bfloat16 if (resolved_device == "xpu" or os.environ.get("ACESTEP_CPU_BF16")) else torch.float32/' "$f"; grep -q "^import os" "$f" || sed -i '1i import os' "$f"; }
+  ok "ACE-Step 1.5: ACESTEP_CPU_BF16=1 $v/bin/python -I projects/roast-song/gen.py <seed> (بلا LM: الـLM مع DiT يتجاوز الذاكرة)"; }
 
 careerops(){ need_gb 1 || return; local d="$T/career-ops"
   [ -d "$d/.git" ] || git clone -q --depth 1 https://github.com/career-ops-hq/career-ops "$d" && git -C "$d" fetch -q --depth 1 origin 0339acb4176f67ba3eee76e16276998d87ed869a && git -C "$d" checkout -q 0339acb4176f67ba3eee76e16276998d87ed869a || { bad careerops; return; }
