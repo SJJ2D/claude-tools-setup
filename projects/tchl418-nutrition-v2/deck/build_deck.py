@@ -1,0 +1,407 @@
+# -*- coding: utf-8 -*-
+"""«سوق الفريج» presentation – 16 animated slides (1920x1080), souq visual identity, explanatory slides + speaker notes."""
+import sys, json, math
+sys.path.insert(0, '/home/user/work/tchl418v2')
+import script
+NOTES = {s[0]: s[3] for s in script.SLIDES}
+GAME = 'https://sjj2d.github.io/claude-tools-setup/breakfast-market/'
+
+TEAL, INK, PAPER = '#0E5E6F', '#13262B', '#FBF6EE'
+SAF, POM, GRN, SKY, VIO = '#F2A93B', '#D9483B', '#3FA35B', '#3BA7D9', '#8E7CC3'
+PART = {'طاقة': SAF, 'بناء': POM, 'وقاية': GRN, 'ماء': SKY, 'أحيانًا': VIO}
+
+
+def F(k, s=110, extra=''):
+    """food sticker placeholder, filled client-side from the game's art module"""
+    return f'<span class="fd" data-k="{k}" style="width:{s}px;height:{s}px;{extra}"></span>'
+
+
+def awning(w=1920, h=120, n=16, c1=TEAL, c2='#FFFFFF', y=0):
+    sw = w / n
+    stripes = ''.join(f'<rect x="{i * sw:.1f}" y="0" width="{sw:.1f}" height="{h - 30}" fill="{c1 if i % 2 == 0 else c2}"/>' for i in range(n))
+    sc = ''.join(f'<path d="M{i * sw:.1f} {h - 31} a{sw / 2:.1f} {32} 0 0 0 {sw:.1f} 0z" fill="{c1 if i % 2 == 0 else c2}"/>' for i in range(n))
+    return (f'<svg class="awning" viewBox="0 0 {w} {h}" style="position:absolute;left:0;top:{y}px;width:{w}px;height:{h}px;filter:drop-shadow(0 10px 12px rgba(19,38,43,.18))">'
+            f'<rect width="{w}" height="14" fill="{INK}"/>{stripes}{sc}</svg>')
+
+
+def tag(text, color=TEAL, cls=''):
+    return f'<span class="ptag {cls}" style="--c:{color}">{text}</span>'
+
+
+def battery(pct, color, w=170, h=300, cls=''):
+    fill = h - 40
+    lvl = fill * pct / 100
+    return (f'<svg class="{cls}" viewBox="0 0 {w} {h + 30}" style="width:{w}px;height:{h + 30}px;overflow:visible">'
+            f'<rect x="{w / 2 - 28}" y="0" width="56" height="26" rx="8" fill="{INK}"/>'
+            f'<rect x="8" y="22" width="{w - 16}" height="{h}" rx="30" fill="#fff" stroke="{INK}" stroke-width="10"/>'
+            f'<rect class="lvl" x="26" y="{22 + 20 + fill - lvl:.0f}" width="{w - 52}" height="{lvl:.0f}" rx="16" fill="{color}" style="--h:{lvl:.0f}px"/>'
+            '</svg>')
+
+
+CSS = r"""
+@font-face{font-family:Marhey;src:url(fonts/Marhey-Bold.ttf);font-weight:700}
+@font-face{font-family:Marhey;src:url(fonts/Marhey-Regular.ttf);font-weight:400}
+@font-face{font-family:Plex;src:url(fonts/PlexArabic-Regular.ttf);font-weight:400}
+@font-face{font-family:Plex;src:url(fonts/PlexArabic-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Plex;src:url(fonts/PlexArabic-Bold.ttf);font-weight:700}
+:root{--teal:#0E5E6F;--ink:#13262B;--paper:#FBF6EE;--saf:#F2A93B;--pom:#D9483B;--grn:#3FA35B;--sky:#3BA7D9;--vio:#8E7CC3}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0b1d21;overflow:hidden;font-family:Plex,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+.slide{position:absolute;inset:0;background:var(--paper);direction:rtl;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .45s}
+.slide.on{opacity:1;pointer-events:auto}
+.slide::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
+.slide.dark{background:var(--teal);color:#fff}
+.chrome{position:absolute;top:34px;left:70px;right:70px;display:flex;justify-content:space-between;align-items:center;z-index:5;font:600 21px Plex;color:#8b7d63}
+.dark .chrome{color:#a9d3d8}
+.num{position:relative;background:var(--ink);color:#fff;font:700 26px Marhey;padding:6px 26px 8px 40px;border-radius:10px 26px 26px 10px}
+.num::after{content:"";position:absolute;left:12px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--paper)}
+.dark .num{background:var(--saf);color:var(--ink)}
+.ptag{position:relative;display:inline-block;background:var(--c);color:#fff;font:700 27px Marhey;padding:8px 30px 12px 46px;border-radius:10px 30px 30px 10px;white-space:nowrap}
+.ptag::after{content:"";position:absolute;left:14px;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 3px rgba(0,0,0,.12)}
+h1{font:700 104px/1.2 Marhey;color:var(--teal)}
+h2{font:700 68px/1.25 Marhey;color:var(--teal)}
+.dark h1,.dark h2{color:#fff}
+.lead{font:400 32px/1.65 Plex;color:#3d4b4e}
+.dark .lead{color:#d9eef0}
+.card{background:#fff;border-radius:30px;box-shadow:0 3px 0 rgba(19,38,43,.06),0 22px 50px rgba(19,38,43,.10);padding:30px 34px;position:relative}
+.card h3{font:700 36px/1.3 Marhey;margin-bottom:8px}
+.card p,.card li{font:400 26px/1.6 Plex;color:#33423f}
+.card b{font-weight:700;color:var(--ink)}
+.lbl{display:inline-block;font:700 21px Plex;color:#fff;background:var(--c,var(--teal));border-radius:999px;padding:4px 18px;margin-bottom:10px}
+.fd{display:inline-block;vertical-align:middle;filter:drop-shadow(0 6px 8px rgba(19,38,43,.18))}
+.fd svg{width:100%;height:100%;display:block;overflow:visible}
+.foot{position:absolute;bottom:26px;right:70px;left:70px;display:flex;justify-content:space-between;font:400 18px Plex;color:#a1927a;z-index:5}
+.dark .foot{color:#86b9bf}
+.a{opacity:0;transform:translateY(34px)}
+.slide.on .a{animation:up .75s cubic-bezier(.2,.8,.2,1) forwards}
+.slide.on .a.pop{animation:pop .7s cubic-bezier(.3,1.5,.4,1) forwards}
+.slide.on .a.sway{animation:sway .9s cubic-bezier(.3,1.4,.4,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.55) rotate(-6deg)}100%{opacity:1;transform:none}}
+@keyframes sway{0%{opacity:0;transform:translateY(-60px) rotate(-8deg)}70%{transform:rotate(3deg)}100%{opacity:1;transform:none}}
+.slide.on .awning{animation:drop .8s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes drop{0%{transform:translateY(-140px)}100%{transform:none}}
+.slide.on .lvl{animation:fill 1.6s .5s cubic-bezier(.3,.9,.3,1) both;transform-box:fill-box;transform-origin:bottom}
+@keyframes fill{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+.slide.on .bob{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+""" + ''.join(f'.d{i}{{animation-delay:{.12 + i * .16:.2f}s!important}}' for i in range(1, 16)) + r"""
+#notes{position:fixed;bottom:0;left:0;right:0;max-height:38vh;overflow:auto;background:rgba(8,22,25,.95);color:#eaf4f2;font:400 19px/1.75 Plex;direction:rtl;padding:16px 28px;display:none;z-index:9}
+#notes b{color:#F2A93B}
+#hud{position:fixed;bottom:10px;left:14px;color:#6f9aa0;font:12px monospace;z-index:10}
+"""
+
+
+def chrome(n, dark=False):
+    return (f'<div class="chrome"><span>TCHL418 · الصحة والسلامة والتغذية للأطفال · الخطة المحددة (التغذية الصحية)</span><span class="num">{n}</span></div>'
+            f'<div class="foot"><span>سوق الفريج: فطوري يصنع يومي</span><span>سجاد مهدي عبدالله الصياد</span></div>')
+
+
+S = []
+
+
+def slide(key, inner, dark=False, awn=False):
+    n = len(S) + 1
+    S.append(f'<section class="slide{" dark" if dark else ""}" data-key="{key}">{awning() if awn else ""}{chrome(n, dark).replace('<span>TCHL418', '<span style="visibility:hidden">TCHL418') if (awn or key in ('title','close')) else chrome(n, dark)}{inner}</section>')
+
+
+def head(kicker, title, color=TEAL, top=120, right=110, width=1700, size=None):
+    st = f'font-size:{size}px;' if size else ''
+    return (f'<div style="position:absolute;right:{right}px;top:{top}px;width:{width}px">'
+            f'<div class="a d1">{tag(kicker, color)}</div><h2 class="a d2" style="margin-top:14px;{st}">{title}</h2></div>')
+
+
+# ───────── 1 TITLE
+stall = (f'<svg viewBox="0 0 760 640" style="width:760px;height:640px;overflow:visible">'
+         f'<rect x="60" y="150" width="20" height="420" fill="#8a5a33"/><rect x="680" y="150" width="20" height="420" fill="#8a5a33"/>'
+         + ''.join(f'<rect x="{30 + i * 70}" y="90" width="70" height="90" fill="{POM if i % 2 == 0 else "#fff"}"/><path d="M{30 + i * 70} 179 a35 26 0 0 0 70 0z" fill="{POM if i % 2 == 0 else "#fff"}"/>' for i in range(10))
+         + f'<rect x="20" y="70" width="720" height="24" rx="8" fill="{INK}"/>'
+         f'<rect x="20" y="420" width="720" height="150" rx="16" fill="#c98c4f"/><rect x="20" y="420" width="720" height="30" rx="10" fill="#b3763c"/>'
+         + ''.join(f'<rect x="{50 + i * 18}" y="460" width="6" height="100" fill="#b3763c" opacity=".5"/>' for i in range(0, 38, 3))
+         + f'<rect x="230" y="215" width="300" height="70" rx="14" fill="{PAPER}" stroke="{INK}" stroke-width="5"/><text x="380" y="263" text-anchor="middle" font-family="Marhey" font-weight="700" font-size="38" fill="{TEAL}">سوق الفريج</text>'
+         '</svg>')
+S_items = ''.join(f'<div class="a pop d{4 + i}" style="position:absolute;left:{x}px;top:{y}px">{F(k, s)}</div>' for i, (k, x, y, s) in enumerate(
+    [('tannour', 120, 600, 130), ('bajilla', 260, 585, 140), ('laban', 410, 590, 120), ('dates', 530, 610, 110), ('cucumber', 640, 600, 120), ('water', 755, 585, 110), ('orange', 205, 420, 0), ]))
+slide('title',
+      awning()
+      + f'<div class="a d2" style="position:absolute;left:80px;top:250px">{stall}</div>'
+      + ''.join(f'<div class="a pop d{4 + i}" style="position:absolute;left:{x}px;top:{y}px">{F(k, s)}</div>' for i, (k, x, y, s) in enumerate(
+          [('tannour', 140, 600, 130), ('bajilla', 285, 590, 135), ('laban', 430, 595, 115), ('dates', 545, 612, 105), ('cucumber', 655, 600, 120)]))
+      + '<div style="position:absolute;right:110px;top:250px;width:980px">'
+        f'<div class="a d1">{tag("الخطة المحددة · جانب التغذية الصحية", SAF)}</div>'
+        '<h1 class="a d2" style="font-size:150px;line-height:1.15;margin-top:22px">سوق الفريج</h1>'
+        f'<h1 class="a d3" style="font-size:78px;color:{POM};margin-top:-6px">فطوري يصنع يومي</h1>'
+        '<p class="lead a d4" style="margin-top:24px">حصة لتلاميذ <b>الصف الثالث الابتدائي</b> يتعلمون فيها بناء فطور مدرسي متوازن عبر سوق صفي يحاكي سوق الحي البحريني، ثم ينقلون القاعدة إلى البيت بأسبوع متابعة مع الأسرة.</p>'
+        '<div class="a d5" style="margin-top:34px;display:flex;gap:16px;flex-wrap:wrap">'
+        '<span class="card" style="padding:12px 26px;font:600 24px Plex">سجاد مهدي عبدالله الصياد · 202102571</span>'
+        '<span class="card" style="padding:12px 26px;font:600 24px Plex">TCHL418 · المشروع 4 (ب + ج)</span></div></div>')
+
+# ───────── 2 WHY
+slide('why',
+      head('لماذا الفطور؟', 'بطارية الطفل تُشحن في الصباح', POM)
+      + f'<div style="position:absolute;left:110px;top:300px;display:flex;gap:70px;align-items:flex-end">'
+        f'<div class="a d3" style="text-align:center">{battery(10, POM, cls="")}<div style="font:700 40px Marhey;margin-top:10px">سلمان</div><div style="font:400 24px Plex;color:#6b6152">خرج دون فطور · 10%</div></div>'
+        f'<div class="a d4" style="text-align:center">{battery(100, GRN)}<div style="font:700 40px Marhey;margin-top:10px">نورة</div><div style="font:400 24px Plex;color:#6b6152">فطور متوازن · 100%</div></div></div>'
+      + '<div style="position:absolute;right:110px;top:330px;width:960px">'
+        '<div class="card a d5"><span class="lbl" style="--c:#D9483B">ما يُعرض</span><p>شخصيتان خياليتان في الحصة الثالثة: من منهما سينتبه ويشارك أكثر؟ يمثّل التلاميذ مستوى «البطارية» بأذرعهم.</p></div>'
+        '<div class="card a d6" style="margin-top:24px"><span class="lbl">ماذا تقول الأدلة؟</span><p>تربط المراجعات المنهجية تناول الفطور بانتباه أفضل وسلوك صفي أفضل لدى الأطفال، ولا سيما في مهام الصباح <span style="color:#8b7d63">(Adolphus et al., 2013; Hoyland et al., 2009)</span>.</p></div>'
+        '<div class="card a d7" style="margin-top:24px"><span class="lbl" style="--c:#3FA35B">قراري التربوي</span><p>الفطور مدخل عملي إلى التغذية الصحية: قرار يومي صغير يظهر أثره داخل الصف مباشرة.</p></div></div>')
+
+# ───────── 3 OVERVIEW
+segs = [(3, 'استهلال', '#6b8f96'), (2, 'مقدمة', '#9bb6bb'), (10, 'سفرة الفطور', SAF), (17, 'سوق الفريج', POM), (8, 'الصواني والتذوق', GRN), (5, 'لعبة + خروج', SKY)]
+bar = ''
+for i, (m, t, c) in enumerate(segs):
+    bar += (f'<div class="a d{5 + i}" style="flex:{m};background:{c};height:150px;border-radius:18px;margin-left:8px;color:#fff;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;min-width:0">'
+            f'<b style="font:700 {44 if m > 4 else 30}px Marhey">{m} د</b><span style="font:600 {23 if m > 4 else 17}px/1.2 Plex">{t}</span></div>')
+info = [('الفئة المستهدفة', 'الصف الثالث (8–9 سنوات)، نحو 24 تلميذًا في 6 مجموعات رباعية.', TEAL, 'kid'),
+        ('المدة', 'حصة واحدة 45 دقيقة + «أسبوع الفطور البطل» مع الأسرة.', SAF, 'clock'),
+        ('الجانب والفكرة', 'التغذية الصحية: فطور مدرسي متوازن عبر سوق صفي بنقود وبطاقات طلب.', POM, 'cart')]
+slide('overview',
+      head('الخطة في لمحة', 'حصة واحدة متدرجة… وأسبوع يكمّلها في البيت')
+      + '<div style="position:absolute;right:110px;left:110px;top:330px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px">'
+      + ''.join(f'<div class="card a d{3 + i}"><span class="lbl" style="--c:{c}">{t}</span><p style="font-size:28px">{d}</p></div>' for i, (t, d, c, _) in enumerate(info)) + '</div>'
+      + f'<div style="position:absolute;right:110px;left:110px;top:640px"><div class="a d4" style="font:700 30px Marhey;margin-bottom:14px;color:{TEAL}">مسار الحصة (45 دقيقة)</div>'
+        f'<div style="display:flex;direction:rtl">{bar}<div class="a d11" style="flex:9;background:repeating-linear-gradient(-45deg,{VIO},{VIO} 14px,#9f8fd0 14px,#9f8fd0 28px);height:150px;border-radius:18px;color:#fff;padding:14px 18px;display:flex;flex-direction:column;justify-content:space-between"><b style="font:700 40px Marhey">+ أسبوع</b><span style="font:600 22px Plex">متابعة أسرية</span></div></div></div>')
+
+# ───────── 4 MODEL
+parts = [('طاقة', 'الحبوب', 'تعطيني قوة للعب والتعلم', ['tannour', 'brown_bread', 'oats']),
+         ('بناء', 'البروتين والألبان', 'تبني عضلاتي وعظامي', ['egg', 'laban', 'bajilla']),
+         ('وقاية', 'الخضار والفواكه', 'تحميني وتقوّي مناعتي', ['cucumber', 'dates', 'orange']),
+         ('ماء', 'أفضل مشروب', 'يروي جسمي وينشّط تركيزي', ['water'])]
+cols = ''
+for i, (p, g, job, foods) in enumerate(parts):
+    c = PART[p]
+    cols += (f'<div class="card a d{3 + i}" style="padding:0;overflow:hidden;text-align:center">'
+             f'<div style="background:{c};color:#fff;padding:18px 10px 16px"><div style="font:700 62px Marhey;line-height:1.1">{p}</div><div style="font:600 24px Plex;opacity:.95">{g}</div></div>'
+             f'<div style="padding:22px 14px 26px"><div style="display:flex;justify-content:center;gap:4px;height:130px;align-items:center">{"".join(F(k, 118 if len(foods) > 1 else 140) for k in foods)}</div>'
+             f'<p style="font:600 27px/1.45 Plex;margin-top:14px;color:{INK}">{job}</p></div></div>')
+slide('model',
+      head('أساس الخطة', 'نموذج الفطور المتوازن: أربعة أجزاء لكل منها وظيفة')
+      + f'<div style="position:absolute;right:110px;left:110px;top:315px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px">{cols}</div>'
+      + f'<div class="a d8" style="position:absolute;right:110px;left:110px;top:800px;display:flex;gap:26px">'
+        f'<div class="card" style="flex:1.25;display:flex;align-items:center;gap:20px;padding:22px 30px"><span style="font:700 34px Marhey;color:{TEAL};white-space:nowrap">القاعدة:</span><p style="font-size:27px">الفطور المتوازن يجمع الأجزاء الأربعة. نموذج مبسّط مقتبس من مجموعات MyPlate <span dir="ltr" style="color:#8b7d63;font-size:22px">(U.S. Department of Agriculture, n.d.)</span></p></div>'
+        f'<div class="card" style="flex:1;display:flex;align-items:center;gap:14px;padding:18px 26px;border:4px dashed {VIO}">{F("soda", 76)}{F("donut", 76)}<p style="font-size:25px"><b style="color:{VIO}">«أحيانًا»</b> لا «سيئة»: نستمتع بها قليلًا، لا كل صباح.</p></div></div>')
+
+# ───────── 5 OBJECTIVES
+objs = [('الهدف 1', 'فهم', 'يصنف 8 بطاقات أطعمة فطور إلى الأجزاء الأربعة أو «أحيانًا».', 'معيار: 7 من 8 صحيحة', SAF),
+        ('الهدف 2', 'تقويم', 'يختار مع مجموعته فطورًا يحقق شروط بطاقة الطلب ويبرره بسببين.', 'معيار: الشروط كاملة + سببان صحيحان', POM),
+        ('الهدف 3', 'تطبيق · رياضيات', 'يحسب ثمن مشتريات مجموعته بالفلس دون تجاوز الميزانية.', 'معيار: جمع صحيح ≤ الميزانية', TEAL),
+        ('الهدف 4', 'وجداني', 'يتذوّق صنفًا صحيًا جديدًا بإرادته ويعبّر عن رأيه في «جربتها».', 'معيار: صنف واحد على الأقل دون إجبار', GRN),
+        ('سلوكي 1', 'متابعة أسرية', 'فطور يجمع 3 أجزاء على الأقل في 3 أيام دراسية من 5.', 'أداة: تقويم «أسبوع الفطور البطل»', VIO),
+        ('سلوكي 2', 'متابعة أسرية', 'يختار الماء أو الحليب بدل المشروبات السكرية في الفطور.', 'أداة: التقويم + بطاقة الأسرة', SKY)]
+slide('objectives',
+      head('ماذا سيتعلم الطفل؟', 'أربعة أهداف تعليمية وهدفان سلوكيان… ولكل هدف معيار')
+      + '<div style="position:absolute;right:110px;left:110px;top:315px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px">'
+      + ''.join(f'<div class="card a d{3 + i}" style="padding:26px 30px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:700 38px Marhey;color:{c}">{t}</span><span class="lbl" style="--c:{c};margin:0">{b}</span></div>'
+                f'<p style="font:600 27px/1.5 Plex;color:{INK};margin:12px 0 14px;min-height:122px">{d}</p><div style="border-top:2px dashed #e3d8c4;padding-top:12px;font:400 23px Plex;color:#6b6152">{m}</div></div>' for i, (t, b, d, m, c) in enumerate(objs))
+      + '</div>')
+
+
+def steps_block(items, top, right=110, width=980, d0=3):
+    out = f'<div style="position:absolute;right:{right}px;top:{top}px;width:{width}px">'
+    for i, (lab, c, txt) in enumerate(items):
+        out += f'<div class="card a d{d0 + i}" style="margin-bottom:20px;padding:22px 30px"><span class="lbl" style="--c:{c}">{lab}</span><p>{txt}</p></div>'
+    return out + '</div>'
+
+
+# ───────── 6 OPENING + INTRO
+rules = [('🚶', 'نمشي ولا نركض'), ('🛒', 'المشتري وحده يتحرك'), ('🤫', 'صوت السوق هادئ'), ('🃏', 'نلمس بطاقات مجموعتنا فقط')]
+slide('opening',
+      head('الاستهلال 3 د · المقدمة 2 د', 'نبدأ بسؤال عن الطاقة… لا عن بيوت الأطفال', TEAL)
+      + f'<div class="card a d3" style="position:absolute;left:110px;top:320px;width:640px;text-align:center;padding:30px">'
+        f'<div style="display:flex;justify-content:center;gap:60px;align-items:flex-end">{battery(10, POM, 120, 210)}{battery(100, GRN, 120, 210)}</div>'
+        f'<div style="font:700 34px Marhey;margin-top:14px">«بطارية جسمي»</div><p>ذراعان للأعلى = ممتلئة، ونزول = فارغة</p></div>'
+        f'<div class="card a d6" style="position:absolute;left:110px;top:760px;width:640px;padding:22px 28px"><span class="lbl" style="--c:{SAF}">قوانين السوق (يعرضها «مراقب السوق»)</span>'
+        f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font:600 24px Plex">{"".join(f"<span>{e} {t}</span>" for e, t in rules)}</div></div>'
+      + steps_block([('ما يحدث', POM, 'أعرض بطارية هاتف ممتلئة وأخرى فارغة، ثم قصة <b>سلمان</b> (بلا فطور) و<b>نورة</b> (فطور متوازن)، ويمثّل التلاميذ مستوى بطارية كل منهما الساعة العاشرة.'),
+                     ('دور المعلم', TEAL, 'يسأل: «من سيلعب ويتعلم بنشاط أكثر؟ لماذا؟»، ثم يعرض الأهداف بأيقونات، ويكلّف «المؤقت» بعرض الوقت وإشارة الانتقال (جرس السوق).'),
+                     ('لماذا هكذا؟', GRN, 'الاستهلال يثير الحاجة دون أن يسأل أي طفل عمّا أكله في بيته؛ فالقصة عن شخصيات خيالية حفاظًا على الخصوصية والسلامة النفسية.')], 320, width=960))
+
+# ───────── 7 ACTIVITY 1
+zones = [(PART['طاقة'], 'طاقة', ['tannour', 'oats']), (PART['بناء'], 'بناء', ['egg', 'bajilla']), (PART['وقاية'], 'وقاية', ['dates', 'tomato']), (PART['ماء'], 'ماء', ['water'])]
+sofra = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#e9d9bd;border-radius:30px;padding:16px;transform:perspective(1400px) rotateX(18deg);box-shadow:0 30px 40px rgba(19,38,43,.18)">'
+for c, t, fs in zones:
+    sofra += f'<div style="background:{c};border-radius:22px;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><div style="display:flex">{"".join(F(k, 112) for k in fs)}</div><b style="font:700 34px Marhey;color:#fff">{t}</b></div>'
+sofra += '</div>'
+slide('act1',
+      head('النشاط 1 · 10 دقائق · الهدف 1', '«سفرة الفطور»: نصنّف ونبرر', SAF)
+      + f'<div class="a pop d3" style="position:absolute;left:110px;top:330px;width:660px">{sofra}'
+        f'<div class="card" style="margin:30px auto 0;width:520px;display:flex;align-items:center;gap:16px;padding:14px 22px;border:4px dashed {VIO}">{F("chips", 70)}{F("candy", 70)}<b style="font:700 28px Marhey;color:{VIO}">سلة «أحيانًا»</b></div></div>'
+      + steps_block([('ما يحدث', SAF, 'سفرة أرضية بأربع مناطق ملوّنة وسلة «أحيانًا»، و24 بطاقة أطعمة فطور مألوفة في البحرين (خبز التنور، الباجلا، النخي، التمر، اللبن…).'),
+                     ('دور المعلم', TEAL, 'ينمذج بصوت عالٍ: «ماذا يعطيني خبز التنور؟ طاقة… إذن مكانه هنا»، ويطرح سؤالًا موجّهًا لمن يتعثر، ولا يصف أي طعام بأنه «سيئ».'),
+                     ('دور التلميذ', POM, 'فكر–زاوج–شارك: يفكر وحده، ثم يناقش زميله، ثم يضعان بطاقتيهما ويقولان: «أضع … في … لأنه …».'),
+                     ('التحقق', GRN, 'ثلاث صور يجيب عنها كل تلميذ على لوحه. إذا أخطأ ربع الصف في جزء، يُعاد شرحه فورًا بمثال جديد.')], 300, width=990))
+
+# ───────── 8 ACTIVITY 2 – market
+stalls = [('المخبز', SAF, ['tannour', 'croissant']), ('البروتين والألبان', POM, ['egg', 'labneh']), ('الخضار والفواكه', GRN, ['cucumber', 'banana']), ('المشروبات', SKY, ['water', 'milk']), ('«أحيانًا»', VIO, ['soda', 'donut'])]
+st = ''
+for i, (t, c, fs) in enumerate(stalls):
+    aw = ''.join(f'<rect x="{k * 30}" y="0" width="30" height="44" fill="{c if k % 2 == 0 else "#fff"}"/><path d="M{k * 30} 43 a15 13 0 0 0 30 0z" fill="{c if k % 2 == 0 else "#fff"}"/>' for k in range(10))
+    st += (f'<div class="a sway d{3 + i}" style="width:300px;text-align:center"><svg viewBox="0 0 300 60" style="width:300px;height:60px;display:block">{aw}</svg>'
+           f'<div style="background:#fff;border-radius:0 0 20px 20px;box-shadow:0 18px 30px rgba(19,38,43,.12);padding:6px 8px 12px;margin-top:-4px"><div style="display:flex;justify-content:center;height:112px;align-items:center">{"".join(F(k, 104) for k in fs)}</div>'
+           f'<b style="font:700 28px Marhey;color:{c}">{t}</b></div></div>')
+orders = [('فطور يوم الرياضة', 'صنفان من الطاقة'), ('صديقي عنده حساسية من البيض', 'بلا بيض'), ('ميزانية صغيرة', '400 فلس فقط')]
+roles = [('المشتري', 'الوحيد الذي يتحرك'), ('أمين الصندوق', 'يجمع الأسعار'), ('مدقق الطاقة', 'يطابق «ميزان الفطور»'), ('المتحدث', 'يبرر بسببين')]
+slide('act2',
+      head('النشاط 2 · 17 دقيقة · الهدفان 2 و3', '«سوق الفريج»: نخطط ونشتري ونقرر', POM, top=110)
+      + f'<div style="position:absolute;right:110px;left:110px;top:290px;display:flex;justify-content:space-between">{st}</div>'
+      + '<div style="position:absolute;right:110px;top:560px;width:560px">'
+        f'<div class="a d8" style="font:700 30px Marhey;color:{TEAL};margin-bottom:12px">بطاقات طلب بشروط مختلفة (6 بطاقات)</div>'
+      + ''.join(f'<div class="card a d{9 + i}" style="padding:14px 22px;margin-bottom:12px;transform:rotate({(-1) ** i * 1.2}deg);border-right:0"><b style="font:700 25px Plex">📋 {a}</b><span style="font:400 22px Plex;color:#6b6152"> · {b}</span></div>' for i, (a, b) in enumerate(orders))
+      + '</div>'
+      + '<div style="position:absolute;right:710px;top:560px;width:520px">'
+        f'<div class="a d9" style="font:700 30px Marhey;color:{TEAL};margin-bottom:12px">أدوار المجموعة (دور التلميذ)</div>'
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'
+      + ''.join(f'<div class="card a d{10 + i}" style="padding:14px 18px"><b style="font:700 26px Marhey;color:{POM}">{a}</b><div style="font:400 21px Plex">{b}</div></div>' for i, (a, b) in enumerate(roles))
+      + '</div></div>'
+      + '<div style="position:absolute;left:110px;top:560px;width:540px">'
+        f'<div class="a d10" style="font:700 30px Marhey;color:{TEAL};margin-bottom:12px">الخطوات ودور المعلم</div>'
+      + ''.join(f'<div class="a d{11 + i}" style="display:flex;gap:14px;align-items:center;margin-bottom:12px"><span style="flex:none;width:86px;height:62px;border-radius:16px;background:{c};color:#fff;font:700 24px Marhey;display:flex;align-items:center;justify-content:center">{m}</span><span style="font:400 23px/1.4 Plex">{t}</span></div>'
+                for i, (m, c, t) in enumerate([('5 د', TEAL, '<b>تخطيط:</b> قائمة التسوق وجمع الأسعار قبل الشراء'), ('6 د', SAF, '<b>شراء:</b> مجموعتان في كل دورة بإشارة المؤقت'), ('6 د', GRN, '<b>تدقيق:</b> الأجزاء + الميزانية + الشرط الخاص')]))
+      + '<p style="font:400 21px/1.5 Plex;color:#5b5446" class="a d14">المعلم ينمذج شراءً واحدًا، ويتجول بأسئلة: «أي جزء ينقص صينيتكم؟»، ويقدّم تغذية راجعة محددة.</p></div>')
+
+# ───────── 9 ACTIVITY 3 + CLOSING
+cups = ''.join(f'<div style="text-align:center">{F(k, 120)}<div style="font:600 21px Plex">{t}</div></div>' for k, t in [('cucumber', 'أصابع خيار'), ('dates', 'تمر منزوع النوى'), ('brown_bread', 'خبز أسمر بلبنة')])
+faces = ''.join(f'<span style="display:inline-flex;flex-direction:column;align-items:center;font:600 20px Plex;margin:0 10px"><span style="font-size:54px">{e}</span>{t}</span>' for e, t in [('😐', 'لم أجرب'), ('🙂', 'جربت'), ('😋', 'أحببت')])
+slide('act3',
+      head('النشاط 3 · 8 د  +  الختام · 5 د', 'نعرض، نتذوق بأمان، ثم ننقل القاعدة إلى البيت', GRN)
+      + '<div style="position:absolute;right:110px;top:320px;width:830px">'
+        f'<div class="card a d3"><span class="lbl" style="--c:{GRN}">جولة الصواني · نجمة وأمنية</span><p>يعرض متحدث كل مجموعة صينيتها في 30 ثانية (الأجزاء، التكلفة، السببان)، وتمنحه مجموعة أخرى <b>«نجمة»</b> لما أعجبها و<b>«أمنية»</b> لاقتراح تحسين.</p></div>'
+        f'<div class="card a d4" style="margin-top:22px"><span class="lbl" style="--c:{SAF}">لقمة التذوق (اختيارية)</span><div style="display:flex;justify-content:space-around;margin:6px 0 4px">{cups}</div>'
+        f'<p>أكواب فردية مغطاة تُوزّع والتلاميذ جالسون، وفق قائمة الحساسية، ثم يلوّن كل طفل مقياس «جربتها»: {faces}</p></div></div>'
+      + '<div style="position:absolute;left:110px;top:320px;width:780px">'
+        f'<div class="card a d6" style="padding:20px"><span class="lbl" style="--c:{SKY}">لعبة «سوق الفطور» الرقمية · جولتان</span>'
+        f'<img src="img/game_market.png" style="width:100%;border-radius:18px;margin-top:6px;display:block;aspect-ratio:16/9;object-fit:cover;object-position:top" onerror="this.style.display=\'none\'"></div>'
+        f'<div class="card a d7" style="margin-top:22px"><span class="lbl" style="--c:{POM}">بطاقة الخروج «صينيتي للغد» · تقويم فردي</span><p>يختار كل تلميذ فطوره المتوازن لغد، ويتسلم تقويم «أسبوع الفطور البطل» ورسالة الأسرة.</p></div></div>')
+
+# ───────── 10 AIDS
+aids = [('1', 'ملصق الفطور المتوازن'), ('2', '24 بطاقة أطعمة'), ('3', 'لافتات البسطات والأسعار والنقود'), ('4', 'بطاقات الطلب الست'), ('5', 'قائمة التسوق و«ميزان الفطور»'), ('6', 'مقياس «جربتها»'),
+        ('7', 'بطاقة الخروج'), ('8', 'رسالة الأسرة والتقويم'), ('9', 'أدوات التقييم'), ('10', 'نموذج الحساسية'), ('11', 'مخطط الصف والطوارئ'), ('12', 'اللعبة الرقمية')]
+slide('aids',
+      head('الوسائل التعليمية والمرفقات', 'لكل نشاط وسيلة جاهزة للطباعة أو للشاشة')
+      + '<div style="position:absolute;right:110px;top:310px;width:1240px;display:grid;grid-template-columns:repeat(6,1fr);gap:18px">'
+      + ''.join(f'<div class="a pop d{2 + i}" style="text-align:center"><div style="background:#fff;border-radius:14px;box-shadow:0 12px 26px rgba(19,38,43,.14);overflow:hidden;aspect-ratio:210/297"><img src="img/appx_{n}.png" style="width:100%;height:100%;object-fit:cover;object-position:top" onerror="this.style.display=\'none\'"></div>'
+                f'<div style="font:600 19px/1.3 Plex;margin-top:8px">{n}. {t}</div></div>' for i, (n, t) in enumerate(aids))
+      + '</div>'
+      + f'<div class="card a d14" style="position:absolute;left:110px;top:330px;width:400px;text-align:center"><img src="img/qr_game.png" style="width:300px;height:300px"><div style="font:700 30px Marhey;color:{TEAL};margin-top:8px">جرّب اللعبة الآن</div>'
+        '<p style="font-size:20px;direction:ltr">sjj2d.github.io/claude-tools-setup/breakfast-market</p></div>')
+
+# ───────── 11 SAFETY – classroom map
+mp = '<rect x="10" y="10" width="760" height="560" rx="26" fill="#fff" stroke="#13262B" stroke-width="6"/>'
+for i, (x, y, w, h, c, t) in enumerate([(40, 40, 220, 64, SAF, 'المخبز'), (290, 40, 220, 64, POM, 'البروتين والألبان'), (540, 40, 200, 64, GRN, 'الخضار والفواكه'),
+                                        (40, 160, 64, 230, SKY, 'المشروبات'), (676, 160, 64, 230, VIO, 'أحيانًا')]):
+    rot = f' transform="rotate(-90 {x + w / 2} {y + h / 2})"' if h > w else ''
+    mp += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{c}"/><text x="{x + w / 2}" y="{y + h / 2 + 8}" text-anchor="middle" font-family="Plex" font-weight="700" font-size="22" fill="#fff"{rot}>{t}</text>'
+for gx in (230, 420):
+    for gy in (200, 330):
+        mp += f'<rect x="{gx}" y="{gy}" width="130" height="80" rx="12" fill="#e9d9bd"/>' + ''.join(f'<circle cx="{gx + dx}" cy="{gy + dy}" r="13" fill="#fff" stroke="#c9a46a" stroke-width="3"/>' for dx, dy in [(-14, 20), (-14, 60), (144, 20), (144, 60)])
+mp += (f'<path d="M150 130 H630 M150 130 V470 M630 130 V470 M150 470 H630" stroke="{GRN}" stroke-width="5" stroke-dasharray="14 10" fill="none"/>'
+       f'<text x="390" y="160" text-anchor="middle" font-family="Plex" font-weight="700" font-size="19" fill="{GRN}">ممر 1.5 م</text>'
+       f'<rect x="520" y="480" width="110" height="70" rx="12" fill="#fff" stroke="{POM}" stroke-width="5"/><path d="M563 500 h24 v12 h12 v14 h-12 v12 h-24 v-12 h-12 v-14 h12z" fill="{POM}"/>'
+       f'<rect x="40" y="480" width="170" height="70" rx="12" fill="#cfeaf6"/><text x="125" y="522" text-anchor="middle" font-family="Plex" font-weight="700" font-size="20" fill="#1d5f93">غسل اليدين</text>'
+       f'<rect x="752" y="420" width="18" height="130" fill="{GRN}"/><path d="M640 515 H740" stroke="{GRN}" stroke-width="7" marker-end="url(#ar)"/><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="{GRN}"/></marker></defs>'
+       f'<text x="690" y="490" text-anchor="middle" font-family="Plex" font-weight="700" font-size="18" fill="{GRN}">الإخلاء</text>'
+       f'<circle cx="390" cy="300" r="22" fill="{TEAL}"/><text x="390" y="307" text-anchor="middle" font-family="Plex" font-weight="700" font-size="18" fill="#fff">م</text>')
+chips = [('قبل الحصة', 'نموذج حساسية وموافقة قبل أسبوع، وقائمة سرية، وتنسيق مع الممرضة، وبلا مكسرات أو بيض.'),
+         ('سلامة الغذاء', 'غسل اليدين عند الدخول، وأكواب فردية مغطاة تُحفظ باردة، وتحضير بقفازين.'),
+         ('الاختناق', 'تمر منزوع النوى مقطّع، وخيار طولي، وأكل في وضع الجلوس دون كلام أثناء المضغ.'),
+         ('الحركة', 'البسطات على الجوانب، وممر 1.5 م، والمشتري وحده يتحرك بإشارة المؤقت.'),
+         ('الطوارئ', 'إسعافات ظاهرة، وأرقام معلّقة، ومكان معروف للأدوية، ومسار إخلاء خالٍ.'),
+         ('السلامة النفسية', 'لا إجبار على التذوق، ولا تعليق على الوزن، ولا مقارنة بين بيوت الأطفال.')]
+slide('safety',
+      head('السلامة وتصميم البيئة', 'السلامة تُصمَّم قبل النشاط… لا تُضاف بعده', GRN)
+      + f'<div class="a pop d3" style="position:absolute;left:100px;top:310px"><svg viewBox="0 0 780 580" style="width:780px;height:580px">{mp}</svg></div>'
+      + '<div style="position:absolute;right:110px;top:310px;width:930px;display:grid;grid-template-columns:1fr 1fr;gap:18px">'
+      + ''.join(f'<div class="card a d{4 + i}" style="padding:18px 24px"><span class="lbl" style="--c:{[SAF, POM, SKY, TEAL, GRN, VIO][i]}">{t}</span><p style="font-size:23px;line-height:1.5">{d}</p></div>' for i, (t, d) in enumerate(chips))
+      + '</div>')
+
+# ───────── 12 SUPPORT + FAMILY
+sup = [('حساسية غذائية', 'بديل آمن في كوب مميز، وخطة الطوارئ الفردية مع الممرضة.'), ('السكري (النوع الأول)', 'تنسيق مسبق مع الممرضة والأسرة بشأن التذوق ومواعيد الأكل.'),
+       ('جوع متكرر', 'رصد هادئ، وإحالة سرية للأخصائي الاجتماعي، وتواصل محترم مع الأسرة.'), ('انتقائي الأكل', 'تذوق صغير متدرج، وقدوة الأقران، ولا حلوى مكافأة.'),
+       ('صعوبات الحساب', 'بطاقة أسعار مصورة، وخط أعداد، وتقسيم الجمع خطوتين.')]
+path = ['رصد', 'دعم في الصف', 'إحالة سرية', 'تواصل مع الأسرة', 'متابعة']
+cal = '<div style="display:grid;grid-template-columns:110px repeat(4,1fr);gap:6px;font:600 19px Plex;text-align:center">' + '<span></span>' + ''.join(f'<span style="color:{PART[p]}">{p}</span>' for p in ['طاقة', 'بناء', 'وقاية', 'ماء'])
+for di, dname in enumerate(['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس']):
+    cal += f'<span style="text-align:right">{dname}</span>' + ''.join(f'<span style="height:38px;border-radius:10px;border:3px solid {PART[p]};background:{PART[p] if (di * 4 + k) % 5 not in (3,) and di < 3 else "#fff"}"></span>' for k, p in enumerate(['طاقة', 'بناء', 'وقاية', 'ماء']))
+cal += '</div>'
+slide('support',
+      head('دعم المتأثرين · الأسرة والمجتمع', 'لا أحد يُترك خلف الصينية', VIO)
+      + '<div style="position:absolute;right:110px;top:300px;width:1000px;display:grid;grid-template-columns:1fr 1fr;gap:16px">'
+      + ''.join(f'<div class="card a d{3 + i}" style="padding:16px 24px{";grid-column:span 2" if i == 4 else ""}"><b style="font:700 28px Marhey;color:{VIO}">{t}</b><p style="font-size:23px">{d}</p></div>' for i, (t, d) in enumerate(sup))
+      + '</div>'
+      + '<div class="a d9" style="position:absolute;right:110px;top:890px;width:1000px;display:flex;align-items:center;gap:8px">'
+      + ''.join(f'<span style="background:{TEAL if i % 2 == 0 else SAF};color:#fff;font:700 22px Plex;padding:10px 16px;border-radius:12px;white-space:nowrap">{p}</span>' + ('<span style="font:700 28px Plex;color:#8b7d63">←</span>' if i < 4 else '') for i, p in enumerate(path))
+      + '</div>'
+      + f'<div class="card a d8" style="position:absolute;left:110px;top:300px;width:640px"><span class="lbl" style="--c:{TEAL}">الأسرة: «أسبوع الفطور البطل»</span>{cal}'
+        '<p style="font-size:22px;margin-top:12px">يلوّن الطفل أجزاء فطوره يوميًا وتوقّع الأسرة؛ مع رسالة فيها أفكار محلية قليلة التكلفة. لا ترتيب ولا مقارنة.</p></div>'
+      + f'<div class="card a d10" style="position:absolute;left:110px;top:820px;width:640px;padding:18px 26px"><span class="lbl" style="--c:{SAF}">المجتمع المدرسي</span><p style="font-size:22px">الممرضة (الحساسية) · الأخصائي (المتابعة) · مشرف المقصف (ركن «الفطور البطل»)</p></div>')
+
+# ───────── 13 ASSESS + RESULTS
+tools = [('قائمة رصد + ألواح', 'الهدف 1'), ('قائمة التسوق', 'الهدف 3'), ('ميزان الفطور + سلّم الصينية', 'الهدف 2'), ('مقياس «جربتها»', 'الهدف 4'), ('بطاقة الخروج', 'دليل فردي'), ('تقويم الأسبوع + بطاقة الأسرة', 'السلوكيان')]
+nums = [('80%', 'يصنفون 7 من 8 بطاقات صحيحًا', SAF), ('6/6', 'مجموعات تحقق صواني متوازنة ضمن الميزانية', POM), ('75%', 'يختارون فطورًا متوازنًا في بطاقة الخروج', GRN), ('70%', 'يحققون الهدف السلوكي في البيت', VIO)]
+slide('assess',
+      head('التقييم والمتابعة والنتائج المتوقعة', 'لكل هدف أداة… ولكل أداة قرار')
+      + '<div style="position:absolute;right:110px;left:110px;top:310px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px">'
+      + ''.join(f'<div class="card a d{3 + i}" style="padding:16px 24px;display:flex;justify-content:space-between;align-items:center"><b style="font:700 25px Plex">{t}</b><span class="lbl" style="margin:0;--c:{TEAL}">{h}</span></div>' for i, (t, h) in enumerate(tools))
+      + '</div>'
+      + '<div style="position:absolute;right:110px;left:110px;top:560px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px">'
+      + ''.join(f'<div class="card a pop d{9 + i}" style="text-align:center;padding:30px 20px"><div style="font:700 104px/1 Marhey;color:{c}">{n}</div><p style="font:600 25px/1.4 Plex;margin-top:12px">{t}</p></div>' for i, (n, t, c) in enumerate(nums))
+      + '</div><p class="a d13" style="position:absolute;right:110px;left:110px;top:900px;font:400 21px Plex;color:#8b7d63">النسب نتائج متوقعة (مؤشرات أداء) تقاس بالأدوات أعلاه، وليست نتائج تطبيق فعلي.</p>')
+
+# ───────── 14 REFLECTION 1
+rl = [('القدوة', 'يأكل ويشرب أمامهم ما يدعوهم إليه'), ('مصمّم البيئة', 'ترتيب الصف يصنع السلوك قبل الكلام'), ('حارس السلامة', 'الجسدية والنفسية معًا'), ('شريك الأسرة', 'الفطور يحدث في البيت'), ('المدافع', 'عن مقصف يجعل الصحي سهلًا')]
+ring = ''
+for i, (t, d) in enumerate(rl):
+    a = math.radians(-90 + i * 72); x, y = 360 + 270 * math.cos(a), 330 + 270 * math.sin(a)
+    c = [SAF, TEAL, GRN, VIO, POM][i]
+    ring += f'<div class="a pop d{3 + i}" style="position:absolute;left:{x - 95:.0f}px;top:{y - 95:.0f}px;width:190px;height:190px;border-radius:50%;background:#fff;border:8px solid {c};display:flex;align-items:center;justify-content:center;text-align:center;font:700 29px/1.2 Marhey;color:{c};box-shadow:0 14px 30px rgba(0,0,0,.18)">{t}</div>'
+slide('reflect1',
+      f'<div style="position:absolute;left:120px;top:250px;width:720px;height:660px">{ring}<div class="a d2" style="position:absolute;left:250px;top:220px;width:220px;height:220px;border-radius:50%;background:{SAF};display:flex;align-items:center;justify-content:center;gap:0">{F("egg", 90)}{F("orange", 90)}</div></div>'
+      + '<div style="position:absolute;right:110px;top:170px;width:880px">'
+        f'<div class="a d1">{tag("تأملي المهني (1)", SAF)}</div><h2 class="a d2" style="margin:14px 0 26px;color:#fff">المعلم أكبر من ناقل معلومة</h2>'
+      + ''.join(f'<p class="a d{4 + i}" style="font:400 30px/1.55 Plex;color:#e6f3f2;margin-bottom:14px"><b style="font:700 34px Marhey;color:{[SAF, "#7fd3e0", "#8fdc9f", "#c9b9f2", "#f59b8f"][i]}">{t}:</b> {d}</p>' for i, (t, d) in enumerate(rl))
+      + '<p class="a d10" style="font:400 26px/1.6 Plex;color:#bfe0e2;margin-top:20px">أدركت أن هذه الأدوار مترابطة؛ إذا غاب أحدها ضعف أثر الآخر.</p></div>', dark=True)
+
+# ───────── 15 REFLECTION 2
+gb = [('ما الذي تحدّاني؟', 'أن أتحدث عن الفطور دون أن أُحرج طفلًا لا يجد فطورًا في بيته؛ فبنيت الاستهلال على شخصيات خيالية، وجعلت الميزانية الصغيرة جزءًا طبيعيًا من بطاقات الطلب.', POM),
+      ('ماذا تعلّمت؟', 'الطفل يتعلم من قرار يتخذه بنفسه أكثر مما يتعلم من تحذير يسمعه، والسلامة تُصمَّم قبل النشاط لا بعده.', GRN),
+      ('ماذا سأفعل في الميدان؟', 'أبدأ كل عام بنموذج الحساسية، وأجعل سؤال «ماذا أعطاك فطورك اليوم؟» روتينًا صباحيًا هادئًا، وأشرك الأسرة من الأسبوع الأول.', SKY)]
+slide('reflect2',
+      head('تأملي المهني (2)', 'من التصميم إلى الميدان', SAF)
+      + '<div style="position:absolute;right:110px;left:110px;top:340px;display:grid;grid-template-columns:repeat(3,1fr);gap:34px">'
+      + ''.join(f'<div class="card a d{3 + i * 2}" style="padding-top:96px;min-height:440px"><div style="position:absolute;top:-46px;right:36px;width:116px;height:116px;border-radius:50%;background:{c};color:#fff;font:700 60px Marhey;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.2)">{i + 1}</div>'
+                f'<h3 style="color:{c};font-size:44px">{t}</h3><p style="font-size:31px;line-height:1.7;margin-top:10px">{d}</p></div>' for i, (t, d, c) in enumerate(gb))
+      + '</div>')
+
+# ───────── 16 CLOSE
+refs = ['Adolphus, K., Lawton, C. L., & Dye, L. (2013). <i>Frontiers in Human Neuroscience, 7</i>, Article 425.', 'Birch, L. L. (1999). <i>Annual Review of Nutrition, 19</i>, 41–62.',
+        'Centers for Disease Control and Prevention. (n.d.). <i>About handwashing</i>.', 'Cooke, L. (2007). <i>J. Human Nutrition and Dietetics, 20</i>(4), 294–301.',
+        'Dudley, D. A., et al. (2015). <i>IJBNPA, 12</i>, Article 28.', 'Hoyland, A., Dye, L., & Lawton, C. L. (2009). <i>Nutrition Research Reviews, 22</i>(2), 220–243.',
+        'Lumsden, A. J., & Cooper, J. G. (2017). <i>Archives of Disease in Childhood, 102</i>(5), 473–474.', 'Marotz, L. R. (2020). <i>Health, safety, and nutrition for the young child</i> (10th ed.).',
+        'U.S. Department of Agriculture. (n.d.). <i>MyPlate</i>.', 'World Health Organization. (2015). <i>Guideline: Sugars intake for adults and children</i>.']
+slide('close',
+      awning(c1=SAF)
+      + ''.join(f'<div class="a pop d{2 + i} bob" style="position:absolute;left:{x}px;top:{y}px;animation-delay:{i * .3}s">{F(k, s)}</div>' for i, (k, x, y, s) in enumerate(
+          [('tannour', 260, 200, 150), ('egg', 520, 170, 130), ('dates', 1300, 180, 130), ('water', 1560, 200, 140), ('laban', 900, 160, 130)]))
+      + '<h1 class="a d3" style="position:absolute;width:100%;text-align:center;top:390px;font-size:112px;color:#fff">فطورك اليوم… طاقتك في الحصة</h1>'
+        '<p class="a d4 lead" style="position:absolute;width:100%;text-align:center;top:560px;font-size:36px">شكرًا لحسن استماعكم · أسعد بأسئلتكم</p>'
+        '<div class="a d5" dir="ltr" style="position:absolute;left:110px;right:110px;top:680px;columns:2;column-gap:60px;font:400 18px/1.55 Plex;color:#bfe0e2;text-align:left">'
+      + ''.join(f'<p style="margin:0 0 6px;padding-left:24px;text-indent:-24px">{r}</p>' for r in refs) + '</div>', dark=True)
+
+JS = r"""
+const slides=[...document.querySelectorAll('.slide')];let i=0;const stage=document.getElementById('stage');const notes=document.getElementById('notes');const N=%NOTES%;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+function show(k){i=Math.max(0,Math.min(slides.length-1,k));slides.forEach((s,j)=>{s.classList.toggle('on',j===i);if(j===i){s.querySelectorAll('.a,.awning,.lvl').forEach(e=>{e.style.animation='none';e.offsetHeight;e.style.animation=''})}});
+ notes.innerHTML='<b>الشريحة '+(i+1)+' من '+slides.length+'</b> · '+(N[slides[i].dataset.key]||'');document.getElementById('hud').textContent=(i+1)+'/'+slides.length;history.replaceState(null,'','#'+(i+1))}
+addEventListener('keydown',e=>{if(['ArrowLeft','PageDown',' ','Enter'].includes(e.key))show(i+1);else if(['ArrowRight','PageUp','Backspace'].includes(e.key))show(i-1);else if(e.key==='n'||e.key==='N')notes.style.display=notes.style.display==='block'?'none':'block';else if(e.key==='f'||e.key==='F')document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1)});
+addEventListener('click',e=>{if(e.target.closest('#notes'))return;show(e.clientX<innerWidth/2?i+1:i-1)});
+addEventListener('resize',fit);fit();
+function paint(){if(!window.FOOD_SVG)return;document.querySelectorAll('.fd').forEach(el=>{const s=FOOD_SVG(el.dataset.k);if(s)el.innerHTML=s;})}
+paint();show((parseInt(location.hash.slice(1))||1)-1);
+""".replace('%NOTES%', json.dumps(NOTES, ensure_ascii=False))
+
+html = (f'<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سوق الفريج: عرض الخطة</title><style>{CSS}</style></head>'
+        f'<body><div id="stage">{"".join(S)}</div><div id="notes"></div><div id="hud"></div><script src="art.js"></script><script src="foods.js"></script><script>{JS}</script></body></html>')
+open('/home/user/work/tchl418v2/deck/index.html', 'w', encoding='utf-8').write(html)
+print('slides', len(S))
