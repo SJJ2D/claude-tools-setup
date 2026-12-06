@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8"><script src="timing.js"></script><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#0b0908;overflow:hidden}
+#bg,#fx{position:absolute;left:0;top:0}
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+#world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0}
+.st{position:absolute}
+.ar{position:absolute;font-family:'Lalezar',sans-serif;color:#fff;white-space:nowrap;direction:rtl;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.o{color:#ff7a2f}
+.hud{position:absolute;font-family:'JetBrains Mono','Readex Pro',monospace;color:#ff7a2f;font-size:24px;letter-spacing:1px;white-space:nowrap;text-shadow:0 0 10px rgba(255,110,40,.6)}
+.hud b{color:#fff}
+.hudar{position:absolute;font-family:'Readex Pro',sans-serif;direction:rtl;color:#ff7a2f;font-size:30px;white-space:nowrap;text-shadow:0 0 10px rgba(255,110,40,.6)}
+.hudar b{color:#fff}
+.br{position:absolute;border:3px solid #ff7a2f;box-shadow:0 0 14px rgba(255,110,40,.55)}
+.fig{position:absolute;transform-origin:50% 100%}
+.fig img{display:block;width:100%}
+#cap{position:absolute;left:0;right:0;top:1600px;text-align:center;direction:rtl;font-family:'Lalezar';font-size:74px;color:#fff;text-shadow:0 4px 0 #000,0 0 30px rgba(0,0,0,.8)}
+#cap .o{color:#ff7a2f}
+#cap .pill{display:inline-block;padding:6px 38px 18px;border-radius:26px;background:rgba(8,6,5,.72);border:2px solid rgba(255,122,47,.45);box-shadow:0 0 30px rgba(0,0,0,.6)}
+#flash{position:absolute;inset:0;background:#fff6e8;opacity:0}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65) 100%);pointer-events:none}
+</style></head><body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="cam"><div id="world"></div></div>
+<canvas id="fx" width="1080" height="1920"></canvas>
+<div id="cap"></div><div id="flash"></div><div id="vig"></div>
+<script>
+const TM=window.TIMING, W=TM.words, LS=TM.lines, DUR=TM.dur; // words [{w,t,l}], lines [{a,b}]
+const cl=x=>Math.max(0,Math.min(1,x)), oc=x=>1-Math.pow(1-x,3), io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, ob=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+const $=id=>document.getElementById(id), WD=$('world');
+function el(tag,cls,html,p){p=p||WD;const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;p.appendChild(e);return e}
+function at(e,x,y){e.style.left=x+'px';e.style.top=y+'px';return e}
+const L=i=>LS[Math.min(i,LS.length-1)]; const wt=(li,k)=>{const ws=W.filter(w=>w.l===li);return ws[Math.min(k,ws.length-1)]?.t??L(li).a};
+// ---------- B (العليش) geometry: image 1438x1910, eyes, glasses, temple ----------
+const BI={w:1438,h:1910,eyes:[[821,236],[985,242]],glasses:[[700,185],[1105,310]],temple:[742,300]};
+const FILT='grayscale(1) sepia(.25) saturate(1.4) hue-rotate(-12deg) contrast(1.15) drop-shadow(0 0 3px rgba(255,140,60,.9)) drop-shadow(0 0 20px rgba(255,100,30,.5))';
+function mkB(x,y,s){const d=el('div','fig');const i=el('img','',null,d);i.src='B.png';d.style.width=BI.w*s+'px';at(d,x,y);d.style.filter=FILT;return {d,x,y,s,
+ pt:(px,py)=>[x+px*s,y+py*s]}}
+// zulf: a long wavy hair strand as SVG path from temple outwards
+const NS='http://www.w3.org/2000/svg';
+function curl(pts,amp=34,per=90){const o=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),n=Math.max(2,Math.round(L/per*2));const nx=-dy/L,ny=dx/L;for(let k=(i?1:0);k<=n;k++){const u=k/n,w=Math.sin(u*n*Math.PI/2)*amp*(i===0?Math.min(1,u*3):1);o.push([a[0]+dx*u+nx*w,a[1]+dy*u+ny*w])}}return o}
+function mkZulf(pts,width=26){pts=curl(pts,width*1.3,width*4);width=width*.5;const sv=document.createElementNS(NS,'svg');sv.setAttribute('width','1');sv.setAttribute('height','1');sv.style.position='absolute';sv.style.left='0';sv.style.top='0';sv.style.overflow='visible';
+ const p=document.createElementNS(NS,'path');p.setAttribute('fill','none');p.setAttribute('stroke','#2b1a10');p.setAttribute('stroke-width',width);p.setAttribute('stroke-linecap','round');
+ p.style.filter='drop-shadow(0 0 4px rgba(255,120,40,.9))';const p2=p.cloneNode();p2.style.filter='';p2.setAttribute('stroke','rgba(255,170,90,.8)');p2.setAttribute('stroke-width',Math.max(2,width*.22));
+ sv.appendChild(p);sv.appendChild(p2);WD.appendChild(sv);
+ let d='M'+pts[0].join(' ');for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];d+=` L ${b[0].toFixed(1)} ${b[1].toFixed(1)}`}
+ p.setAttribute('d',d);p2.setAttribute('d',d);const len=p.getTotalLength();[p,p2].forEach(q=>{q.style.strokeDasharray=len;q.style.strokeDashoffset=len});
+ return {sv,p,p2,len,show:(f)=>[p,p2].forEach(q=>q.style.strokeDashoffset=len*(1-f))}}
+(()=>{const sv=document.createElementNS(NS,'svg');sv.setAttribute('width','0');sv.setAttribute('height','0');sv.innerHTML='<defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#2a1a10"/><stop offset=".5" stop-color="#5a3520"/><stop offset="1" stop-color="#1a0f08"/></linearGradient></defs>';document.body.appendChild(sv)})();
+// ---------- stations (world coordinates) ----------
+// S0 title at (540,960)
+const T0=at(el('div','st'),0,0);
+const ttl=at(el('div','ar','العليش',T0),0,0); ttl.style.fontSize='300px';
+const ttl2=at(el('div','ar o','أبو زلف',T0),0,0); ttl2.style.fontSize='190px';
+const ttlh=at(el('div','hudar','',T0),0,0);
+// S1 arrival at (540, 3000): B + zulf arriving 2 seconds before him
+const B1=mkB(540-BI.w*.55/2-40,2350,.55); const tp1=B1.pt(...BI.temple);
+const Z1=mkZulf([tp1,[tp1[0]-300,tp1[1]+120],[tp1[0]-650,tp1[1]+40],[tp1[0]-1000,tp1[1]+180],[tp1[0]-1400,tp1[1]+60]]);
+const timer=at(el('div','hud',''),160,2250); timer.style.fontSize='44px';
+const zlab=at(el('div','hudar',''),120,2700);
+// S2 glasses/ghutra close-up on the same B (camera zooms in) — glint + iron label
+const glint=at(el('div','',''),0,0); glint.style.cssText+='position:absolute;width:0;height:0';
+glint.innerHTML='<div style="position:absolute;left:-90px;top:-3px;width:180px;height:6px;background:linear-gradient(90deg,transparent,#fff,transparent)"></div><div style="position:absolute;left:-3px;top:-90px;width:6px;height:180px;background:linear-gradient(transparent,#fff,transparent)"></div><div style="position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;background:radial-gradient(#fff,rgba(255,220,170,.6) 40%,transparent 70%)"></div>';
+const iron=at(el('div','hudar',''),0,0); iron.style.fontSize='34px';
+const steam=[0,1,2].map(()=>{const s=at(el('div','',''),0,0);s.style.cssText+='position:absolute;width:10px;height:70px;border-radius:10px;background:linear-gradient(transparent,rgba(255,255,255,.7),transparent);filter:blur(3px)';return s});
+// S3 stats card at (2300, 3000)
+const card=at(el('div','st'),1900,2620); card.style.cssText+='width:820px;height:520px;border:2px solid rgba(255,122,47,.7);background:rgba(15,11,9,.85);box-shadow:0 0 40px rgba(255,100,30,.25)';
+const c1=at(el('div','hudar','<b>ملف العليش</b> · الإصدار ١٫٠٧',card),40,30);
+const cbar=[['طول الزلف','∞',1],['مقاومة الريح','0%',.02],['القرارات الحكيمة','7%',.07]].map(([n,v,f],i)=>{const r=at(el('div','',null,card),40,120+i*120);r.style.cssText+='position:absolute;width:740px';
+ const lab=at(el('div','hudar',`<b>${n}</b>`,r),0,0);lab.style.right='0';lab.style.left='auto';const val=at(el('div','hud',v,r),0,0);val.style.fontSize='34px';
+ const bg=at(el('div','',null,r),0,52);bg.style.cssText+='position:absolute;width:740px;height:18px;background:rgba(255,255,255,.12)';const fg=el('div','',null,bg);fg.style.cssText='position:absolute;right:0;top:0;height:100%;width:0;background:#ff7a2f;box-shadow:0 0 14px #ff7a2f';return {fg,f,val}});
+const big7=at(el('div','ar o','٧٪',card),300,330); big7.style.fontSize='170px';
+// S4 chorus stamps at (540, 4300)
+const ch=['عليش','عليش','يا أبو زلف'].map((t,i)=>{const e=at(el('div','ar'+(i===2?' o':''),t),0,0);e.style.fontSize=(i===2?200:260)+'px';return e});
+const B4=mkB(540-BI.w*.42/2,4560,.42);
+// S5 super long zulf going down a road with markers (540, 5600 -> 540, 9800)
+const tp5=[540,5450]; const zp=[tp5];for(let k=1;k<=16;k++)zp.push([540+(k%2?260:-260)*(.6+.4*hash(k)),5450+k*270]);
+const Z5=mkZulf(zp,34);
+const marks=[['١ كم',1],['١٠ كم',4],['جسر الملك فهد',8],['الرياض',12],['ما وقف 😐',15]].map(([t,k])=>{const e=at(el('div','hudar',`<b>📍 ${t}</b>`),0,0);const p=zp[k];at(e,p[0]+(k%2?-420:120),p[1]-20);e.style.fontSize='44px';return e});
+const head5=mkB(540-BI.w*.26/2-90,5250,.26);
+// S6 race at (2300, 10600): finish line, zulf first, then B +2.00s
+const fin=at(el('div','',null),1500,10200);fin.style.cssText+='position:absolute;width:16px;height:900px;background:repeating-linear-gradient(#fff 0 40px,#111 40px 80px);box-shadow:0 0 30px rgba(255,255,255,.3)';
+const B6=mkB(2400,10500,.36); const t6=B6.pt(...BI.temple); const Z6=mkZulf([t6,[t6[0]-450,t6[1]+20],[t6[0]-900,t6[1]-10],[1200,t6[1]+10]],22);
+const sw=at(el('div','hud',''),1540,10110); sw.style.fontSize='70px';
+const rlab=at(el('div','hudar',''),1110,10250); rlab.style.fontSize='44px';
+// S7 loading on his face (540, 12400)
+const B7=mkB(540-BI.w*.7/2-60,11650,.7); const lbar=at(el('div','',null),190,12230); lbar.style.cssText+='position:absolute;width:700px;height:30px;border:2px solid #ff7a2f;background:rgba(0,0,0,.6)';
+const lfill=el('div','',null,lbar);lfill.style.cssText='position:absolute;right:0;top:0;height:100%;width:0;background:#ff7a2f;box-shadow:0 0 16px #ff7a2f';
+const ltxt=at(el('div','hudar',''),190,12285); ltxt.style.cssText+=';font-size:40px;width:700px;text-align:right;background:rgba(8,6,5,.7);padding:4px 14px';
+const spin=at(el('div','',null),945,12245); spin.style.cssText+='position:absolute;width:70px;height:70px;margin:-35px;border:8px solid rgba(255,255,255,.15);border-top-color:#ff7a2f;border-radius:50%';
+// S8 wind + zulf flies (2300, 13800) ; B stands confused
+const B8=mkB(1900,13250,.5); const tp8=B8.pt(...BI.temple); const Z8=mkZulf([tp8,[tp8[0]-200,tp8[1]-60],[tp8[0]-420,tp8[1]+40],[tp8[0]-640,tp8[1]-80]],26);
+const qm=at(el('div','ar o','؟؟؟',null),0,0); WD.appendChild(qm); qm.style.fontSize='170px';
+const windL=[...Array(9)].map((_,i)=>{const e=at(el('div','',null),0,0);e.style.cssText+=`position:absolute;height:5px;width:${260+hash(i)*300}px;border-radius:5px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent)`;return e});
+// S9 outro end card (540, 15600)
+const end1=at(el('div','ar','العليش',null),0,0);WD.appendChild(end1);end1.style.fontSize='240px';
+const end2=at(el('div','ar o','يا أبو زلف!',null),0,0);WD.appendChild(end2);end2.style.fontSize='170px';
+const B9=mkB(540-BI.w*.45/2,15900,.45); const Z9=mkZulf([[140,15900],[340,15980],[540,15910],[740,15990],[940,15920]],18);
+// ---------- camera keyframes (world point at screen center, zoom, rotation) ----------
+const C=[]; const K=(t,x,y,z,r=0)=>C.push({t,x,y,z,r});
+function camAt(t){let i=0;while(i<C.length-1&&C[i+1].t<=t)i++;const a=C[i],b=C[Math.min(i+1,C.length-1)];if(a===b||t<=a.t)return a;
+ const u=io(cl((t-a.t)/Math.max(.001,(b.t-a.t))));return {x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,z:a.z*Math.pow(b.z/a.z,u),r:a.r+(b.r-a.r)*u}}
+// build camera path from line times
+const l=i=>L(i).a, e=i=>L(i).b, BEAT=60/(TM.bpm||128);
+K(0,540,960,.7,-4); K(l(1)-.5,540,960,1.0,0);                  // title push-in
+K(l(1)+.15,540,2850,.85,2);                                                     // drop to arrival
+K(l(1)+.9,360,2900,1.0,0); K(e(1)-.2,560,2900,1.05,-1);                        // follow zulf then him
+const [gx,gy]=B1.pt((BI.glasses[0][0]+BI.glasses[1][0])/2,(BI.glasses[0][1]+BI.glasses[1][1])/2);
+K(l(2)+.15,gx,gy,3.0,3); K(wt(2,2),gx+10,gy-90,2.4,-2);                        // glasses, then ghutra
+K(l(3)+.1,2310,2880,1.15,0); K(e(3)-.1,2330,2900,1.25,1);                      // whip to stats
+K(l(4)+.05,540,4500,.9,-6); K(wt(4,1),540,4500,1.0,5); K(wt(4,2),540,4520,1.05,0); // chorus stamps
+K(l(5)+.1,540,5700,1.0,0); K(e(5),540,9300,.9,4);                              // dolly down the long zulf
+K(l(6)+.1,1980,10650,.72,0); K(e(6)-.1,1650,10650,.95,0);                       // race
+K(l(7)+.1,540,12150,1.1,0); K(e(7),540,12100,1.35,-2);                         // loading face
+K(l(8)+.1,2050,13500,.85,6); K(wt(8,2),2000,13450,1.05,-3); K(l(9)+.1,2100,13500,1.25,0); K(e(9),2120,13480,1.4,2); // wind, confused
+K(l(10)+.05,540,15950,.8,0); K(DUR,540,15950,.95,0);                           // outro
+// ---------- background canvas: HUD grid + embers, parallax with camera ----------
+const g=$('bg').getContext('2d'), fx=$('fx').getContext('2d');
+function drawBG(t,cam){g.fillStyle='#0b0908';g.fillRect(0,0,1080,1920);
+ const ox=-(cam.x*.15)%120, oy=-(cam.y*.15)%120; g.strokeStyle='rgba(255,255,255,.06)';g.lineWidth=1;
+ for(let x=ox;x<1080;x+=120){g.beginPath();g.moveTo(x,0);g.lineTo(x,1920);g.stroke()} for(let y=oy;y<1920;y+=120){g.beginPath();g.moveTo(0,y);g.lineTo(1080,y);g.stroke()}
+ // contour rings
+ const cx=540-(cam.x*.05)%400, cy=900-(cam.y*.05)%600; for(let i=1;i<18;i++){g.strokeStyle='rgba(255,255,255,.05)';g.beginPath();g.ellipse(cx,cy,i*60+((t*20)%60),i*32+((t*10)%32),0,0,Math.PI*2);g.stroke()}
+ // embers
+ for(let i=0;i<70;i++){const px=(hash(i)*1080-(cam.x*(.2+hash(i+9)*.5))+t*20*hash(i+3))%1080, py=(hash(i+5)*1920-(cam.y*(.2+hash(i+9)*.5))-t*60*hash(i+7))%1920;
+  const X=px<0?px+1080:px, Y=py<0?py+1920:py; g.fillStyle=`rgba(255,${120+hash(i+1)*80|0},40,${.25+.5*hash(i+2)})`;g.beginPath();g.arc(X,Y,1+hash(i+4)*3,0,7);g.fill()}}
+// caption: current line, words appear on their time, keyword orange
+const KEY=/زلف|العليش|عليش|٧|سبعة|التحميل|طار|ثانيتين/;
+function caption(t){const li=LS.findIndex(x=>t>=x.a-.1&&t<x.b+.25);const c=$('cap');if(li<0){c.innerHTML='';return}
+ const ws=W.filter(w=>w.l===li);c.innerHTML='<span class=pill>'+ws.map(w=>{const on=t>=w.t-.05, p=cl((t-w.t+.05)/.18);return `<span style="display:inline-block;opacity:${on?1:0};transform:translateY(${(1-ob(p))*30}px) scale(${.85+.15*ob(p)})" class="${KEY.test(w.w)?'o':''}">${w.w}</span>`}).join(' ')+'</span>'}
+function seek(t){
+ const cam=camAt(t); // beat punch
+ let k=0; const nb=Math.floor(t/BEAT); k=Math.exp(-(t-nb*BEAT)*10)*.012; const z=cam.z*(1+k);
+ WD.style.transform=`translate(540px,960px) rotate(${cam.r}deg) scale(${z}) translate(${-cam.x}px,${-cam.y}px)`;
+ drawBG(t,cam); caption(t); fx.clearRect(0,0,1080,1920); $('flash').style.opacity=0;
+ // S0 title
+ const p0=cl(t/.8); at(ttl,540-ttl.offsetWidth/2,700); ttl.style.opacity=p0; ttl.style.transform=`scale(${1.3-.3*oc(p0)})`;
+ const p0b=cl((t-.5)/.5); at(ttl2,540-ttl2.offsetWidth/2,1030); ttl2.style.opacity=p0b; ttl2.style.transform=`translateY(${(1-ob(p0b))*60}px)`;
+ at(ttlh,540-ttlh.offsetWidth/2,1290); ttlh.innerHTML=`الحالة: <b>جاري التحميل${'.'.repeat(1+Math.floor(t*3)%3)}</b>`;
+ // S1 zulf arrives first, him 2s later
+ const za=l(1)-.2, ba=za+2.0; Z1.show(oc(cl((t-za)/.7)));
+ const bOn=t>=ba; B1.d.style.opacity=bOn?cl((t-ba)/.06):0; B1.d.style.transform=`scale(${bOn?1.25-.25*ob(cl((t-ba)/.3)):1})`;
+ if(t>=za&&t<l(2)){const dt=Math.min(t-za,2.0);timer.innerHTML=`ZULF: <b>${t>za?'✔':''}</b>  ALAYSH: <b>+${dt.toFixed(2)}s</b>`}else timer.innerHTML='';
+ zlab.innerHTML=t>za+.4&&t<l(2)?'<b>الزلف</b> وصل ✔ · العليش: في الطريق…':'';
+ // S2 glasses glint + ghutra iron
+ const gt=l(2)+.4; const gp=t>gt?Math.exp(-(t-gt)*3):0; at(glint,gx+60,gy-20); glint.style.opacity=gp; glint.style.transform=`scale(${.5+gp}) rotate(${t*90}deg)`;
+ const it=wt(2,2); const ip=t>it&&t<l(3)+.3?1:0; const [hx,hy]=B1.pt(900,60); at(iron,hx-150,hy-150); iron.style.opacity=ip; iron.innerHTML='غترة <b>مكوية ✔ ١٠٠٪</b>';
+ steam.forEach((s,i)=>{at(s,hx-40+i*40,hy-100-((t*120+i*40)%90));s.style.opacity=ip*.8});
+ // S3 stats bars
+ cbar.forEach((b,i)=>{const p=oc(cl((t-l(3)-.2-i*.25)/.6));b.fg.style.width=(b.f===1?100*p:Math.max(2,b.f*100*p))+'%'});
+ const p7=cl((t-wt(3,2))/.3); big7.style.opacity=p7; big7.style.transform=`scale(${1.4-.4*ob(p7)})`;
+ // S4 chorus stamps on the words
+ ch.forEach((e,i)=>{const ts=wt(4,i===2?2:i);const p=cl((t-ts)/.18);at(e,540-e.offsetWidth/2,3660+i*240);e.style.opacity=p;e.style.transform=`scale(${1.6-.6*ob(p)}) rotate(${i===1?-4:i===0?4:0}deg)`});
+ B4.d.style.opacity=cl((t-l(4))/.2);
+ // S5 dolly down the endless zulf
+ Z5.show(cl((t-l(5)+.2)/(e(5)-l(5)+.4))); head5.d.style.opacity=cl((t-l(5)+.3)/.3);
+ marks.forEach((m,i)=>{m.style.opacity=cl((t-l(5)-i*(e(5)-l(5))/5)/.3)});
+ // S6 race
+ const rs=l(6); Z6.show(oc(cl((t-rs)/.6))); const bArr=rs+.6+2.0; const mv=-(t6[0]-1500)*io(t>rs+.6?Math.min(1,(t-rs-.6)/2.0):0); B6.d.style.transform=`translateX(${mv}px) translateY(${-Math.abs(Math.sin(t*14))*14*(t>rs+.6&&t<bArr?1:0)}px)`; Z6.sv.style.transform=`translateX(${mv}px)`;
+ sw.innerHTML=t>rs?(t<rs+.6?'0.00':`+${Math.min(2,(t-rs-.6)).toFixed(2)}s`):''; rlab.innerHTML=t>rs+.6?(t<bArr?'<b>الزلف</b> وصل أول 🏁':'<b>العليش</b> وصل… أخيراً'):'';
+ // S7 loading
+ const lp=cl((t-l(7))/(e(7)-l(7))); lfill.style.width=Math.min(7,lp*7)+'%'; ltxt.innerHTML=t>l(7)?`جاري التحميل <b>${Math.min(7,Math.floor(lp*7))}٪</b> · المتبقي: <b>٣ أيام</b>`:''; spin.style.transform=`rotate(${t*360}deg)`; spin.style.opacity=t>l(7)?1:0;
+ // S8 wind: zulf flies away; ??? on confusion line
+ const wl=l(8); windL.forEach((w,i)=>{const x=((t-wl)*1600+i*260)%2200; at(w,1300+x,13150+i*70);w.style.opacity=t>wl&&t<l(9)+.4?.8:0});
+ const fly=cl((t-wt(8,2))/1.2); Z8.show(t>wl?1:0); Z8.sv.style.transform=`translate(${fly*-900}px,${fly*-700}px) rotate(${fly*-40}deg)`; Z8.sv.style.opacity=1-cl((fly-.8)/.2);
+ const qp=cl((t-l(9))/.25); const [qx,qy]=B8.pt(900,0); at(qm,qx-qm.offsetWidth/2,qy-330); qm.style.opacity=qp*(hash(Math.floor(t*6))>.2?1:.5); qm.style.transform=`scale(${1.3-.3*ob(qp)}) rotate(${Math.sin(t*4)*6}deg)`;
+ // S9 outro
+ const pe=cl((t-l(10))/.3); at(end1,540-end1.offsetWidth/2,15380); end1.style.opacity=pe; end1.style.transform=`scale(${1.3-.3*ob(pe)})`;
+ const pe2=cl((t-l(10)-.4)/.3); at(end2,540-end2.offsetWidth/2,15640); end2.style.opacity=pe2;
+ Z9.show(oc(cl((t-l(10)-.6)/.8))); B9.d.style.opacity=cl((t-l(10)-.2)/.3);
+ // white flash on the chorus downbeat
+ const fl=Math.max(0,1-(t-l(4))/.35); $('flash').style.opacity=t>=l(4)?fl*.85:0;
+ // end fade
+ document.body.style.opacity=1-cl((t-(DUR-.5))/.5);
+}
+window.seek=seek; window.ready=Promise.all([...document.images].map(i=>i.decode().catch(()=>0))).then(()=>Promise.all(['300px Lalezar','30px "Readex Pro"','24px "JetBrains Mono"'].map(f=>document.fonts.load(f))));
+</script></body></html>
