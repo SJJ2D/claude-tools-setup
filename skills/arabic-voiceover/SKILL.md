@@ -1,19 +1,23 @@
 ---
 name: arabic-voiceover
-description: Produce a natural, professional Arabic voiceover (Bahraini/Gulf dialect or MSA) in the user's own voice, mainly through ElevenLabs (eleven_v4 / eleven_v3 with audio tags), with a measured QA pass and a mixing chain that avoids nasal or "AI" coloration. Use for any narration, ad, trailer, explainer or dialogue in Arabic, or when the user says "صوتي", "تعليق صوتي", "باللهجة البحرينية", "بالفصحى", "خلّه طبيعي".
+description: Produce a natural, professional Arabic voiceover (Bahraini/Gulf dialect or MSA) through VoiceStudio/OmniVoice (local, his standing choice for both MSA and Bahraini), with a measured QA pass and a mixing chain that avoids nasal or "AI" coloration. Use for any narration, ad, trailer, explainer or dialogue in Arabic, or when the user says "صوتي", "تعليق صوتي", "باللهجة البحرينية", "بالفصحى", "خلّه طبيعي".
 ---
 # arabic-voiceover
 
 Goal: a voice that sounds like the user, in the dialect asked, and not like AI. This skill comes from lessons learned in practice: what failed in an earlier video, and why.
 
 ## 1. Choose the engine (most important decision)
-**User's standing decision (Nov 2026): do NOT use ElevenLabs.** Only if he explicitly asks for it again in a new request.
+**No ElevenLabs** (Nov 2026) unless he explicitly asks again.
+**User's standing decision (Dec 2026): VoiceStudio (its OmniVoice engine) is THE engine for both MSA and Bahraini**, in every session. He compared it with Chatterbox on the Golden Collections ad and found it far better (it read the brand name and «عطرك» right on the first take, where Chatterbox needed splicing).
 | Situation | Engine |
 |---|---|
-| **Bahraini** (montage, entertainment) | **His own recording** of the lines (default). Send him the script split into short lines; he records on his phone in a quiet room. We clean it (`on-demand.sh denoise`, DeepFilterNet), cut silences, level to −16 LUFS, and sync motion to the word times (faster-whisper). |
-| Bahraini draft before he records | Local Chatterbox **V2**, standard spelling («قال، سمك، كذا»; his pick #4). Tell him plainly it has no Bahraini accent and sounds AI. |
-| **MSA** | Local Chatterbox **V2** (`from_pretrained(device='cpu')`) + **full tashkeel with waqf** written by Claude (his pick #2). V3 only when speed matters. |
-| A real recording of him is available | Use it as the clone reference instead of the bank. |
+| **Any Arabic voice line, MSA or Bahraini** | **VoiceStudio/OmniVoice**: `bash installers/on-demand.sh voicestudio` (once per session, ~3 GB, pinned commit + pinned weights), then `~/tts/ovenv/bin/python -I skills/arabic-voiceover/scripts/omnivoice_gen.py lines.json OUTDIR --takes 2`. Emotion = the reference clip `emotion_bank/<dialect>/<emotion>.wav` (transcripts in `emotion_bank/refs.json`). Inline sounds: `[laughter]` `[sigh]` `[surprise-ah]` `[surprise-oh]` `[dissatisfaction-hnn]`. ~1.5–2 min per line on the 4-core CPU: run long scripts in the background. |
+| A real recording of him is available | Pass it as `"ref"` + `"ref_text"` in lines.json (voice clone) instead of the bank. |
+| Fallback only (VoiceStudio fails to install) | Chatterbox V2 (`on-demand.sh tts`), and tell him. |
+- **Bahraini:** write the text in plain Bahraini spelling (references/bahraini.md); the Bahraini reference clip carries the accent. **MSA:** full tashkeel with waqf still helps.
+- **QA:** every take through faster-whisper (`~/tts/.venv`, model small) against the script; Whisper itself mishears shouted/angry speech, so on a mismatch make another take and listen before blaming the engine.
+- **Licence:** the code is AGPL; the OmniVoice weights and the higgs-audio-v2 tokenizer have non-commercial terms. Fine for his own videos; for paid client work check the licence first and tell him.
+- The ElevenLabs sections below are kept for reference only (his decision: no ElevenLabs unless he asks again).
 
 ## 2. Write the script in the dialect itself, not "MSA with a few words"
 - **Bahraini:** follow `references/bahraini.md`. Write the words as they are said («بتبدا»، «دوم»، «بروحه»، «الصوب»، «انتو مستعدين؟»). Avoid «هل» and «سوف» and MSA case endings.

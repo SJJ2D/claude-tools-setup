@@ -122,11 +122,24 @@ tts(){ need_gb 6 || return; local v="$HOME/tts/.venv"
   "$v/bin/python" -c "from huggingface_hub import snapshot_download as d; d('ResembleAI/chatterbox', allow_patterns=['ve.pt','t3_mtl23ls_v3.safetensors','s3gen.pt','grapheme_mtl_merged_expanded_v1.json','conds.pt','Cangjie5_TC.json'])" >/dev/null 2>&1 \
     && ok "TTS: $v (ChatterboxMultilingualTTS.from_pretrained(device='cpu', t3_model='v3'))" || bad "أوزان chatterbox"; }
 
-ALL="rembg upscale manim blender blender5 docling camel qari habibi acestep careerops edittools typst denoise tts"
+# VoiceStudio (debpalash/VoiceStudio، محركه OmniVoice): المحرك المعتمد للتعليق العربي فصحى وبحريني (قراره، ديسمبر 2026).
+# نأخذ حزمة omnivoice فقط (بلا الواجهة/الخادم/التتبّع)، على commit مُراجَع، والأوزان على revisions مثبتة (~3.1GB).
+# الرخصة: الكود AGPL؛ الأوزان ومُرمّز الصوت (higgs-audio-v2) بشروط غير تجارية: للشخصي تمام، والتجاري لزبون يُراجَع أولاً.
+VS_COMMIT=9d22580bb6a956fd506b745783e54d4e1f68916c; OV_REV=3fc979d1cd72492cd679c5ac2611e0d7ac047ba1; HIGGS_REV=0e3a9177c2991016b8e5e17d23aa474ee665bef2
+voicestudio(){ need_gb 6 || return; local d="$T/VoiceStudio" v="$HOME/tts/ovenv"
+  if [ "$(git -C "$d" rev-parse HEAD 2>/dev/null)" != "$VS_COMMIT" ]; then rm -rf "$d"; git init -q "$d" && git -C "$d" remote add origin https://github.com/debpalash/VoiceStudio \
+    && git -C "$d" fetch -q --depth 1 origin "$VS_COMMIT" && git -C "$d" checkout -q FETCH_HEAD || { bad "VoiceStudio clone"; return; }; fi
+  [ -x "$v/bin/python" ] || { mkdir -p "$HOME/tts"; uv venv -q --seed -p 3.11 "$v" 2>/dev/null || python3.11 -m venv "$v"; }
+  "$v/bin/python" -c "import torch, torchaudio, transformers, soundfile, pydub" 2>/dev/null || pipi "$v" "${TORCH_IDX[@]}" "torch==2.15.0+cpu" "torchaudio==2.15.0+cpu" "torchvision" \
+    "transformers==5.26.0" accelerate pydub numpy soundfile safetensors huggingface_hub || { bad "omnivoice deps"; return; }
+  HF_HUB_DISABLE_TELEMETRY=1 "$v/bin/python" -I -c "from huggingface_hub import snapshot_download as d; d('k2-fsa/OmniVoice', revision='$OV_REV'); d('eustlb/higgs-audio-v2-tokenizer', revision='$HIGGS_REV')" >/dev/null 2>&1 \
+    && ok "VoiceStudio/OmniVoice: $v/bin/python -I skills/arabic-voiceover/scripts/omnivoice_gen.py lines.json OUTDIR" || bad "أوزان OmniVoice"; }
+
+ALL="rembg upscale manim blender blender5 docling camel qari habibi acestep careerops edittools typst denoise tts voicestudio"
 [ $# -eq 0 ] && set -- list
 for t in "$@"; do case "$t" in
   list) echo "الأدوات: $ALL"; for x in $ALL; do printf '  %-8s' "$x"; done; echo;;
-  rembg|upscale|manim|blender|blender5|docling|camel|qari|habibi|acestep|careerops|edittools|typst|denoise|tts) "$t";;
+  rembg|upscale|manim|blender|blender5|docling|camel|qari|habibi|acestep|careerops|edittools|typst|denoise|tts|voicestudio) "$t";;
   arabic) bash "$HERE/installers/arabic-nlp.sh" || RC=1;;
   *) bad "أداة غير معروفة: $t";;
 esac; done
