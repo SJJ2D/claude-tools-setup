@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+.blk{position:absolute;left:0;right:0;text-align:center;font-family:'Reem Kufi',sans-serif;opacity:0}
+.big{font-size:92px;font-weight:600;line-height:1.25;background:linear-gradient(180deg,#fff3d6 0%,#f0c46c 45%,#b9822f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(0,0,0,.65))}
+.sm{font-size:46px;font-weight:400;color:#f3e3c3;line-height:1.4;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.line{height:2px;margin:22px auto;background:linear-gradient(90deg,transparent,#e8b960,transparent);width:0}
+.lat{font-family:'Readex Pro',sans-serif;direction:ltr;font-size:40px;color:#e9cf98;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+</style></head><body>
+<div class="blk" id="t1" style="top:1380px"><div class="big">تركيب عطور</div><div class="line" id="l1"></div><div class="sm">بجودةٍ عالية وثباتٍ يدوم</div></div>
+<div class="blk" id="t2" style="top:1420px"><div class="big">عطورٌ حصرية</div><div class="line" id="l2"></div><div class="sm">بلمسةٍ تبقى معك</div></div>
+<div class="blk" id="t3" style="top:1440px"><div class="line" id="l3" style="margin-top:0"></div><div class="lat">@goldencollections.perfume</div><div class="sm" style="font-size:38px;margin-top:14px">السبت – الخميس · 10AM – 10PM</div></div>
+<script>
+const $=id=>document.getElementById(id);const cl=(x)=>Math.max(0,Math.min(1,x));
+const oc=x=>1-Math.pow(1-x,3);
+function blk(id,lid,a,b,t){const el=$(id);const i=oc(cl((t-a)/0.7)),o=cl((t-(b-0.45))/0.45);
+ el.style.opacity=i*(1-o);el.style.clipPath=`inset(0 0 0 ${100-100*oc(cl((t-a)/0.9))}%)`;
+ el.style.transform=`translateY(${(1-i)*24-o*14}px)`;el.style.filter=`blur(${(1-i)*8+o*6}px)`;
+ $(lid).style.width=(560*oc(cl((t-a-0.25)/0.9)))+'px';}
+window.seek=t=>{blk('t1','l1',6.2,11.3,t);blk('t2','l2',12.0,15.2,t);blk('t3','l3',16.6,21,t);};
+window.fontsReady=Promise.all([document.fonts.load('600 92px "Reem Kufi"'),document.fonts.load('40px "Readex Pro"')]);
+</script></body></html>
