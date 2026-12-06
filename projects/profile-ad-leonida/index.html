@@ -1,0 +1,242 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IB;src:url(InterDisplay-Black.otf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden;font-family:IB,'Inter Display',sans-serif}
+.scene{position:absolute;inset:0;overflow:hidden;display:none}
+.c3{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.abs{position:absolute}
+/* A */
+#A{background:radial-gradient(ellipse 70% 55% at 50% 48%,#2a1048 0%,#12061f 45%,#040208 100%)}
+#Aglow{position:absolute;left:50%;top:50%;width:1100px;height:1100px;margin:-550px;border-radius:50%;background:radial-gradient(circle,rgba(255,46,136,.28),rgba(140,40,255,.12) 40%,transparent 70%)}
+#camA{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 50%}
+#phone{width:424px;height:891px;margin:-445.5px 0 0 -212px}
+.slab{position:absolute;inset:0;border-radius:66px;background:linear-gradient(90deg,#6d7078,#d9dce2 30%,#9a9da5 60%,#e8eaee 85%,#70737a)}
+#front{position:absolute;inset:0;border-radius:66px;background:#050505;transform:translateZ(9px);box-shadow:0 0 0 2px #b8bcc4 inset;transform-style:preserve-3d}
+#scr{position:absolute;left:12px;top:12px;width:400px;height:867px;border-radius:56px;overflow:hidden;background:url(img/screen.jpg) 0 0/100% 100%}
+#scrDim{position:absolute;inset:0;background:#000;opacity:0}
+#island{position:absolute;left:150px;top:22px;width:124px;height:36px;border-radius:20px;background:#000;transform:translateZ(.5px)}
+#pops{position:absolute;left:12px;top:12px;width:400px;height:867px;transform-style:preserve-3d}
+.pop{position:absolute;background-size:100% 100%;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+#back{position:absolute;inset:0;border-radius:66px;transform:rotateY(180deg) translateZ(9px);background:linear-gradient(135deg,#c9ccd2,#eef0f3 40%,#b5b8bf 70%,#dfe1e5)}
+#bump{position:absolute;right:26px;top:26px;width:180px;height:190px;border-radius:44px;background:linear-gradient(135deg,#d8dbe0,#a9adb4);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.lens{position:absolute;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle,#1a1d26 30%,#40444d 55%,#9aa0a8 62%,#2a2d33 70%);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+#logoB{position:absolute;left:177px;top:420px;width:70px;height:70px;border-radius:50%;border:5px solid rgba(120,124,132,.5)}
+#rings{position:absolute;transform-style:preserve-3d}
+.ring{position:absolute;border-radius:50%;border:3px solid #ff4fa0;box-shadow:0 0 14px #ff2e88,0 0 30px #ff2e88 inset}
+#iconA{position:absolute;width:62px;height:62px;border-radius:16px;background:url(img/avatar.png) center/120% 120%,#fff;box-shadow:0 0 0 3px #fff,0 0 30px #ff2e88,0 0 60px #ff2e88}
+/* B */
+#B{background:radial-gradient(ellipse 65% 50% at 50% 50%,#c4157a 0%,#5c0c63 45%,#14041f 100%)}
+.bgrow{position:absolute;left:-200px;white-space:nowrap;font-size:230px;line-height:230px;color:transparent;-webkit-text-stroke:2px rgba(255,170,220,.13);letter-spacing:-4px}
+#camB{position:absolute;inset:0;perspective:1200px}
+#icon{width:260px;height:260px;margin:-130px 0 0 -130px}
+.iface{position:absolute;inset:0;border-radius:64px;backface-visibility:hidden}
+#icF{background:url(img/avatar.png) center/118% 118%;box-shadow:0 0 0 8px #fff,0 0 80px #ff3d9a,0 0 160px #ff3d9a;transform:translateZ(14px)}
+#icK{background:linear-gradient(135deg,#ff5fae,#7b1fd1);transform:rotateY(180deg) translateZ(14px);box-shadow:0 0 0 8px #fff,0 0 80px #ff3d9a}
+#icK span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:150px;transform:scaleX(-1)}
+.ilay{position:absolute;inset:0;border-radius:64px;background:#e9e9ee}
+#orbit{width:0;height:0}
+.ol{position:absolute;left:-40px;top:-60px;width:80px;height:120px;text-align:center;font-size:110px;line-height:120px;color:#ffd1ea;text-shadow:0 0 18px #ff2e88,0 0 40px #ff2e88}
+/* C */
+#C{background:radial-gradient(ellipse 60% 55% at 50% 48%,#fbf6fa 0%,#e9dfe8 45%,#8d7f8f 100%)}
+#camC{position:absolute;inset:0;perspective:1300px}
+.w{position:absolute;white-space:nowrap;font-size:150px;line-height:1;letter-spacing:-5px;color:#2b2830;transform-origin:0 50%}
+.box{background:#121014;color:#fff;padding:4px 26px 14px}
+#cyl{width:0;height:0}
+.cp{position:absolute;width:120px;height:300px;margin:-150px 0 0 -60px;background:linear-gradient(#e8e2e7,#fbf8fa 50%,#e8e2e7);backface-visibility:hidden}
+.cw{position:absolute;margin-top:-75px;height:150px;font-size:150px;line-height:150px;letter-spacing:-5px;color:#2b2830;white-space:nowrap;backface-visibility:hidden}
+/* D */
+#D{background:radial-gradient(ellipse 60% 50% at 50% 50%,#160a14 0%,#050305 70%,#000 100%)}
+#camD{position:absolute;inset:0;perspective:1300px}
+.n{position:absolute;white-space:nowrap;font-size:140px;line-height:1;letter-spacing:-4px;transform-origin:0 50%}
+.red{color:#ff2a3d;text-shadow:0 0 16px rgba(255,30,50,.9),0 0 46px rgba(255,30,50,.6)}
+.yel{color:#ffd23f;text-shadow:0 0 16px rgba(255,200,40,.8),0 0 46px rgba(255,170,30,.5)}
+.blu{color:#29b6ff;text-shadow:0 0 16px rgba(30,170,255,.9),0 0 46px rgba(30,140,255,.6)}
+.wht{color:#f3eef6;text-shadow:0 0 16px rgba(255,255,255,.6),0 0 40px rgba(255,120,200,.4)}
+.pnk{color:#ff4fa8;text-shadow:0 0 16px rgba(255,60,160,.9),0 0 46px rgba(255,40,140,.6)}
+.drip{position:absolute;width:16px;border-radius:0 0 9px 9px;background:#ff2a3d;box-shadow:0 0 14px rgba(255,30,50,.8)}
+.bar{position:absolute;top:-300px;width:46px;height:2400px;border-radius:23px;background:linear-gradient(90deg,#08080a,#3b3d44 25%,#c9ccd4 45%,#5a5d66 62%,#0b0b0d);box-shadow:0 0 20px rgba(0,0,0,.9)}
+/* E */
+#E{background:radial-gradient(ellipse 60% 45% at 50% 50%,#1a0b1c 0%,#050305 60%,#000 100%)}
+#logo{position:absolute;left:0;right:0;top:880px;text-align:center}
+#lname{font-size:112px;letter-spacing:-3px;color:#fff;text-shadow:0 0 22px rgba(255,255,255,.55),0 0 60px rgba(255,80,170,.45)}
+#lname i{font-style:normal;color:#ff4fa8;text-shadow:0 0 22px rgba(255,60,160,.8),0 0 60px rgba(255,40,140,.6)}
+#lsub{margin-top:18px;font-size:34px;letter-spacing:18px;color:#d8cfe0;text-shadow:0 0 14px rgba(255,255,255,.4);font-family:'Inter',sans-serif;font-weight:600}
+#lav{display:inline-block;width:98px;height:98px;border-radius:50%;background:url(img/avatar.png) center/cover;vertical-align:-14px;margin-right:22px;box-shadow:0 0 0 4px #fff,0 0 34px rgba(255,80,170,.8)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 65% at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%)}
+</style></head><body><div id="stage">
+
+<div id="A" class="scene"><div id="Aglow"></div><div id="camA"><div id="phone" class="c3">
+ <div id="slabs"></div>
+ <div id="back"><div id="bump"><div class="lens" style="left:12px;top:12px"></div><div class="lens" style="left:12px;top:104px"></div><div class="lens" style="left:96px;top:58px"></div></div><div id="logoB"></div></div>
+ <div id="front"><div id="scr"><div id="scrDim"></div></div><div id="island"></div>
+  <div id="pops">
+   <div class="pop" id="pp0" style="left:0;top:506.7px;width:132.3px;height:176.6px;background-image:url(img/p0.jpg)"></div>
+   <div class="pop" id="pp1" style="left:133.6px;top:506.7px;width:132.3px;height:176.6px;background-image:url(img/p1.jpg)"></div>
+   <div class="pop" id="pp2" style="left:267.2px;top:506.7px;width:132.3px;height:176.6px;background-image:url(img/p2.jpg)"></div>
+   <div class="pop" id="pq0" style="left:0;top:684.6px;width:132.3px;height:109.3px;background-image:url(img/q0.jpg)"></div>
+   <div class="pop" id="pq2" style="left:267.2px;top:684.6px;width:132.3px;height:109.3px;background-image:url(img/q2.jpg)"></div>
+   <div class="pop" id="pbt" style="left:13px;top:325.4px;width:373px;height:33px;background-image:url(img/buttons.jpg)"></div>
+   <div class="pop" id="pst" style="left:110.6px;top:125.8px;width:282px;height:65px;background-image:url(img/stats.jpg)"></div>
+   <div class="pop" id="phl" style="left:91.1px;top:375.7px;width:55.5px;height:55.5px;border-radius:50%;background-image:url(img/hl.png);box-shadow:0 10px 30px rgba(0,0,0,.6)"></div>
+   <div class="pop" id="pnv" style="left:17.4px;top:798.2px;width:364.4px;height:47.7px;border-radius:24px;background-image:url(img/nav.jpg)"></div>
+   <div id="rings" style="left:55px;top:170.5px"></div>
+   <div id="iconA" style="left:24px;top:139.5px"></div>
+  </div>
+ </div>
+</div></div></div>
+
+<div id="B" class="scene"><div id="bgrows"></div><div id="camB"><div id="icon" class="c3">
+ <div id="ilays"></div><div class="iface" id="icK"><span>L</span></div><div class="iface" id="icF"></div>
+</div><div id="orbit" class="c3"></div></div></div>
+
+<div id="C" class="scene"><div id="camC"><div id="grpC" class="c3">
+ <div class="w" id="c1">yeah</div>
+ <div class="w" id="c2">we</div>
+ <div class="w box" id="c3">ride</div>
+ <div class="w" id="c4" style="color:#e0287f">through</div>
+ <div class="w" id="c5">the city</div>
+ <div id="cyl" class="c3"></div>
+ <div class="w" id="c6">I feel</div>
+ <div class="w" id="c7" style="color:#e0287f">alive</div>
+</div></div></div>
+
+<div id="D" class="scene"><div id="camD"><div id="grpD" class="c3">
+ <div class="n red" id="d1">WANTED</div>
+ <div class="n yel" id="d2">And I'm</div>
+ <div class="n blu" id="d3" style="font-size:118px">living</div>
+ <div class="n wht" id="d4" style="font-size:118px">fast</div>
+ <div class="n red" id="d5" style="font-size:150px">NO LIMITS</div>
+ <div id="drips" class="abs"></div>
+ <div class="n red" id="d6">life is a</div>
+ <div class="n red" id="d7">heist</div>
+</div></div><div id="bars"></div></div>
+
+<div id="E" class="scene"><div id="logo"><div id="lname"><span id="lav"></span>Sajjad <i>alSayyad</i></div><div id="lsub">@_97313_</div></div></div>
+
+<div id="flash"></div><div id="vig"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const D0=6.47,BT=0.6127, b=k=>D0+k*BT;
+const E={lin:x=>x,inC:x=>x*x*x,outC:x=>1-Math.pow(1-x,3),io:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,
+ outE:x=>x>=1?1:1-Math.pow(2,-10*x),inE:x=>x<=0?0:Math.pow(2,10*x-10),ioE:x=>x<=0?0:x>=1?1:x<.5?Math.pow(2,20*x-10)/2:(2-Math.pow(2,-20*x+10))/2,
+ outB:x=>{const c=1.7,d=c+1;return 1+d*Math.pow(x-1,3)+c*Math.pow(x-1,2)},outQ:x=>1-Math.pow(1-x,4)};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+function K(t,keys){ if(t<=keys[0][0])return keys[0][1]; for(let i=0;i<keys.length-1;i++){const[a,va]=keys[i],[bb,vb,e]=keys[i+1]; if(t<=bb){const p=(t-a)/(bb-a);return va+(vb-va)*(E[e||'io'])(p);}} return keys[keys.length-1][1];}
+function R(t,a,d,e){return (E[e||'outC'])(cl((t-a)/d));}
+// build phone slabs
+let s='';for(let i=-8;i<=8;i+=1)s+=`<div class="slab" style="transform:translateZ(${i}px)"></div>`;$('slabs').innerHTML=s;
+let rg='';[0,1,2].forEach(i=>rg+=`<div class="ring" id="rg${i}"></div>`);$('rings').innerHTML=rg;
+// icon layers
+let il='';for(let i=-12;i<=12;i+=3)il+=`<div class="ilay" style="transform:translateZ(${i}px)"></div>`;$('ilays').innerHTML=il;
+// bg rows
+let br='';for(let i=0;i<10;i++)br+=`<div class="bgrow" id="br${i}" style="top:${i*210-60}px">VICE CITY LEONIDA VICE CITY LEONIDA</div>`;$('bgrows').innerHTML=br;
+// orbit letters
+const OT='LEONIDA • VICE CITY • ';let ol='';[...OT].forEach((ch,i)=>ol+=`<div class="ol" data-i="${i}">${ch}</div>`);$('orbit').innerHTML=ol;
+const OLS=[...document.querySelectorAll('.ol')];
+// cylinder
+const NP=30,CR=560;let cy='';for(let i=0;i<NP;i++)cy+=`<div class="cp" style="transform:rotateY(${i*360/NP}deg) translateZ(${CR}px)"></div>`;
+const CW=[['VICE',0],['CITY',34],['NIGHTS',70],['★',112],['VICE',140],['CITY',174],['NIGHTS',210],['★',252],['VICE',280],['CITY',314]];
+CW.forEach(([w,a])=>cy+=`<div class="cw" data-a="${a}" style="transform:rotateY(${-a}deg) translateZ(${CR+2}px)">${w}</div>`);$('cyl').innerHTML=cy;
+// bars & drips
+let bs='';for(let i=0;i<7;i++)bs+=`<div class="bar" id="bar${i}" style="left:${70+i*150}px"></div>`;$('bars').innerHTML=bs;
+let dr='';[[20,1],[95,.6],[190,1.3],[300,.8],[420,1.1],[520,.5],[640,1.2],[760,.7],[860,1]].forEach(([x,l],i)=>dr+=`<div class="drip" data-l="${l}" style="left:${x}px;top:0"></div>`);$('drips').innerHTML=dr;
+const DRS=[...document.querySelectorAll('.drip')];
+function show(id,on){$(id).style.display=on?'block':'none';}
+function typed(el,full,t,a,cps){const n=Math.floor(cl((t-a)*cps,0,full.length));el.textContent=full.slice(0,Math.max(n,0));el.style.opacity=t<a?0:1;}
+
+window.seek=function(t){
+ const sc=t<4.02?'A':t<D0?'B':t<b(4)?'C':t<12.6?'D':'E';
+ ['A','B','C','D','E'].forEach(x=>show(x,x===sc));
+ $('flash').style.opacity=0;
+ if(sc==='A'){
+  // phone transform
+  const pin=R(t,0,1.1,'outC');
+  let rx=K(t,[[0,-25],[1.0,6,'outC'],[1.57,4],[2.18,40,'ioE'],[3.0,52,'io'],[4.02,58,'io']]);
+  let ry=K(t,[[0,400],[1.1,0,'outC'],[1.57,-8,'io'],[2.18,14,'ioE'],[3.0,-6,'io'],[4.02,-14,'io']]);
+  let rz=K(t,[[0,-55],[1.0,0,'outC'],[1.57,2],[2.18,-20,'ioE'],[3.0,-34,'io'],[4.02,-48,'io']]);
+  let tz=K(t,[[0,-2600],[1.0,0,'outE']]);
+  let tx=K(t,[[0,260],[1.0,0,'outC']]);
+  let ty=K(t,[[0,-180],[1.0,0,'outC'],[1.57,10],[2.18,120,'ioE'],[3.0,40,'io']]);
+  let scl=K(t,[[0,1],[1.0,1.3,'outC'],[1.57,1.36],[2.18,1.75,'ioE'],[2.55,3.1,'ioE'],[3.4,3.5,'io'],[4.02,4.6,'inC']]);
+  let fx=K(t,[[0,0],[2.18,0],[2.55,-10,'ioE'],[3.25,-60,'io'],[3.75,-145,'io']]);
+  let fy=K(t,[[0,0],[2.18,-30],[2.55,-270,'ioE'],[3.25,-250,'io'],[3.75,-263,'io']]);
+  $('phone').style.transform=`translate3d(${tx}px,${ty}px,${tz}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${scl}) translate(${-fx}px,${-fy}px)`;
+  $('Aglow').style.opacity=0.5+0.5*pin;
+  // pops lift
+  const P=[['pp0',1.62,120,-8],['pp1',1.66,170,4],['pp2',1.70,140,10],['pq0',1.74,80,-5],['pq2',1.78,95,7],['pbt',1.70,70,0],['pst',1.64,90,-3],['phl',1.76,130,0],['pnv',1.82,60,0]];
+  P.forEach(([id,a,h,r])=>{const up=R(t,a,0.35,'outB'),down=R(t,2.3,0.45,'io');const z=h*up*(1-down);$(id).style.transform=`translateZ(${z}px) rotateX(${-r*up*(1-down)}deg) rotateZ(${r*0.6*up*(1-down)}deg)`;$(id).style.opacity=z>0.5?1:0;});
+  $('scrDim').style.opacity=0.35*R(t,1.6,0.3)*(1-R(t,2.3,0.45));
+  // rings + icon
+  for(let i=0;i<3;i++){const p=R(t,3.3+i*0.07,0.4,'outB');const d=46+i*16;const el=$('rg'+i);el.style.width=el.style.height=d*2+'px';el.style.left=el.style.top=-d+'px';el.style.transform=`translateZ(${p*(4+i*10)}px) scale(${p})`;el.style.opacity=p>0.02?1-i*0.2:0;}
+  const ip=R(t,3.45,0.5,'outB');$('iconA').style.transform=`translateZ(${ip*70}px) rotateZ(${(1-ip)*-30}deg)`;$('iconA').style.opacity=ip>0.01?1:0;
+ }
+ if(sc==='B'){
+  const u=t-4.02;
+  for(let i=0;i<10;i++)$('br'+i).style.transform=`translateX(${(i%2?-1:1)*u*60-(i%2?0:300)}px)`;
+  const g=R(t,4.02,0.55,'outB');
+  const spin=K(t,[[4.02,-160],[4.6,0,'outC'],[5.7,25,'io'],[6.47,450,'inE']]);
+  const tilt=K(t,[[4.02,50],[4.6,-8,'outC'],[5.7,8,'io'],[6.47,-20,'inC']]);
+  const s=K(t,[[4.02,0.18],[4.6,1,'outB'],[5.7,1.12,'io'],[6.1,1.25],[6.47,0.35,'inE']]);
+  $('icon').style.transform=`translateY(${Math.sin(u*2.4)*10}px) rotateX(${tilt}deg) rotateY(${spin}deg) scale(${s})`;
+  const or=R(t,4.35,0.6,'outC'),oa=u*80+K(t,[[5.6,0],[6.47,260,'inE']]);
+  OLS.forEach((el,i)=>{const a=i*360/OLS.length+oa;el.style.transform=`rotateX(-14deg) rotateY(${a}deg) translateZ(${260+ (1-or)*200}px)`;el.style.opacity=or*(0.35+0.65*Math.max(0,Math.cos((a%360)*Math.PI/180)));});
+  $('orbit').style.transform=`rotateZ(-10deg) scale(${K(t,[[5.9,1],[6.47,0.4,'inE']])})`;
+  $('flash').style.opacity=K(t,[[6.3,0],[6.47,0.9,'inC']]);
+ }
+ if(sc==='C'){
+  const wl={c1:[-360,-260],c2:[60,-260],c3:[-300,-100],c4:[-200,70],c5:[-150,230],c6:[-400,470],c7:[60,470]};
+  for(const k in wl){$(k).style.left=wl[k][0]+'px';$(k).style.top=wl[k][1]+'px';}
+  typed($('c1'),'yeah',t,b(0),16);
+  const ap=(id,a,dx,rz)=>{const p=R(t,a,0.28,'outE');$(id).style.opacity=t<a?0:1;$(id).style.transform=`translate(${(1-p)*dx}px,0) rotateZ(${(1-p)*rz}deg) scale(${0.85+0.15*p})`;};
+  ap('c2',b(0.5),160,10);
+  const bx=R(t,b(1),0.22,'outE');$('c3').style.opacity=t<b(1)?0:1;$('c3').style.transform=`scaleX(${bx}) rotateZ(${(1-bx)*-6}deg)`;
+  ap('c4',b(1.5),500,-14);ap('c5',b(2),400,8);
+  // camera follow focus
+  const fx=K(t,[[b(0),-200],[b(0.5),40,'outC'],[b(1),-60,'outC'],[b(1.5),60,'outC'],[b(2),200,'outC'],[b(2.5),0,'outC'],[b(3),0],[b(3.5),-60,'outC']]);
+  const fy=K(t,[[b(0),-200],[b(1),-60,'outC'],[b(1.5),110,'outC'],[b(2),270,'outC'],[b(2.5),0,'outC'],[b(3),0],[b(3.5),540,'outC']]);
+  const crz=K(t,[[b(0),-24],[b(1),-12],[b(2),-4],[b(2.5),0],[b(3),0],[b(3.5),-10],[b(4),-4]]);
+  const cry=K(t,[[b(0),22],[b(2),-10],[b(2.5),0],[b(3),0],[b(4),12]]);
+  const cs=K(t,[[b(0),1.7],[b(2),1.3],[b(2.5),1.25],[b(3.5),1.35],[b(4),1.45]]);
+  $('grpC').style.transform=`rotateY(${cry}deg) rotateZ(${crz}deg) scale(${cs}) translate(${-fx}px,${-fy}px)`;
+  // words fade out when cylinder comes
+  const cOn=t>=b(2.5)&&t<b(3.5);
+  ['c1','c2','c3','c4','c5'].forEach(k=>{if(t>=b(2.5))$(k).style.opacity=0;});
+  $('cyl').style.display=cOn?'block':'none';
+  if(cOn){const p=(t-b(2.5))/BT;const op=R(t,b(2.5),0.16,'outE'),cls=R(t,b(3.35),0.15,'inC');
+   $('cyl').style.transform=`translate(0px,0px) rotateZ(-6deg) scaleY(${op*(1-cls)}) rotateY(${40-p*175}deg)`;}
+  ap('c6',b(3.5),-300,-12);ap('c7',b(3.75),300,10);
+  if(t<b(3.5)){$('c6').style.opacity=0;$('c7').style.opacity=0;}
+ }
+ if(sc==='D'){
+  const at=(id,a,dx,dy,rz,dur)=>{const p=R(t,a,dur||0.3,'outE');$(id).style.opacity=t<a?0:1;return p;};
+  const pos={d1:[-260,-200],d2:[-250,-120],d3:[-210,10],d4:[-130,128],d5:[-420,-60],d6:[-430,-80],d7:[70,-80]};
+  for(const k in pos){$(k).style.left=pos[k][0]+'px';$(k).style.top=pos[k][1]+'px';}
+  typed($('d1'),'WANTED',t,b(4),24);
+  const o1=R(t,b(4.5),0.2,'inC');$('d1').style.transform=`translateY(${-o1*200}px) scale(${1-o1*.4})`;$('d1').style.opacity=t<b(4)?0:1-o1;
+  let p=at('d2',b(4.5));$('d2').style.transform=`translateY(${(1-p)*90}px) rotateX(${(1-p)*-70}deg)`;
+  p=at('d3',b(5));$('d3').style.transform=`translateX(${(1-p)*420}px)`;
+  p=at('d4',b(5.5));$('d4').style.transform=`translateX(${(1-p)*-420}px) scale(${1+(1-p)*.5})`;
+  const out1=R(t,b(6)-0.08,0.12,'inC');[['d2',4.5],['d3',5],['d4',5.5]].forEach(([k,s])=>{if(t>=b(s)){$(k).style.opacity=1-out1;}});
+  p=at('d5',b(6),0,0,0,0.25);$('d5').style.transform=`scale(${1.6-0.6*E.outB(p)})`;
+  const dp=R(t,b(6.2),0.9,'outC');DRS.forEach(el=>{el.style.top='118px';el.style.height=(10+dp*120*(+el.dataset.l))+'px';el.style.opacity=t<b(6.2)?0:1;});
+  const out2=R(t,b(7),0.2,'inC');$('d5').style.opacity=t<b(6)?0:1-out2;$('drips').style.opacity=1-out2;$('drips').style.left='-450px';$('drips').style.top='-60px';
+  typed($('d6'),'life is a',t,b(7),26);
+  p=at('d7',b(7.5));$('d7').style.transform=`scale(${1.5-0.5*E.outB(p)})`;
+  const gry=K(t,[[b(4),18],[b(6),-6],[b(7),8],[12.6,-4]]),grz=K(t,[[b(4),-8],[b(6),2],[b(7),-6],[12.6,0]]),gs=K(t,[[b(4),1.55],[b(6),1.35],[b(7),1.15],[12.6,1.22]]);
+  const gfx=K(t,[[b(4),0],[b(7),0],[b(7.5),-40,'outC']]);
+  $('grpD').style.transform=`rotateY(${gry}deg) rotateZ(${grz}deg) scale(${gs}) translateX(${-gfx}px)`;
+  // bars
+  for(let i=0;i<7;i++){const bp=R(t,b(8)+i*0.025,0.4,'outB');$('bar'+i).style.transform=`translateY(${-2700+bp*2700}px)`;}
+  const bl=R(t,12.05,0.45,'inC');document.querySelectorAll('#D .n,#D .bar,#drips').forEach(el=>el.style.filter=bl>0?`blur(${bl*30}px)`:'none');$('D').style.opacity=1-R(t,12.3,0.3,'inC');
+ }
+ if(sc==='E'){
+  const p=R(t,12.6,0.55,'outC');
+  $('logo').style.filter=`blur(${(1-p)*24}px)`;$('logo').style.transform=`scale(${1.12-0.12*p})`;$('logo').style.opacity=p;
+  $('lsub').style.letterSpacing=(18+ (1-R(t,12.7,1.4,'outC'))*20)+'px';
+ }
+};
+window.fontsReady=document.fonts.load('150px IB').then(()=>document.fonts.ready);
+</script></body></html>
