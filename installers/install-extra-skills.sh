@@ -70,4 +70,30 @@ need_el=0; for s in "${EL[@]}"; do have "$s" || need_el=1; done
 [ $need_el = 1 ] && fetch EL4CTEO/blender-skills 9e2c3aa216bafc7561287b1dcd3a40a09e69f508 "$WORK/el" && for s in "${EL[@]}"; do have "$s" || put "$WORK/el/skills/$s"; done
 el_ok=1; for s in "${EL[@]}"; do have "$s" || el_ok=0; done
 [ $el_ok = 1 ] && ok "blender-* من el4cteo (${#EL[@]} مهارة: rigging، animation، تعابير الوجه، toon، إضاءة، رندر...)" || bad "blender-* من el4cteo"
+# ── مهارات تُنزَّل من مصدرها كل جلسة على commit مثبّت (ديسمبر 2026، راجعتها كلها: MIT) ──
+# upd: إذا تغيّر الفرع الرئيسي في المصدر يطبع «تحديث متوفر» في سجل التركيب، فأراجع الفرق أمنياً ثم أرفع الرقم.
+upd(){ local h; h=$(git ls-remote "https://github.com/$1" HEAD 2>/dev/null | cut -c1-40); [ -n "$h" ] && [ "$h" != "$2" ] && echo "↑ تحديث متوفر: $1 ($2 → $h) — راجع الفرق قبل رفع الرقم"; }
+# vox-explainer-atlas (CK42BB): فيديو شرح بأسلوب Vox عبر Atlas Cloud (مدفوع، مفتاح ATLASCLOUD_API_KEY). نصوص فقط. يُعاد تسميتها لأن vox-explainer موجودة من مهارات الحرفة.
+if ! have vox-explainer-atlas; then
+  fetch CK42BB/vox-explainer-skill 7003225dc3ed1dee9e2ef8b91b05b82c04691aa9 "$WORK/vx" && mkdir -p "$WORK/vxs" && rm -rf "$WORK/vx/.git" && cp -R "$WORK/vx" "$WORK/vxs/vox-explainer-atlas" \
+    && sed -i '0,/^name: vox-explainer$/s//name: vox-explainer-atlas/' "$WORK/vxs/vox-explainer-atlas/SKILL.md" && put "$WORK/vxs/vox-explainer-atlas"
+fi
+have vox-explainer-atlas && ok "vox-explainer-atlas (يحتاج مفتاح Atlas Cloud وموافقة على التكلفة)" || bad "vox-explainer-atlas"
+upd CK42BB/vox-explainer-skill 7003225dc3ed1dee9e2ef8b91b05b82c04691aa9
+# claude-drawing (cloveric): رسم بالكود بـ83 ستايلاً (numpy + Pillow فقط، بلا شبكة). نترك examples (156MB صور GIF).
+if ! have claude-drawing; then
+  if fetch cloveric/claude-drawing-skill 6af36dc717b63d6ddafb54d2eaa120cacd99ab4d "$WORK/cd"; then
+    mkdir -p "$WORK/cds/claude-drawing" && for x in SKILL.md README.md LICENSE requirements.txt lib; do cp -R "$WORK/cd/$x" "$WORK/cds/claude-drawing/"; done
+    sed -i '0,/^name: .*$/s//name: claude-drawing/' "$WORK/cds/claude-drawing/SKILL.md"; put "$WORK/cds/claude-drawing"
+  fi
+fi
+have claude-drawing && ok "claude-drawing (رسم إجرائي بـ83 ستايلاً)" || bad "claude-drawing"
+upd cloveric/claude-drawing-skill 6af36dc717b63d6ddafb54d2eaa120cacd99ab4d
+# bang-motion (bangtutorial): موشن سينمائي بـHTML+GSAP(+Three.js)، explainer وopener وكارتون. السكربتات محلية (خادم على 127.0.0.1، puppeteer)؛ القوالب تجلب GSAP من CDN.
+if ! have bang-motion; then
+  fetch bangtutorial/bang-motion c1aa65e921c970d858705fcb4a53a8294d1a4131 "$WORK/bm" && rm -rf "$WORK/bm/.git" "$WORK/bm/.claude-plugin" && mkdir -p "$WORK/bms" && cp -R "$WORK/bm" "$WORK/bms/bang-motion" && put "$WORK/bms/bang-motion"
+fi
+have bang-motion && ok "bang-motion (موشن HTML+GSAP سينمائي، نصوصه بالإندونيسية)" || bad "bang-motion"
+upd bangtutorial/bang-motion c1aa65e921c970d858705fcb4a53a8294d1a4131
+
 exit $FAIL
