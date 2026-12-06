@@ -1,0 +1,101 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+body.ghost{background:#000}
+#band{position:absolute;left:0;top:656px;width:1080px;height:607px;overflow:hidden}
+.fig{position:absolute;transform-origin:50% 100%;will-change:transform}
+.fig img{display:block;width:100%;height:auto}
+.hud{position:absolute;font-family:'JetBrains Mono',monospace;color:#ff7a2f;font-size:17px;letter-spacing:1px;white-space:nowrap;text-shadow:0 0 8px rgba(255,110,40,.6)}
+.hud b{color:#fff;font-weight:700}
+.br{position:absolute;border:2px solid #ff7a2f;box-shadow:0 0 10px rgba(255,110,40,.5)}
+.tag{position:absolute;font-family:'Inter Display','Inter',sans-serif;font-weight:900;color:#fff;letter-spacing:2px;text-shadow:0 4px 18px rgba(0,0,0,.8)}
+.tag i{font-style:normal;color:#ff7a2f}
+.eye{position:absolute;width:0;height:0}
+.eye:before{content:'';position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffd2a0 8%,#ff7a2f 22%,rgba(255,90,20,.35) 45%,transparent 70%)}
+.eye:after{content:'';position:absolute;left:-150px;top:-2px;width:300px;height:4px;background:linear-gradient(90deg,transparent,#ffb070,#fff,#ffb070,transparent);filter:blur(1px)}
+.scan{position:absolute;left:0;right:0;height:3px;background:#ffb070;box-shadow:0 0 18px 4px #ff7a2f}
+</style></head><body><div id="band"></div>
+<script>
+const G=location.hash==='#ghost'; if(G)document.body.className='ghost';
+const band=document.getElementById('band'), BT=0;
+const cl=x=>Math.max(0,Math.min(1,x)), oc=x=>1-Math.pow(1-x,3), ob=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const hash=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)};
+function el(tag,cls,html,parent=band){const e=document.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;parent.appendChild(e);return e}
+// image natural sizes
+const IM={A:{w:788,h:1548,eyes:[[478,355],[656,318]]},B:{w:1438,h:1910,eyes:[[821,236],[985,242]]}};
+function mkFig(k){const d=el('div','fig');const i=el('img','',null,d);i.src=k+'.png';d.style.display='none';return d}
+const NORMAL_FILT='grayscale(1) sepia(.28) saturate(1.5) hue-rotate(-12deg) contrast(1.18) brightness(.92) drop-shadow(0 0 2px rgba(255,140,60,.9)) drop-shadow(0 0 14px rgba(255,100,30,.55))';
+const SIL_FILT='brightness(.08) contrast(1.4) drop-shadow(0 0 2px #ff8a3a) drop-shadow(0 0 16px rgba(255,110,40,.85))';
+// scenes: k, x,y (band px, top-left), s scale, a,b times
+const S=[
+ {k:'A',x:40, y:130,s:.52,a:4.40,b:7.75,filt:NORMAL_FILT,lock:5.18,label:['SUBJECT_01','sparks of AGI: <b>DETECTED</b>']},
+ {k:'A',x:700,y:150,s:.46,a:13.00,b:15.22,filt:NORMAL_FILT,tag:['SERVANT',13.80]},
+ {k:'B',x:560,y:215,s:.36,a:15.20,b:17.45,filt:NORMAL_FILT,slam:true,tag:['BOSS',15.64],label:['SUBJECT_02','access level: <b>ROOT</b>']},
+ {k:'A',x:-30,y:250,s:.42,a:22.10,b:25.40,filt:SIL_FILT,beats:[22.12,23.04,23.42,23.60,24.34,24.72,25.04]},
+ {k:'B',x:700,y:290,s:.30,a:22.10,b:25.40,filt:SIL_FILT,beats:[22.12,23.04,23.42,23.60,24.34,24.72,25.04]},
+ {k:'A',x:30,y:20,s:.30,a:28.75,b:29.75,filt:'grayscale(1) sepia(1) hue-rotate(60deg) saturate(4) contrast(1.4)',flash:true},
+ {k:'B',x:760,y:30,s:.22,a:28.75,b:29.75,filt:'grayscale(1) sepia(1) hue-rotate(60deg) saturate(4) contrast(1.4)',flash:true},
+];
+// ghost finale (rendered in ghost pass, screen-blended) + eyes (normal pass)
+const GH=[{k:'A',x:-60,y:-40,s:.86},{k:'B',x:-120,y:-20,s:.98}];
+const GA=32.20, GB=38.12, EYE=34.78;
+if(!G)S.forEach(sc=>{sc.d=mkFig(sc.k);sc.d.style.width=IM[sc.k].w*sc.s+'px';
+ if(sc.label){sc.br=el('div','br');sc.hl=el('div','hud',`${sc.label[0]}<br>${sc.label[1]}`)}
+ if(sc.tag){sc.tg=el('div','tag',sc.tag[0]==='BOSS'?'<i>THE</i> BOSS':sc.tag[0])}
+ if(sc.lock){sc.sc=el('div','scan')}});
+if(G){GH.forEach(g=>{g.d=mkFig(g.k);g.d.style.width=IM[g.k].w*g.s+'px';g.d.style.left=g.x+'px';g.d.style.top=g.y+'px';g.d.style.transformOrigin='50% 30%'})}
+const EYES=[];if(!G){GH.forEach(g=>IM[g.k].eyes.forEach(e=>EYES.push({x:g.x+e[0]*g.s,y:g.y+e[1]*g.s,el:el('div','eye')})));}
+const ebr=G?[]:GH.map(()=>el('div','br')); const ehud=G?[]:['SUBJECT_01 · SHINIGAMI EYES <b>ONLINE</b>','SUBJECT_02 · SHINIGAMI EYES <b>ONLINE</b>'].map(t=>el('div','hud',t));
+function seek(t){
+ if(G){ // ghost faces
+  const i=oc(cl((t-GA)/1.2)), o=cl((t-(GB-0.6))/0.6), pulse=t>EYE?0.12*Math.exp(-(t-EYE)*3):0;
+  GH.forEach((g,n)=>{g.d.style.display=(t>GA&&t<GB)?'block':'none';
+   const side=n?1:-1; const op=(n?0.42:0.46)*i*(1-o)+pulse;
+   g.d.style.opacity=op; g.d.style.filter='grayscale(1) contrast(1.35) brightness(.95)';
+   const drift=(t-GA)*6; g.d.style.transform=`translateX(${side*(1-i)*60+side*drift*0.3}px) scale(${1.04-0.04*i+(t-GA)*0.006})`;
+   // only keep the face half: left face for A, right for B
+   const m=n?'linear-gradient(90deg,transparent 50%,#000 64%)':'linear-gradient(90deg,#000 45%,transparent 68%)';g.d.style.webkitMaskImage=m;g.d.style.maskImage=m;});
+  return;}
+ S.forEach(sc=>{const on=t>=sc.a&&t<sc.b; sc.d.style.display=on?'block':'none';
+  [sc.br,sc.hl,sc.tg,sc.sc].forEach(e=>e&&(e.style.display=on?'block':'none')); if(!on)return;
+  const u=t-sc.a, left=sc.b-t, W=IM[sc.k].w*sc.s, H=IM[sc.k].h*sc.s;
+  let op=1, tx=0, ty=0, sk=0, s=1, clip='';
+  if(sc.flash){ // fast glitch flash
+   const f=Math.floor(t*30); op=hash(f+(sc.k==='B'?7:0))>.35?1:0; tx=(hash(f*3)-.5)*30; ty=(hash(f*5)-.5)*14;
+  } else if(sc.slam){ const p=cl(u/0.28); s=1.35-0.35*oc(p); op=cl(u/0.08); ty=(1-oc(p))*-40;
+  } else { // hologram boot: reveal bottom->top with scanline
+   const p=oc(cl(u/0.55)); clip=`inset(${(1-p)*100}% 0 0 0)`; op=cl(u/0.1)*(u<0.6?(hash(Math.floor(t*30))>.25?1:.35):1);
+   if(sc.sc){sc.sc.style.top=(sc.y+H*(1-p))+'px';sc.sc.style.left=sc.x+'px';sc.sc.style.width=W+'px';sc.sc.style.right='auto';sc.sc.style.opacity=u<0.6?1:0}
+  }
+  if(sc.beats){ // silhouettes punch on beats
+   let k=0; sc.beats.forEach(b=>{if(t>=b)k=Math.max(k,Math.exp(-(t-b)*9))}); s=1+0.05*k; tx=(sc.k==='A'?-1:1)*(1-oc(cl(u/0.4)))*120;
+   op=cl(u/0.12);}
+  // exit glitch
+  if(left<0.28&&!sc.flash){const f=Math.floor(t*30); op*=hash(f)>.4?1-cl((0.28-left)/0.28)*0.6:0; tx+=(hash(f*7)-.5)*40; sk=(hash(f*11)-.5)*14}
+  // idle float
+  if(!sc.beats&&!sc.flash&&!sc.slam) ty+=Math.sin(u*2.2)*4;
+  sc.d.style.left=sc.x+'px'; sc.d.style.top=sc.y+'px'; sc.d.style.opacity=op; sc.d.style.filter=sc.filt;
+  sc.d.style.clipPath=clip; sc.d.style.transform=`translate(${tx}px,${ty}px) skewX(${sk}deg) scale(${s})`;
+  if(sc.lock){ // eye lock brackets
+   const e=IM[sc.k].eyes, cx=sc.x+(e[0][0]+e[1][0])/2*sc.s, cy=sc.y+(e[0][1]+e[1][1])/2*sc.s+ty;
+   const lp=cl((t-sc.lock+0.15)/0.3), w=170+(1-oc(lp))*260, h=70+(1-oc(lp))*120;
+   sc.br.style.display=t>sc.lock-0.15?'block':'none'; Object.assign(sc.br.style,{left:cx-w/2+'px',top:cy-h/2+'px',width:w+'px',height:h+'px',opacity:op*(lp<1?(hash(Math.floor(t*30))>.3?1:.2):1)});
+   sc.hl.style.display=t>sc.lock?'block':'none'; Object.assign(sc.hl.style,{left:cx-w/2+'px',top:cy+h/2+10+'px',opacity:op*cl((t-sc.lock)/0.2)});
+   sc.hl.innerHTML=`${sc.label[0]}<br>${sc.label[1].slice(0,Math.floor(cl((t-sc.lock)/0.5)*sc.label[1].length+ (sc.label[1].indexOf('<')>=0?20:0)))}`.replace(/<b>([^<]*)$/,'<b>$1</b>');
+  } else if(sc.hl){ const lp=cl((t-sc.tag[1])/0.25);
+   Object.assign(sc.br.style,{left:sc.x+W*0.33+'px',top:sc.y+8+'px',width:W*0.38+'px',height:W*0.38*1.05+'px',opacity:op*lp});
+   Object.assign(sc.hl.style,{left:sc.x+W*0.33+'px',top:sc.y-48+'px',opacity:op*lp});}
+  if(sc.tg){ const lp=cl((t-sc.tag[1])/0.18), big=sc.tag[0]==='BOSS';
+   Object.assign(sc.tg.style,{left:(big?sc.x+W*0.18:sc.x+W*0.08)+'px',top:(big?sc.y+W*0.52:sc.y+W*0.95)+'px',fontSize:(big?64:44)+'px',opacity:op*lp,transform:`scale(${1.4-0.4*ob(lp)})`});}
+ });
+ // finale eyes
+ const eOn=t>EYE-0.05&&t<GB, ig=cl((t-EYE)/0.12), fl=t>EYE?Math.exp(-(t-EYE)*2.5):0, o=cl((t-(GB-0.6))/0.6);
+ EYES.forEach((e,n)=>{e.el.style.display=eOn?'block':'none'; const s=(0.55+0.45*ig)*(1+1.2*fl)*(0.92+0.08*Math.sin(t*9+n));
+  Object.assign(e.el.style,{left:e.x+'px',top:e.y+'px',opacity:ig*(1-o)*(0.75+0.25*hash(Math.floor(t*15)+n)),transform:`scale(${s})`})});
+ GH.forEach((g,n)=>{const e=IM[g.k].eyes, cx=g.x+(e[0][0]+e[1][0])/2*g.s, cy=g.y+(e[0][1]+e[1][1])/2*g.s, lp=cl((t-EYE-0.1)/0.35), w=(e[1][0]-e[0][0])*g.s+150+(1-oc(lp))*200, h=110+(1-oc(lp))*90;
+  const on=t>EYE+0.1&&t<GB; ebr[n].style.display=ehud[n].style.display=on?'block':'none';
+  Object.assign(ebr[n].style,{left:cx-w/2+'px',top:cy-h/2+'px',width:w+'px',height:h+'px',opacity:(1-o)*(lp<1?(hash(Math.floor(t*30)+n)>.3?1:.2):1)});
+  Object.assign(ehud[n].style,{left:(n?cx-w/2-10:cx-w/2)+'px',top:cy+h/2+10+'px',opacity:(1-o)*cl((t-EYE-0.3)/0.3),fontSize:'15px'});});
+}
+window.seek=seek; window.ready=Promise.all([...document.images].map(i=>i.decode())).then(()=>document.fonts.load('900 64px "Inter Display"')).then(()=>document.fonts.load('17px "JetBrains Mono"'));
+</script></body></html>
