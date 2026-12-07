@@ -273,6 +273,15 @@ def keep(el, upto):
                 pPr.insert(0, OxmlElement('w:keepNext'))
 
 
+for el in d.element.body.findall(qn('w:tbl')):  # floating template tables overlap when text grows: make them inline
+    tp = el.find(qn('w:tblPr'))
+    for e in tp.findall(qn('w:tblpPr')) + tp.findall(qn('w:tblOverlap')):
+        tp.remove(e)
+    if tp.find(qn('w:jc')) is None:
+        jc = OxmlElement('w:jc'); jc.set(qn('w:val'), 'center')
+        tw = tp.find(qn('w:tblW'))
+        tw.addnext(jc) if tw is not None else tp.append(jc)
+
 for el in d.element.body.findall(qn('w:tbl')):
     n = len(el.findall(qn('w:tr')))
     keep(el, n - 1 if n <= 4 else 2)
@@ -285,6 +294,7 @@ def page_break_before(el):
     pPr.insert(0, OxmlElement('w:pageBreakBefore'))
 
 
+page_break_before(CONT._tbl)
 page_break_before(SKILL._tbl)
 page_break_before(ref_tbl)
 

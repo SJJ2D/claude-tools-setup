@@ -169,8 +169,8 @@ page(5, 'قائمة التسوق و«ميزان الفطور»', '',
      '<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">بطاقة «ميزان الفطور» (لمدقق الطاقة)</h2><span class="lbl" style="background:#D9483B">ضع ✓</span></div>'
      f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:3mm 0">{bal}</div>'
      '<p><span class="box"></span> لا يوجد صنف «أحيانًا» &nbsp;&nbsp; <span class="box"></span> المجموع ضمن الميزانية &nbsp;&nbsp; <span class="box"></span> حققنا الشرط الخاص</p>'
-     '<p style="margin-top:2mm"><b>المتحدث:</b> «اخترنا … لأنه …، واخترنا … لأنه …».</p></div>',
-     use='<b>الاستخدام:</b> ورقة لكل مجموعة. أمين الصندوق يكتب الأسعار ويجمعها قبل خروج المشتري، ومدقق الطاقة يطابق الصينية مع البطاقة. الورقة دليل على الهدف 3 (الحساب) والهدف 2 (الشروط والتبرير).')
+     '<p style="margin-top:2mm"><b>المتحدث:</b> (اخترنا ... لأنه ...، واخترنا ... لأنه ...).</p></div>',
+     use='<b>الاستخدام:</b> ورقة لكل مجموعة. أمين الصندوق يكتب الأسعار ويجمعها قبل خروج المشتري، ومدقق الطاقة يطابق الصينية مع البطاقة. الورقة دليل على الهدف 2: الأجزاء الأربعة، والميزانية، والشرط الخاص.')
 
 # ───── A6 + A7 on one page
 faces = ''.join(f'<div style="text-align:center"><svg viewBox="-40 -40 80 80" style="width:30mm;height:30mm"><circle r="34" fill="#fff" stroke="{c}" stroke-width="5"/><circle cx="-11" cy="-8" r="4" fill="#13262B"/><circle cx="11" cy="-8" r="4" fill="#13262B"/><path d="{m}" stroke="#13262B" stroke-width="4" fill="none" stroke-linecap="round"/></svg><div style="font:700 12pt Plex">{t}</div></div>'
@@ -185,7 +185,7 @@ page(6, 'مقياس «جربتها» · بطاقة الخروج', '',
      '<div style="display:flex;justify-content:space-between"><h2 style="margin:0">الملحق 7: بطاقة الخروج «صينيتي للغد»</h2><span>اسمي: <span class="line"></span></span></div>'
      f'<p style="margin:2mm 0">ارسم أو اكتب فطورك المتوازن لغد في الصينية.</p><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3mm">{tray}</div>'
      '<p style="margin-top:3mm">أهم جزء في صينيتي هو <span class="line"></span> لأنه <span class="line" style="min-width:70mm"></span></p></div>',
-     use='<b>الاستخدام:</b> «جربتها» بعد لقمة التذوق (الهدف 4). بطاقة الخروج فردية في الختام (الهدفان 1 و2): المعيار أربعة أجزاء دون صنف «أحيانًا»؛ من لا يحققه يُدعم فرديًا في اليوم التالي.',
+     use='<b>الاستخدام:</b> مقياس جربتها بعد لقمة التذوق (الهدف 3). بطاقة الخروج فردية في الختام (الهدفان 1 و2): المعيار أربعة أجزاء دون صنف من أطعمة أحيانًا، ومن لا يحققه يُدعم فرديًا في اليوم التالي.',
      label='الملحقان 6 و7')
 
 # ───── A8 family letter
@@ -214,14 +214,14 @@ page(8, 'تقويم «أسبوع الفطور البطل»', 'اسمي: <span cl
      '<p>1. أي جزء كان الأسهل في فطور طفلكم هذا الأسبوع؟ <span class="line" style="min-width:50mm"></span></p>'
      '<p>2. هل لاحظتم تغيّرًا في اختيار طفلكم للمشروب؟ <span class="box"></span> نعم <span class="box"></span> قليلًا <span class="box"></span> لا</p>'
      '<p>3. ما الذي يساعدكم لتسهيل الفطور المتوازن؟ <span class="line" style="min-width:60mm"></span></p></div>',
-     use='<b>الاستخدام:</b> أداة متابعة الهدفين السلوكيين. يُعاد التقويم يوم الخميس؛ يحسب المعلم الأيام التي فيها 3 أجزاء فأكثر، ويتواصل بلطف دون لوم مع من يحتاج.')
+     use='<b>الاستخدام:</b> أداة متابعة نقل التعلم إلى البيت. يُعاد التقويم يوم الخميس، و يحسب المعلم الأيام التي فيها 3 أجزاء فأكثر، ويتواصل بلطف دون لوم مع من يحتاج.')
 
 # ───── A9 assessment
 key = ' · '.join(f'{nm}: {p}' for k, nm, p, *_ in ITEMS)
-ck = '<table class="tight" style="font-size:9pt"><tr><th style="width:6%">#</th><th style="width:26%">اسم التلميذ</th><th>التصنيف (من 8)</th><th>التبرير «لأنه»</th><th>الألواح (من 3)</th><th>القرار</th></tr>' + ''.join(f'<tr><td style="text-align:center;height:5.9mm">{i}</td><td></td><td></td><td></td><td></td><td></td></tr>' for i in range(1, 25)) + '</table>'
+ck = '<table class="tight" style="font-size:9pt"><tr><th style="width:6%">#</th><th style="width:26%">اسم التلميذ</th><th>التصنيف على السفرة (من 1)</th><th>التبرير (أضع ... لأنه ...)</th><th>الألواح (من 4)</th><th>القرار</th></tr>' + ''.join(f'<tr><td style="text-align:center;height:5.9mm">{i}</td><td></td><td></td><td></td><td></td><td></td></tr>' for i in range(1, 25)) + '</table>'
 page(9, 'قائمة رصد «سفرة الفطور» والتحقق بالألواح', '',
      ck + f'<p style="font-size:8.5pt;line-height:1.5;margin-top:2mm"><b>مفتاح التصنيف:</b> {key}. (الحليب «بناء» لا «ماء»، والتمر «وقاية».)</p>',
-     use='<b>الهدف 1.</b> المعيار: 7 من 8 في التصنيف و3 من 3 في التحقق. <b>القرار:</b> إذا أخطأ ربع الصف في جزء ما، يُعاد شرحه فورًا بمثال جديد قبل النشاط 2.', label='الملحق 9-أ')
+     use='<b>الهدف 1.</b> المعيار: 4 إجابات صحيحة من 5 (بطاقة السفرة والألواح الأربعة معًا). <b>القرار:</b> إذا أخطأ ربع الصف في جزء ما، يُعاد شرحه فورًا بمثال جديد قبل النشاط 2.', label='الملحق 9-أ')
 
 crit = [('الأجزاء الأربعة', 'الأجزاء الأربعة كاملة دون «أحيانًا»', 'ثلاثة أجزاء، أو أربعة مع صنف «أحيانًا»', 'جزءان أو أقل'),
         ('الحساب والميزانية', 'جمع صحيح ضمن الميزانية', 'خطأ بسيط في الجمع مع البقاء ضمن الميزانية', 'تجاوز الميزانية أو جمع غير مكتمل'),
@@ -229,11 +229,11 @@ crit = [('الأجزاء الأربعة', 'الأجزاء الأربعة كام�
         ('التبرير الشفهي', 'سببان صحيحان يربطان الصنف بوظيفته', 'سبب واحد صحيح', 'لا تبرير أو تبرير غير صحيح')]
 rub = '<table><tr><th style="width:18%">المعيار</th><th>3 (متقن)</th><th>2 (نامٍ)</th><th>1 (بادئ)</th></tr>' + ''.join(f'<tr><td style="font-weight:700">{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>' for a, b, c, d in crit) + '</table>'
 grp = '<table style="margin-top:3mm;text-align:center"><tr><th>المجموعة</th>' + ''.join(f'<th>{c[0]}</th>' for c in crit) + '<th>المجموع /12</th><th>القرار</th></tr>' + ''.join(f'<tr><td style="height:8mm">{i}</td>' + '<td></td>' * 6 + '</tr>' for i in range(1, 7)) + '</table>'
-log = '<table style="margin-top:2mm;font-size:9pt"><tr><th style="width:14%">التاريخ</th><th style="width:20%">التلميذ (رمز)</th><th>الملاحظة (جوع، تعب، رفض متكرر…)</th><th style="width:24%">الإجراء / الإحالة</th></tr>' + ''.join('<tr><td style="height:8mm"></td><td></td><td></td><td></td></tr>' for _ in range(5)) + '</table>'
+log = '<table style="margin-top:2mm;font-size:9pt"><tr><th style="width:14%">التاريخ</th><th style="width:20%">التلميذ (رمز)</th><th>الملاحظة (جوع، تعب، رفض متكرر وغيرها)</th><th style="width:24%">الإجراء / الإحالة</th></tr>' + ''.join('<tr><td style="height:8mm"></td><td></td><td></td><td></td></tr>' for _ in range(5)) + '</table>'
 page(9, 'سلّم تقدير الصينية · سجل الملاحظة', '', rub + grp
      + '<p style="font-size:9.5pt;margin-top:2mm"><b>المعيار:</b> 9 من 12 فأكثر وسببان صحيحان. <b>القرار:</b> المجموعة دون المعيار تراجع جزءًا واحدًا بسؤال موجّه: «أي جزء ينقص صينيتكم؟».</p>'
      '<h2>9-ج سجل الملاحظة والمتابعة (سري، لا يُعرض)</h2>' + log
-     + '<p style="font-size:9pt;color:#6b6152;margin-top:2mm">يُكتب رمز لا اسم. المسار: رصد ← دعم في الصف ← إحالة سرية للأخصائي/الممرضة ← تواصل مع الأسرة ← متابعة.</p>',
+     + '<p style="font-size:9pt;color:#6b6152;margin-top:2mm">يُكتب رمز لا اسم. المسار: يرصد المعلم، ثم يدعم الطفل في الصف، ثم يحيله بسرية إلى الأخصائي أو الممرضة، ثم يتواصل مع الأسرة ويتابع.</p>',
      use='<b>الهدف 2.</b> يستخدمه المعلم أثناء جولة الصواني، ويعطي كل مجموعة تغذية راجعة من المعيار الأضعف لديها.', label='الملحقان 9-ب و9-ج')
 
 # ───── A10 allergy form
@@ -275,7 +275,7 @@ page(11, 'مخطط ترتيب الصف ومسار الطوارئ', '',
      '<tr><td>الحركة</td><td>المشتري وحده يتحرك، مجموعتان في كل دورة بإشارة «المؤقت»، ولا ركض.</td></tr>'
      '<tr><td>النظافة</td><td>غسل اليدين عند الدخول وقبل التذوق؛ التحضير بقفازين وأكواب فردية مغطاة باردة.</td></tr>'
      '<tr><td>الطوارئ</td><td>حقيبة الإسعافات ظاهرة، وأرقام الممرضة والإدارة معلّقة، وأدوية الحساسية في مكان معروف، والممر إلى باب الإخلاء خالٍ.</td></tr></table>',
-     use='<b>الاستخدام:</b> يُرتّب الصف قبل الحصة وفق المخطط (م1–م6 طاولات المجموعات). المخطط إرشادي ويُكيّف مع مساحة الصف الفعلية.')
+     use='<b>الاستخدام:</b> يُرتّب الصف قبل الحصة وفق المخطط (م1 إلى م6 طاولات المجموعات). المخطط إرشادي ويُكيّف مع مساحة الصف الفعلية.')
 
 # ───── A12 game
 qr = b64(f'{ROOT}/deck/img/qr_game.png')
@@ -301,5 +301,6 @@ html = (f'<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><
         "document.querySelectorAll('.icon[data-i]').forEach(e=>{e.style.display='inline-block';e.innerHTML=SOUQ_ART.orderIcon?SOUQ_ART.orderIcon(e.dataset.i):''});"
         "document.querySelectorAll('.icon[data-p]').forEach(e=>{e.style.display='inline-block';e.innerHTML=SOUQ_ART.icon(e.dataset.p)});"
         '</script></body></html>')
+html = html.replace('«', '(').replace('»', ')').replace('…', '...').replace(' ← ', '، ثم ')
 open(f'{ROOT}/appx/appx.html', 'w', encoding='utf-8').write(html)
 print('pages', len(P))
