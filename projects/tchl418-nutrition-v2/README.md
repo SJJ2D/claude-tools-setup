@@ -4,7 +4,7 @@ Sources for the individual project, parts B and C (lesson plan, deck, speaking g
 
 - `SPEC.md`: the shared data for the plan, deck, appendices and game (items, prices, order cards, visual identity).
 - `plan_content.py` and `build_plan.py`: fill the plan into the user's template (`in/template.docx`) with python-docx, then export to PDF.
-- `script.py`: the presentation script (16 slides, about 9:45).
+- `script.py`: the presentation script (17 slides, about 9:35).
 - `deck/`:
   - `build_deck.py`: the HTML deck.
   - `shoot.js`: renders each slide to PNG.
