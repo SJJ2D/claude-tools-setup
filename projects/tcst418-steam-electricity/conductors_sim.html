@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر الموصلات والعوازل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@500;700;800&display=swap">
+<style>
+/* VOICE everyday, for grade-3 pupils on a classroom screen: bright, few words, big targets
+   IDEA a school science bench: a real battery-and-lamp circuit with a gap you fill with objects
+   PICTURE the live circuit, large: lamp glows and current dots run only when a conductor sits in the gap
+   COLOUR warm white bench, ink brown-black, copper orange wires, lamp yellow, blue for conductors, red for insulators
+   TYPE Baloo Bhaijaan 2 for titles, Tajawal for text
+   LAYOUT laptop: circuit left of material tray + result; phone: title, circuit, tray, result stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#17140f);--card:light-dark(#ffffff,#221e17);--ink:light-dark(#231c14,#f4ece0);--mut:light-dark(#6b5d4d,#b9ab98);--line:light-dark(#e7dcc8,#3a3226);--cu:#d9772b;--lamp:#ffc928;--con:light-dark(#1565c0,#64a8f0);--ins:light-dark(#c62828,#ef6b6b);--conbg:light-dark(#e6f0fb,#14263a);--insbg:light-dark(#fdeaea,#3a1818);--band:light-dark(#fdf0db,#211a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,'Noto Kufi Arabic',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo Bhaijaan 2',Tajawal,sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,46px)}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:12px}
+h3{font-size:22px}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);border-bottom:1px solid var(--line)}
+.top p{margin:6px 0 0;color:var(--mut);font-size:18px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+nav a{padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:16px}
+nav a:hover,nav a:focus-visible{border-color:var(--cu);outline:none}
+.lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.fig{position:relative;aspect-ratio:600/380}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.status{margin-top:12px;border-radius:16px;padding:14px 16px;font-size:20px;font-weight:800;text-align:center;min-height:62px;display:flex;align-items:center;justify-content:center}
+.s0{background:var(--band);color:var(--mut)}
+.s1{background:var(--conbg);color:var(--con)}
+.s2{background:var(--insbg);color:var(--ins)}
+.tray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mat{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 17px Tajawal,sans-serif;cursor:pointer;text-align:start}
+.mat:hover{border-color:var(--cu)}
+.mat:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.mat[aria-pressed=true]{border-color:var(--cu);background:var(--band)}
+.mat i{width:34px;height:24px;border-radius:6px;flex:none;border:1px solid #0003}
+.mat small{display:block;font-weight:500;color:var(--mut);font-size:14px}
+.mat.c::after,.mat.n::after{margin-inline-start:auto;font-size:14px;font-weight:800;padding:2px 8px;border-radius:99px}
+.mat.c::after{content:"موصلة";background:var(--conbg);color:var(--con)}
+.mat.n::after{content:"عازلة";background:var(--insbg);color:var(--ins)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 10px}
+.tog{display:flex;align-items:center;gap:8px;font-weight:700}
+.tog input{width:22px;height:22px;accent-color:var(--cu)}
+.btn{min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid var(--cu);background:var(--cu);color:#fff;font:800 17px Tajawal,sans-serif;cursor:pointer}
+.btn.o{background:transparent;color:var(--ink)}
+.btn:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.ask{display:none;margin-top:12px;padding:14px;border-radius:16px;background:var(--band);text-align:center}
+.ask.on{display:block}
+.ask p{margin:0 0 10px;font-size:20px;font-weight:800}
+.ask .btn{margin:0 6px;min-width:110px}
+.sort{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.col{border-radius:18px;padding:14px;min-height:120px}
+.col.c{background:var(--conbg)}
+.col.n{background:var(--insbg)}
+.col h3{font-size:20px;margin-bottom:8px}
+.col.c h3{color:var(--con)}
+.col.n h3{color:var(--ins)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--card);border-radius:99px;padding:4px 12px;font-weight:700;font-size:16px}
+.chip b{font-size:13px;color:var(--mut);font-weight:700;margin-inline-start:4px}
+.tally{margin-top:14px;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2em;align-items:center;gap:10px;font-weight:800}
+.bar span{height:26px;border-radius:8px;transition:width .4s}
+.bar em{font-style:normal;text-align:center}
+.defs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.def{border-radius:20px;padding:18px 20px;font-size:19px}
+.def h3{margin-bottom:6px}
+.def.c{background:var(--conbg)}.def.c h3{color:var(--con)}
+.def.n{background:var(--insbg)}.def.n h3{color:var(--ins)}
+.def p{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.wire{aspect-ratio:600/200;position:relative}
+.wire svg{position:absolute;inset:0;width:100%;height:100%}
+input[type=range]{width:100%;height:44px;accent-color:var(--cu)}
+.say{font-size:20px;font-weight:700;margin:10px 0}
+.say b.c{color:var(--con)}.say b.n{color:var(--ins)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.pair div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;font-weight:800}
+.big{font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.45;margin:0}
+.ans{display:none;margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--conbg);font-weight:700;font-size:19px}
+.ans.on{display:block}
+.wall{display:flex;flex-wrap:wrap;gap:10px;min-height:96px;padding:14px;border:3px dashed var(--line);border-radius:18px;margin-top:12px;align-content:flex-start}
+.word{border-radius:12px;padding:10px 14px;font-weight:800;font-size:19px;background:var(--card);border:2px solid var(--line);cursor:pointer;font-family:Tajawal,sans-serif;color:var(--ink);min-height:44px}
+.word.in{cursor:default;background:var(--band);border-color:var(--cu)}
+.word small{display:block;font-weight:500;font-size:14px;color:var(--mut)}
+.frame{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;font-size:20px;font-weight:700;line-height:2.2}
+select{font:800 18px Tajawal,sans-serif;padding:4px 8px;border-radius:10px;border:2px solid var(--cu);background:var(--bg);color:var(--ink);min-height:44px}
+.ok{color:var(--con)}.no{color:var(--ins)}
+#fb{font-weight:800;font-size:19px;margin-top:6px;min-height:30px}
+footer{color:var(--mut);font-size:14px;text-align:center}
+a{color:var(--con)}
+@media(max-width:860px){.lab,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.defs,.sort,.pair{grid-template-columns:minmax(0,1fr)}.tray{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mat{font-size:15px;padding:6px 8px}.mat.c::after,.mat.n::after{display:none}}
+@media(prefers-reduced-motion:reduce){.bar span{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>مختبر الموصلات والعوازل</h1>
+<p>ضع مادة في فجوة الدائرة: هل يضيء المصباح؟ (العلوم، الصف الثالث، ص 124)</p>
+<nav aria-label="أقسام الصفحة"><a href="#lab">نختبر</a><a href="#defs">المفهوم</a><a href="#wire">السلك المقطوع</a><a href="#myth">مفهوم خاطئ</a><a href="#job">الكهربائي</a><a href="#words">جدار الكلمات</a><a href="#sheet">أكمل في ورقتك</a></nav>
+</div></header>
+
+<main>
+<section class="band" id="lab"><div class="wrap lab">
+ <div class="panel">
+  <div class="fig"><svg id="circ" viewBox="0 0 600 380" role="img" aria-label="دائرة كهربائية فيها بطارية ومصباح وفجوة"></svg></div>
+  <div class="status s0" id="st" aria-live="polite">اختر مادة وضعها في الفجوة</div>
+  <div class="ask" id="ask"><p id="askq"></p><button class="btn" id="yes">نعم، سيضيء</button><button class="btn o" id="nope">لا، لن يضيء</button></div>
+ </div>
+ <div>
+  <h2>المواد على الطاولة</h2>
+  <div class="tray" id="tray"></div>
+  <div class="row"><label class="tog"><input type="checkbox" id="pred" checked> أتوقع قبل الاختبار</label><button class="btn o" id="reset">ابدأ من جديد</button></div>
+ </div>
+</div>
+<div class="wrap">
+ <div class="sort">
+  <div class="col c"><h3>أضاء المصباح: مواد موصلة</h3><div class="chips" id="lc"></div></div>
+  <div class="col n"><h3>لم يضئ المصباح: مواد عازلة</h3><div class="chips" id="ln"></div></div>
+ </div>
+ <div class="tally" aria-label="عدد المواد"><div class="bar"><b>أضاء</b><span id="bc" style="background:var(--con);width:0"></span><em id="nc">0</em></div><div class="bar"><b>لم يضئ</b><span id="bn" style="background:var(--ins);width:0"></span><em id="nn">0</em></div></div>
+</div></section>
+
+<section class="band" id="defs" style="background:var(--band)"><div class="wrap">
+ <h2>ماذا وجدنا؟</h2>
+ <div class="defs">
+  <div class="def c"><h3>مادة موصلة</h3><p>المادة التي تسمح للتيار الكهربائي بالمرور فيها فتكمل الدائرة ويضيء المصباح، مثل المعادن: <b>النحاس والحديد والألمنيوم</b>.</p></div>
+  <div class="def n"><h3>مادة عازلة</h3><p>المادة التي لا تسمح للتيار بالمرور فتبقى الدائرة مفتوحة، مثل <b>البلاستيك والخشب والورق والمطاط</b>.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="wire"><div class="wrap two">
+ <div class="panel"><div class="wire"><svg id="cable" viewBox="0 0 600 200" role="img" aria-label="سلك كهربائي مقطوع"></svg></div>
+  <label for="peel" class="say">انزع الغطاء البلاستيكي:</label><input type="range" id="peel" min="0" max="100" value="45"></div>
+ <div>
+  <h2>ماذا داخل السلك؟</h2>
+  <p class="say"><b class="c">النحاس</b> في الداخل موصل يمرّر التيار.</p>
+  <p class="say"><b class="n">البلاستيك</b> في الخارج عازل يحمينا من الصعق.</p>
+  <p style="color:var(--mut);margin:0">اضغط على النحاس أو البلاستيك في الرسم.</p>
+  <p class="say" id="tip" aria-live="polite"></p>
+ </div>
+</div></section>
+
+<section class="band" id="myth" style="background:var(--band)"><div class="wrap">
+ <h2>هل كل المواد الصلبة موصلة؟</h2>
+ <p class="big">ليست كل المواد الصلبة موصلة؛ فالمهم <span style="color:var(--cu)">نوع المادة</span> لا شكلها.</p>
+ <div class="pair">
+  <div>ورق ألمنيوم رقيق <span class="ok">← موصل</span><br>ورقة رقيقة <span class="no">← عازلة</span></div>
+  <div>مفتاح حديدي صلب <span class="ok">← موصل</span><br>ممحاة صلبة <span class="no">← عازلة</span></div>
+ </div>
+ <p class="say">جرّبوا الممحاة في <a href="https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc" target="_blank" rel="noopener">محاكاة PhET للدائرة الكهربائية</a>: ماذا يحدث للتيار؟ (phet.colorado.edu)</p>
+</div></section>
+
+<section class="band" id="job"><div class="wrap two">
+ <div class="panel"><svg viewBox="0 0 600 260" style="width:100%;height:auto" role="img" aria-label="قفاز مطاطي ومفك بمقبض بلاستيكي">
+  <g transform="translate(70,20)"><path d="M40 230 V120 Q40 105 52 105 Q64 105 64 120 V60 Q64 45 77 45 Q90 45 90 60 V40 Q90 25 103 25 Q116 25 116 40 V55 Q116 42 129 42 Q142 42 142 57 V125 L162 100 Q175 88 186 99 Q194 108 186 120 L150 185 Q140 205 140 230 Z" fill="#f2b705" stroke="#8a6600" stroke-width="4"/><path d="M40 205 H140" stroke="#8a6600" stroke-width="4"/><text x="90" y="252" text-anchor="middle" font-family="Tajawal" font-weight="800" font-size="24" fill="currentColor">قفاز مطاطي</text></g>
+  <g transform="translate(300,95)"><rect x="0" y="20" width="120" height="56" rx="20" fill="#d7263d"/><rect x="18" y="20" width="10" height="56" fill="#0002"/><rect x="50" y="20" width="10" height="56" fill="#0002"/><rect x="118" y="40" width="130" height="16" fill="#9aa3ad"/><path d="M248 40 L272 44 V52 L248 56 Z" fill="#7b848e"/><text x="130" y="125" text-anchor="middle" font-family="Tajawal" font-weight="800" font-size="24" fill="currentColor">مفك بمقبض بلاستيكي</text></g>
+ </svg></div>
+ <div>
+  <h2>الكهربائي</h2>
+  <p class="big">يلبس قفازات مطاطية ويستعمل مفكًا بمقبض بلاستيكي؛ لماذا؟</p>
+  <button class="btn" id="why" style="margin-top:14px">أظهر الإجابة</button>
+  <div class="ans" id="whya">لأن المطاط والبلاستيك مواد عازلة لا يمر فيها التيار، فلا يصل التيار إلى يده ولا يُصعق.</div>
+ </div>
+</div></section>
+
+<section class="band" id="words" style="background:var(--band)"><div class="wrap">
+ <h2>جدار الكلمات</h2>
+ <p style="margin:0;color:var(--mut)">اضغط على الكلمة لنضيفها إلى الجدار.</p>
+ <div class="chips" id="bank" style="margin-top:12px;gap:10px"></div>
+ <div class="wall" id="wall" aria-live="polite"></div>
+ <button class="btn o" id="wreset" style="margin-top:10px">أفرغ الجدار</button>
+</div></section>
+
+<section class="band" id="sheet"><div class="wrap">
+ <h2>أكمل في ورقتك</h2>
+ <div class="frame">
+  <div>المشبك مادة <select id="q1"><option value="">…</option><option>موصلة</option><option>عازلة</option></select>؛ لأن المصباح <select id="q2"><option value="">…</option><option>أضاء</option><option>لم يضئ</option></select>.</div>
+  <div>والمسطرة البلاستيكية مادة <select id="q3"><option value="">…</option><option>موصلة</option><option>عازلة</option></select>؛ لأن المصباح <select id="q4"><option value="">…</option><option>أضاء</option><option>لم يضئ</option></select>.</div>
+ </div>
+ <div class="row" style="justify-content:flex-start"><button class="btn" id="check">تحقق</button><span id="fb" aria-live="polite"></span></div>
+ <div class="two" style="align-items:start;margin-top:10px">
+  <div class="panel"><h3>فسّر بكلماتك: لماذا يُغطّى السلك بالبلاستيك؟</h3><button class="btn o" data-a="a1" style="margin-top:10px">إجابة نموذجية</button><div class="ans" id="a1">لأن البلاستيك عازل لا يمر فيه التيار، فيحمينا من الصعق عندما نلمس السلك.</div></div>
+  <div class="panel"><h3>فسّر بكلماتك: لماذا يلبس الكهربائي قفازات مطاطية؟</h3><button class="btn o" data-a="a2" style="margin-top:10px">إجابة نموذجية</button><div class="ans" id="a2">لأن المطاط عازل، فلا يمر التيار إلى يده وهو يعمل.</div></div>
+ </div>
+</div></section>
+</main>
+<footer class="band">محاكاة تعليمية مبسطة لخطة STEAM «هل كل المواد توصل الكهرباء؟» – TCST418. التجربة الحقيقية تكون بالبطارية فقط، ولا نقترب من مقبس الجدار.</footer>
+
+<script>
+{
+const M=[
+ {n:"مشبك ورق",s:"فولاذ",c:1,f:"#b8c0c8"},
+ {n:"ورق ألمنيوم",s:"ألمنيوم",c:1,f:"#dfe4ea"},
+ {n:"مفتاح حديدي",s:"حديد",c:1,f:"#8d98a3"},
+ {n:"سلك نحاس",s:"نحاس",c:1,f:"#c8702a"},
+ {n:"ملعقة معدنية",s:"فولاذ",c:1,f:"#aab4be"},
+ {n:"ممحاة",s:"مطاط",c:0,f:"#f48fb1"},
+ {n:"مسطرة بلاستيكية",s:"بلاستيك",c:0,f:"#4fc3f7"},
+ {n:"قلم خشبي",s:"خشب",c:0,f:"#c9955a"},
+ {n:"ورقة",s:"ورق",c:0,f:"#fafafa"},
+ {n:"قطعة قماش",s:"قماش",c:0,f:"#9575cd"}];
+const $=id=>document.getElementById(id);
+const svg=$("circ"),tray=$("tray"),st=$("st"),ask=$("ask");
+const done={};let cur=-1,raf=0,t0=0;
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const P="M300 60 H520 V150 M520 230 V320 H300 H80 V60 H300";
+const loop=[[300,60],[520,60],[520,320],[80,320],[80,60],[300,60]];
+function lenPts(){let L=0;const s=[];for(let i=1;i<loop.length;i++){const d=Math.hypot(loop[i][0]-loop[i-1][0],loop[i][1]-loop[i-1][1]);s.push(d);L+=d}return[L,s]}
+const [LEN,SEG]=lenPts();
+function at(d){d=((d%LEN)+LEN)%LEN;for(let i=0;i<SEG.length;i++){if(d<=SEG[i]){const a=loop[i],b=loop[i+1],k=d/SEG[i];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}d-=SEG[i]}return loop[0]}
+function draw(){
+ const m=M[cur],lit=m&&m.c;
+ let h=`<rect x="0" y="0" width="600" height="380" rx="18" fill="none"/>
+ <path d="${P}" fill="none" stroke="#d9772b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="520" cy="150" r="9" fill="#5d4037"/><circle cx="520" cy="230" r="9" fill="#5d4037"/>`;
+ if(lit) h+=`<circle cx="300" cy="60" r="62" fill="#ffc928" opacity=".28"/><circle cx="300" cy="60" r="86" fill="#ffc928" opacity=".12"/>`;
+ h+=`<circle cx="300" cy="56" r="38" fill="${lit?"#ffd84d":"#e3e6ea"}" stroke="#5f6b76" stroke-width="5"/>
+ <path d="M286 64 q14 -26 28 0" fill="none" stroke="${lit?"#e65100":"#9aa3ad"}" stroke-width="4"/>
+ <rect x="284" y="92" width="32" height="22" rx="4" fill="#8d98a3"/>
+ <rect x="230" y="296" width="140" height="48" rx="10" fill="#37474f"/><rect x="370" y="309" width="10" height="22" rx="2" fill="#37474f"/>
+ <text x="300" y="327" text-anchor="middle" font-family="Tajawal" font-weight="800" font-size="20" fill="#fff">بطارية</text><text x="352" y="328" text-anchor="middle" font-family="Tajawal" font-weight="800" font-size="24" fill="#fff">+</text><text x="248" y="328" text-anchor="middle" font-family="Tajawal" font-weight="800" font-size="24" fill="#fff">−</text>
+ <g id="dots"></g>`;
+ if(m){h+=`<rect x="470" y="160" width="100" height="60" rx="12" fill="${m.f}" stroke="#3e2723" stroke-width="3"/>
+ <text x="520" y="196" text-anchor="middle" font-family="Tajawal" font-weight="800" font-size="17" fill="#1f1a14">${m.s}</text>`}
+ else h+=`<text x="520" y="196" text-anchor="middle" font-family="Tajawal" font-weight="800" font-size="20" fill="#d9772b">فجوة</text>`;
+ h+=`<text x="410" y="130" text-anchor="middle" font-family="Tajawal" font-weight="700" font-size="19" fill="currentColor">${m?m.n:""}</text>`;
+ svg.innerHTML=h;
+ cancelAnimationFrame(raf);
+ const g=svg.querySelector("#dots");
+ const N=14;let html="";for(let i=0;i<N;i++){const p=at(i*LEN/N);if(lit||!(p[0]===520&&p[1]>150&&p[1]<230))html+=`<circle r="6" cx="${p[0]}" cy="${p[1]}" fill="${lit?"#1565c0":"#90a4ae"}"/>`}
+ g.innerHTML=html;
+ if(lit&&!RM){t0=performance.now();const cs=[...g.children];const tick=t=>{const off=(t-t0)*0.09;cs.forEach((c,i)=>{const p=at(i*LEN/N+off);c.setAttribute("cx",p[0]);c.setAttribute("cy",p[1])});raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
+}
+function renderTray(){tray.innerHTML=M.map((m,i)=>`<button class="mat ${done[i]===undefined?"":(m.c?"c":"n")}" data-i="${i}" aria-pressed="${i===cur}"><i style="background:${m.f}"></i><span>${m.n}<small>${m.s}</small></span></button>`).join("")}
+function renderSort(){
+ const c=[],n=[];Object.keys(done).forEach(i=>{const m=M[i],p=done[i];const mark=p===null?"":(p===!!m.c?"<b>توقّعت صح</b>":"<b>غيّرت توقعي</b>");(m.c?c:n).push(`<span class="chip">${m.n}${mark}</span>`)});
+ $("lc").innerHTML=c.join("");$("ln").innerHTML=n.join("");
+ const T=Math.max(c.length,n.length,5);$("bc").style.width=c.length/T*100+"%";$("bn").style.width=n.length/T*100+"%";$("nc").textContent=c.length;$("nn").textContent=n.length}
+function test(i,guess){
+ cur=i;done[i]=guess;const m=M[i];draw();renderTray();renderSort();ask.classList.remove("on");
+ let msg=m.c?`أضاء المصباح! ${m.n} (${m.s}) مادة موصلة: أكملت الدائرة فمرّ التيار.`:`لم يضئ المصباح. ${m.n} (${m.s}) مادة عازلة: بقيت الدائرة مفتوحة فتوقف التيار.`;
+ if(guess!==null)msg=(guess===!!m.c?"توقعك صحيح. ":"النتيجة خالفت توقعك، وهذا ما يكتشفه العلماء. ")+msg;
+ st.className="status "+(m.c?"s1":"s2");st.textContent=msg}
+let pend=-1;
+tray.addEventListener("click",e=>{const b=e.target.closest(".mat");if(!b)return;const i=+b.dataset.i;
+ if($("pred").checked){pend=i;cur=-1;draw();renderTray();$("askq").textContent=`هل سيضيء المصباح إذا وضعنا ${M[i].n} في الفجوة؟`;ask.classList.add("on");st.className="status s0";st.textContent="توقّع أولًا…"}
+ else test(i,null)});
+$("yes").onclick=()=>pend>=0&&test(pend,true);
+$("nope").onclick=()=>pend>=0&&test(pend,false);
+$("reset").onclick=()=>{for(const k in done)delete done[k];cur=-1;pend=-1;ask.classList.remove("on");st.className="status s0";st.textContent="اختر مادة وضعها في الفجوة";draw();renderTray();renderSort()};
+
+/* cable */
+const cab=$("cable"),peel=$("peel");
+function drawCab(){const p=+peel.value,x=60+p*4.2;
+ cab.innerHTML=`<rect x="40" y="70" width="520" height="60" rx="14" fill="#c8702a"/>
+ ${[0,1,2,3,4,5,6,7].map(k=>`<path d="M${60+k*62} 72 l40 56" stroke="#e8a05a" stroke-width="5"/>`).join("")}
+ <g data-p="n" style="cursor:pointer"><rect x="${x}" y="52" width="${Math.max(0,560-x)}" height="96" rx="26" fill="#d7263d"/><rect x="${x}" y="58" width="${Math.max(0,560-x)}" height="16" rx="8" fill="#fff" opacity=".25"/></g>
+ <rect data-p="c" x="40" y="70" width="${Math.max(0,x-40)}" height="60" fill="transparent" style="cursor:pointer"/>
+ ${x>150?`<text x="${(40+x)/2}" y="175" text-anchor="middle" font-family="Tajawal" font-weight="800" font-size="22" fill="#c8702a">نحاس (موصل)</text>`:""}
+ ${x<470?`<text x="${(x+560)/2}" y="38" text-anchor="middle" font-family="Tajawal" font-weight="800" font-size="22" fill="#d7263d">بلاستيك (عازل)</text>`:""}`}
+peel.oninput=drawCab;
+cab.addEventListener("click",e=>{const t=e.target.closest("[data-p]");if(!t)return;$("tip").innerHTML=t.dataset.p==="c"?'<b class="c">النحاس موصل:</b> يمرّر التيار من البطارية إلى المصباح.':'<b class="n">البلاستيك عازل:</b> لا يمرّر التيار، فيحمي يدك من الصعق.'});
+
+$("why").onclick=()=>$("whya").classList.toggle("on");
+document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>$(b.dataset.a).classList.toggle("on"));
+
+/* word wall */
+const W=[["مادة موصلة","تسمح بمرور التيار"],["مادة عازلة","لا تسمح بمرور التيار"],["التيار الكهربائي","سريان الكهرباء في الدائرة"],["دائرة مغلقة","يضيء فيها المصباح"],["دائرة مفتوحة","لا يضيء فيها المصباح"],["فجوة","مكان مقطوع في الدائرة"],["الصعق","أذى التيار لجسم الإنسان"]];
+const wall=[];
+function renderWords(){$("bank").innerHTML=W.map((w,i)=>wall.includes(i)?"":`<button class="word" data-w="${i}">${w[0]}</button>`).join("");
+ $("wall").innerHTML=wall.length?wall.map(i=>`<div class="word in">${W[i][0]}<small>${W[i][1]}</small></div>`).join(""):'<span style="color:var(--mut)">الجدار فارغ</span>'}
+$("bank").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(b){wall.push(+b.dataset.w);renderWords()}});
+$("wreset").onclick=()=>{wall.length=0;renderWords()};
+
+$("check").onclick=()=>{const want=["موصلة","أضاء","عازلة","لم يضئ"];let ok=0;["q1","q2","q3","q4"].forEach((id,k)=>{const s=$(id),r=s.value===want[k];if(r)ok++;s.style.borderColor=s.value?(r?"var(--con)":"var(--ins)"):"var(--cu)"});
+ const f=$("fb");f.className=ok===4?"ok":"no";f.textContent=ok===4?"أحسنت! الجملتان صحيحتان.":`صحيح ${ok} من 4. ارجع إلى نتائج المختبر وحاول مرة أخرى.`};
+
+draw();renderTray();renderSort();drawCab();renderWords();
+}
+</script>
+</body>
+</html>
