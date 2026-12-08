@@ -232,6 +232,22 @@ for a in C.ATTACH:
     att += [a, '\n']
 body_section('الملحقات والوسائل التعليمية (ملف مستقل)', att[:-1])
 
+# صور اللعبة الرقمية: صورتان في كل سطر مع تعليق تحت كل سطر
+g_el = body_section('صور من اللعبة الرقمية (الملحق 12)', [C.GAME_NOTE])
+g_cell = uniq(docx.table.Table(g_el, d).rows[1])[0]
+from docx.shared import Cm
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+gt = g_cell.add_table(rows=len(C.GAME_SHOTS) // 2, cols=2)
+for k, (img, cap) in enumerate(C.GAME_SHOTS):
+    c = gt.cell(k // 2, 1 - k % 2)  # الصورة الأولى في اليمين
+    pp = c.paragraphs[0]; pp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    pp.add_run().add_picture(f'/home/user/work/tchl418v2/{img}', width=Cm(9.4))
+    cp = c.add_paragraph(); cp.alignment = WD_ALIGN_PARAGRAPH.CENTER; cp.paragraph_format.bidi = True
+    cp.paragraph_format.space_after = docx.shared.Pt(6)
+    r = cp.add_run(f'الصورة {k + 1}: {cap}'); r.font.size = docx.shared.Pt(9.5); r.font.rtl = True; r.font.name = 'Arial'
+    r._r.get_or_add_rPr().append(OxmlElement('w:rtl'))
+_e = g_cell.add_paragraph(); _e.paragraph_format.space_after = 0; _e.add_run('').font.size = docx.shared.Pt(1)
+
 # English refs paragraphs should be LTR: flip bidi/jc for the reference cell paragraphs
 for p in docx.table.Table(ref_tbl, d).rows[1].cells[0]._tc.findall(qn('w:p')):
     pPr = p.find(qn('w:pPr'))
@@ -296,6 +312,7 @@ def page_break_before(el):
 
 page_break_before(CONT._tbl)
 page_break_before(SKILL._tbl)
+page_break_before(g_el)
 page_break_before(ref_tbl)
 
 os.makedirs(f'{ROOT}/out', exist_ok=True)

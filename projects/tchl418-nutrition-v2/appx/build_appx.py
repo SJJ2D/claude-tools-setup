@@ -279,12 +279,12 @@ page(11, 'مخطط ترتيب الصف ومسار الطوارئ', '',
 
 # ───── A12 game
 qr = b64(f'{ROOT}/deck/img/qr_game.png')
-shots = [b64(f'{ROOT}/qa/game/{n}.png') for n in ('home', 'market', 'tray')]
+shots = [b64(f'{ROOT}/qa/game2/{n}.png') for n in ('sort', 'market', 'win')]
 page(12, 'لعبة «سوق الفطور» الرقمية', 'لعبة ويب أصلية تعمل على السبورة الذكية أو الجهاز اللوحي دون تسجيل أو جمع بيانات.',
      '<div style="display:flex;gap:6mm;align-items:center;background:#fff;border-radius:5mm;padding:5mm">'
      + (f'<img src="{qr}" style="width:45mm;height:45mm">' if qr else '')
      + f'<div><p style="font:700 13pt Plex;color:{TEAL}">امسح الرمز أو افتح الرابط:</p><p dir="ltr" style="font-size:10.5pt;text-align:right">{GAME}</p>'
-       '<ul style="padding-right:5mm;margin-top:2mm;font-size:10pt"><li>مرحلة 1: صنّف الأطعمة إلى الأجزاء الأربعة.</li><li>مرحلة 2: اشترِ من السوق وفق بطاقة طلب وميزانية.</li><li>بطارية «شحنة الطاقة» تمتلئ كلما اكتملت الصينية.</li></ul></div></div>'
+       '<ul style="padding-right:5mm;margin-top:2mm;font-size:10pt"><li>مرحلة 1: صنّف الأطعمة إلى الأجزاء الأربعة.</li><li>مرحلة 2: اشترِ من السوق وفق بطاقة طلب وميزانية.</li><li>بطارية شحنة الطاقة تمتلئ كلما اكتمل جزء من الصينية.</li><li>مؤثرات تشجع الطفل: نجوم عند التصنيف الصحيح، ونقود تقفز عند الشراء، وقصاصات ملونة عند الفوز، وصوت مضحك خفيف عند الخطأ.</li><li>زر للصوت وزر مستقل للموسيقى أعلى الشاشة.</li></ul></div></div>'
      + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm;margin-top:5mm">'
      + ''.join(f'<img src="{s}" style="width:100%;border-radius:3mm;border:.3mm solid #ddd;aspect-ratio:16/10;object-fit:cover;object-position:top">' for s in shots if s) + '</div>'
      '<table style="margin-top:5mm;font-size:10pt"><tr><th style="width:24%">متى؟</th><th>كيف؟</th></tr>'
