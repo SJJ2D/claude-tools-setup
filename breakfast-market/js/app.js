@@ -153,7 +153,7 @@
     var nm = store.name ? '، يا ' + esc(store.name) : '';
     var ms = marketSummary();
     var missions = [
-      { n: 1, go: 'sort', title: 'سفرة الفطور', desc: 'رتّب ١٢ طعامًا في أجزاء السفرة الأربعة وسلة «أحيانًا».', stars: store.stars.sort, art: ['tannour', 'tamr', 'bayda'], c: '#F2A93B' },
+      { n: 1, go: 'sort', title: 'سفرة الفطور', desc: 'رتّب ١٢ طعامًا في أجزاء السفرة الأربعة وسلة (أحيانًا).', stars: store.stars.sort, art: ['tannour', 'tamr', 'bayda'], c: '#F2A93B' },
       { n: 2, go: 'market', title: 'سوق الفريج', desc: 'اختر بطاقة طلب، وتسوّق فطورًا متوازنًا بميزانيتك.', stars: ms.best, art: ['khiyar', 'maa', 'labna'], c: '#D9483B',
         note: ms.done ? 'أنجزت ' + ar(ms.done) + ' من ٦ بطاقات' : '' },
       { n: 3, go: 'tray', title: 'صينيتي للغد', desc: 'اصنع فطورك المتوازن لغدٍ، واطبع بطاقتك وتقويم الأسبوع.', stars: store.stars.tray, art: ['khubz_asmar', 'mawz', 'haleeb'], c: '#3FA35B' }
@@ -167,7 +167,7 @@
         '<div class="hero">' +
           '<div class="hero-bot">' + A.mascot(4, 'happy', 'charging') + '<div class="charge-badge" aria-hidden="true"><span id="chargePct">٠٪</span></div></div>' +
           '<div class="hero-talk">' +
-            '<div class="bubble"><p class="bubble-hi">أهلًا' + nm + '! أنا «شحنة».</p>' +
+            '<div class="bubble"><p class="bubble-hi">أهلًا' + nm + '! أنا (شحنة).</p>' +
             '<p>أنا بطارية جسمك. الفطور المتوازن يشحنني بأجزائه الأربعة، فأتعلم وألعب بنشاط!</p></div>' +
             '<ul class="legend" aria-label="أجزاء الفطور">' + legend + '</ul>' +
           '</div>' +
@@ -246,7 +246,7 @@
           '</div></div>' +
           '<div class="sufra-wrap"><h2 class="mini-title">السفرة</h2><div class="sufra">' + zones + '</div></div>' +
           '<div class="zone basket-zone" role="button" tabindex="0" data-drop="ahyanan" style="--c:' + D.PARTS.ahyanan.color + '" aria-label="سلة أحيانًا">' +
-            '<div class="zone-head">' + A.basket() + '<span>سلة «أحيانًا»</span></div><div class="zone-items" data-list="ahyanan"></div></div>' +
+            '<div class="zone-head">' + A.basket() + '<span>سلة (أحيانًا)</span></div><div class="zone-items" data-list="ahyanan"></div></div>' +
         '</div>' +
       '</section>';
     var root = $('.sort');
@@ -624,8 +624,8 @@
         var h = veg.length ? 'أخوك لا يحب الخضار: أعد ' + namesOf(veg) + '، واختر فاكهة بدلًا منه.' : 'أخوك لا يحب الخضار: اختر فاكهة لجزء الوقاية، مثل الموز أو التفاحة.';
         rows.push({ label: 'شرط البطاقة: الوقاية من الفاكهة', ok: !veg.length && fruit.length > 0, hints: [h] });
       }
-      rows.push({ label: 'بلا «أحيانًا»', ok: !ah.length,
-        hints: ['في صينيتك ' + namesOf(ah) + ' من «أحيانًا». فطور المدرسة يكون بلا «أحيانًا»، فاختر بدلًا منها من الأجزاء الأربعة.'] });
+      rows.push({ label: 'بلا (أحيانًا)', ok: !ah.length,
+        hints: ['في صينيتك ' + namesOf(ah) + ' من (أحيانًا). فطور المدرسة يكون بلا (أحيانًا)، فاختر بدلًا منها من الأجزاء الأربعة.'] });
     }
     return rows;
   }
@@ -710,7 +710,7 @@
         if (!have.bina) msgs.push('أضف شيئًا من البناء.');
         if (!have.wiqaya) msgs.push('أضف خضارًا أو فاكهة للوقاية.');
         if (!have.maa) msgs.push('أضف ماءً، فهو أفضل مشروب.');
-        if (have.ahyanan) msgs.push('صينية المدرسة بلا «أحيانًا»: أعد ما كان منها.');
+        if (have.ahyanan) msgs.push('صينية المدرسة بلا (أحيانًا): أعد ما كان منها.');
       }
     }
     $('#panel').innerHTML =
@@ -721,8 +721,8 @@
         '<div class="tray-status ' + (ok ? 'ok' : '') + '" aria-live="polite">' +
           (ok ? '<b>صينيتك متوازنة!</b> جاهزة للطباعة.' : msgs.map(function (m) { return '<p>' + m + '</p>'; }).join('')) + '</div>' +
         '<div class="panel-actions col">' +
-          '<button class="btn primary big" type="button" id="printCard"' + (ok ? '' : ' disabled') + '>اطبع بطاقة «صينيتي للغد»</button>' +
-          '<button class="btn teal" type="button" id="printCal">اطبع تقويم «أسبوع الفطور البطل»</button>' +
+          '<button class="btn primary big" type="button" id="printCard"' + (ok ? '' : ' disabled') + '>اطبع بطاقة (صينيتي للغد)</button>' +
+          '<button class="btn teal" type="button" id="printCal">اطبع تقويم (أسبوع الفطور البطل)</button>' +
           '<button class="btn ghost" type="button" id="emptyTray"' + (cart.length ? '' : ' disabled') + '>أفرغ الصينية</button>' +
         '</div>' +
       '</div>';

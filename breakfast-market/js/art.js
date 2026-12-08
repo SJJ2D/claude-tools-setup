@@ -1,9 +1,9 @@
-/* سوق الفطور: رسومات SVG أصلية (ملصقات الطعام، أيقونات الأجزاء، الشخصية «شحنة») */
+/* سوق الفطور: رسومات SVG أصلية (ملصقات الطعام، أيقونات الأجزاء، الشخصية (شحنة)) */
 (function () {
   'use strict';
   var INK = '#13262B';
 
-  // كل رسمة داخل مربع 100×100، وتُلفّ بفلتر «الملصق» (حدّ أبيض سميك + ظل ناعم)
+  // كل رسمة داخل مربع 100×100، وتُلفّ بفلتر (الملصق) (حدّ أبيض سميك + ظل ناعم)
   var FOODS = {
     khubz_asmar:
       '<path d="M40 40c-8 0-11-14-2-18 8-9 30-11 40-3 12 0 16 15 8 21v34q0 4-4 4H44q-4 0-4-4z" transform="translate(-4 -6)" fill="#C8894B" stroke="#7E4520" stroke-width="5" stroke-linejoin="round"/>' +
@@ -264,7 +264,7 @@
     return '<span class="stars" role="img" aria-label="' + (label || '') + '">' + s + '</span>';
   }
 
-  // «شحنة»: بطارية ودودة. level: 0..4 مقاطع، mood: happy | wow | calm
+  // (شحنة): بطارية ودودة. level: 0..4 مقاطع، mood: happy | wow | calm
   function mascot(level, mood, cls) {
     var cols = ['#F2A93B', '#D9483B', '#3FA35B', '#3BA7D9']; // من الأسفل: طاقة، بناء، وقاية، ماء
     var segs = '';
@@ -302,7 +302,7 @@
       '<rect x="8" y="41" width="24" height="8" rx="2.5" fill="#F2A93B"/><rect x="8" y="31" width="24" height="8" rx="2.5" fill="#D9483B"/><rect x="8" y="21" width="24" height="8" rx="2.5" fill="#3FA35B"/><rect x="8" y="11" width="24" height="8" rx="2.5" fill="#3BA7D9"/></svg>';
   }
 
-  // السلة المنسوجة لـ«أحيانًا»
+  // السلة المنسوجة لـ(أحيانًا)
   function basket() {
     return '<svg class="basket-art" viewBox="0 0 120 70" aria-hidden="true"><path d="M30 26q30-30 60 0" fill="none" stroke="#B0793F" stroke-width="6" stroke-linecap="round"/>' +
       '<path d="M8 26h104l-10 38q-2 6-8 6H26q-6 0-8-6z" fill="#D9A15C"/>' +

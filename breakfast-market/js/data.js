@@ -16,11 +16,11 @@
     { id: 'protein', name: 'البروتين والألبان', color: '#D9483B', dark: '#A8301F' },
     { id: 'produce', name: 'الخضار والفواكه',   color: '#3FA35B', dark: '#2C7A42' },
     { id: 'drinks',  name: 'المشروبات',         color: '#3BA7D9', dark: '#227FAB' },
-    { id: 'sweets',  name: 'بسطة «أحيانًا»',    color: '#8E7CC3', dark: '#6A57A3' }
+    { id: 'sweets',  name: 'بسطة (أحيانًا)',    color: '#8E7CC3', dark: '#6A57A3' }
   ];
 
   // kind: fruit | veg | other ; hand: يُؤكل باليد (لبطاقة الحافلة)
-  // def: الاسم معرّفًا ؛ because: تكملة جملة «أضع … في … لأنه …» ؛ hint: تلميح لطيف عند الخطأ
+  // def: الاسم معرّفًا ؛ because: تكملة جملة (أضع … في … لأنه …) ؛ hint: تلميح لطيف عند الخطأ
   var ITEMS = [
     { id: 'khubz_asmar', name: 'خبز أسمر', def: 'الخبز الأسمر', stall: 'bakery', part: 'taqa', price: 100, kind: 'other', hand: true,
       because: 'لأنه من الحبوب ويعطيني طاقة', hint: 'الخبز من الحبوب، فهو من الطاقة.' },
@@ -29,7 +29,7 @@
     { id: 'shofan', name: 'شوفان', def: 'الشوفان', stall: 'bakery', part: 'taqa', price: 150, kind: 'other', hand: false,
       because: 'لأنه من الحبوب ويعطيني طاقة', hint: 'الشوفان من الحبوب، فهو من الطاقة.' },
     { id: 'croissant', name: 'كرواسون بالشوكولاتة', def: 'الكرواسون بالشوكولاتة', stall: 'bakery', part: 'ahyanan', price: 250, kind: 'other', hand: true,
-      because: 'لأن فيه سكرًا كثيرًا', hint: 'الكرواسون بالشوكولاتة فيه سكر كثير، فهو من «أحيانًا».' },
+      because: 'لأن فيه سكرًا كثيرًا', hint: 'الكرواسون بالشوكولاتة فيه سكر كثير، فهو من (أحيانًا).' },
 
     { id: 'bayda', name: 'بيضة مسلوقة', def: 'البيضة', stall: 'protein', part: 'bina', price: 100, kind: 'other', hand: true, egg: true,
       because: 'لأنها تبني عضلاتي', hint: 'البيضة تبني العضلات، فهي من البناء.' },
@@ -62,26 +62,26 @@
     { id: 'haleeb', name: 'حليب', def: 'الحليب', stall: 'drinks', part: 'bina', price: 150, kind: 'other', hand: true,
       because: 'لأنه يبني عظامي', hint: 'الحليب يبني العظام، فهو من البناء وليس من الماء.' },
     { id: 'aseer', name: 'عصير معلّب', def: 'العصير المعلّب', stall: 'drinks', part: 'ahyanan', price: 200, kind: 'other', hand: true, sugary: true,
-      because: 'لأن فيه سكرًا مضافًا', hint: 'العصير المعلّب فيه سكر مضاف، فهو من «أحيانًا».' },
+      because: 'لأن فيه سكرًا مضافًا', hint: 'العصير المعلّب فيه سكر مضاف، فهو من (أحيانًا).' },
     { id: 'ghazi', name: 'مشروب غازي', def: 'المشروب الغازي', stall: 'drinks', part: 'ahyanan', price: 250, kind: 'other', hand: true, sugary: true,
-      because: 'لأن فيه سكرًا كثيرًا', hint: 'المشروب الغازي فيه سكر كثير، فهو من «أحيانًا».' },
+      because: 'لأن فيه سكرًا كثيرًا', hint: 'المشروب الغازي فيه سكر كثير، فهو من (أحيانًا).' },
 
     { id: 'chips', name: 'شيبس', def: 'الشيبس', stall: 'sweets', part: 'ahyanan', price: 200, kind: 'other', hand: true,
-      because: 'لأن فيه ملحًا كثيرًا', hint: 'الشيبس فيه ملح كثير، فهو من «أحيانًا».' },
+      because: 'لأن فيه ملحًا كثيرًا', hint: 'الشيبس فيه ملح كثير، فهو من (أحيانًا).' },
     { id: 'halwa', name: 'حلوى', def: 'الحلوى', stall: 'sweets', part: 'ahyanan', price: 150, kind: 'other', hand: true,
-      because: 'لأن فيها سكرًا كثيرًا', hint: 'الحلوى فيها سكر كثير، فهي من «أحيانًا».' },
+      because: 'لأن فيها سكرًا كثيرًا', hint: 'الحلوى فيها سكر كثير، فهي من (أحيانًا).' },
     { id: 'donut', name: 'دونات', def: 'الدونات', stall: 'sweets', part: 'ahyanan', price: 250, kind: 'other', hand: true,
-      because: 'لأن فيها سكرًا كثيرًا', hint: 'الدونات فيها سكر كثير، فهي من «أحيانًا».' }
+      because: 'لأن فيها سكرًا كثيرًا', hint: 'الدونات فيها سكر كثير، فهي من (أحيانًا).' }
   ];
 
-  // المهمة ١: ١٢ طعامًا من فطور البحرين (منها ٢ من «أحيانًا»)
+  // المهمة ١: ١٢ طعامًا من فطور البحرين (منها ٢ من (أحيانًا))
   var SORT_SET = ['tannour', 'shofan', 'bayda', 'bajilla', 'nakhi', 'haleeb', 'tamr', 'khiyar', 'tamatim', 'maa', 'aseer', 'croissant'];
 
   var ORDERS = [
     { id: 1, title: 'فطور يوم الرياضة', cond: 'اختر شيئين من الطاقة.', budget: 500, icon: 'ball' },
     { id: 2, title: 'صديقي عنده حساسية من البيض', cond: 'فطور بلا بيض.', budget: 500, icon: 'noegg', allergy: true },
     { id: 3, title: 'فطور بميزانية صغيرة', cond: 'الميزانية ٤٠٠ فلس فقط.', budget: 400, icon: 'purse' },
-    { id: 4, title: 'فطور بلا سكر مضاف', cond: 'بلا «أحيانًا»، وبلا عصير أو مشروب غازي.', budget: 500, icon: 'nosugar' },
+    { id: 4, title: 'فطور بلا سكر مضاف', cond: 'بلا (أحيانًا)، وبلا عصير أو مشروب غازي.', budget: 500, icon: 'nosugar' },
     { id: 5, title: 'فطور سريع للحافلة', cond: 'طعام يُؤكل باليد: بلا باجلا ولا نخي ولا شوفان.', budget: 500, icon: 'bus' },
     { id: 6, title: 'أخي لا يحب الخضار', cond: 'اختر فاكهة لجزء الوقاية.', budget: 500, icon: 'fruit' }
   ];
