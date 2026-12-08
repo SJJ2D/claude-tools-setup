@@ -1,7 +1,7 @@
 /* سوق الفطور: منطق اللعبة والشاشات */
 (function () {
   'use strict';
-  var D = window.SOUQ_DATA, A = window.SOUQ_ART, S = window.SOUQ_SOUND;
+  var D = window.SOUQ_DATA, A = window.SOUQ_ART, S = window.SOUQ_SOUND, FX = window.SOUQ_FX;
   var app = document.getElementById('app');
   var titleEl = document.getElementById('screenTitle');
 
@@ -25,6 +25,7 @@
       var p = JSON.parse(raw);
       store.name = typeof p.name === 'string' ? p.name.slice(0, 24) : '';
       store.muted = !!p.muted;
+      store.music = p.music !== false;
       if (p.stars) {
         store.stars.sort = +p.stars.sort || 0;
         store.stars.tray = +p.stars.tray || 0;
@@ -44,6 +45,16 @@
   }
   muteBtn.addEventListener('click', function () { store.muted = !store.muted; save(); syncMute(); S.play('tap'); });
   syncMute();
+  var musicBtn = document.getElementById('musicBtn');
+  function syncMusicBtn() {
+    var on = store.music !== false;
+    S.setMusic(on);
+    musicBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    musicBtn.setAttribute('aria-label', on ? 'إيقاف الموسيقى' : 'تشغيل الموسيقى');
+    musicBtn.classList.toggle('is-off', !on);
+  }
+  musicBtn.addEventListener('click', function () { store.music = store.music === false; save(); syncMusicBtn(); S.play('tap'); });
+  syncMusicBtn();
   $('.brand-logo').innerHTML = A.logo();
 
   /* ---------- النوافذ والتنبيهات ---------- */
@@ -105,7 +116,8 @@
     else if (screen === 'tray') renderTray();
     else renderHome();
     if (!opts.keepScroll) window.scrollTo(0, 0);
-    if (!opts.initial) app.focus({ preventScroll: true });
+    if (!opts.initial) { app.focus({ preventScroll: true }); S.play('whoosh'); }
+    if (FX) FX.enter(app);
   }
   document.addEventListener('click', function (e) {
     var g = e.target.closest('[data-go]');
@@ -302,6 +314,7 @@
     var partDef = D.PARTS[part].def;
     setCoach('أحسنت! أضع <b>' + it.def + '</b> في <b>' + partDef + '</b> ' + it.because + '.', 'ok');
     S.play('drop');
+    if (FX) FX.burst(zone, D.PARTS[part].color);
     var n = Object.keys(sortS.placed).length;
     $('#sortCount').textContent = ar(n);
     if (n === D.SORT_SET.length) setTimeout(finishSort, 700);
@@ -313,6 +326,7 @@
     var stars = m <= 1 ? 3 : m <= 3 ? 2 : 1;
     store.stars.sort = Math.max(store.stars.sort, stars); save();
     S.play('success');
+    if (FX) FX.confetti();
     var rows = D.CORE_PARTS.concat('ahyanan').map(function (pid) {
       var p = D.PARTS[pid];
       return '<li style="--c:' + p.color + '">' + A.icon(pid) + '<b>' + (pid === 'ahyanan' ? 'أحيانًا' : p.def) + '</b><span>' + p.job + '.</span></li>';
@@ -504,6 +518,7 @@
     var before = partsIn(cart);
     cart.push(id);
     S.play('coin');
+    if (FX) FX.coins(el || $('.good[data-id="' + id + '"]'), 5);
     floatPlus(el || $('.good[data-id="' + id + '"]'), '+' + ar(D.byId[id].price));
     if (shopS.card.allergy && D.byId[id].egg) toast('تذكّر: صديقك عنده حساسية من البيض.', 'hint', 3600);
     else datesTip(id);
@@ -559,7 +574,7 @@
     D.CORE_PARTS.forEach(function (pid) {
       if (now[pid] && !before[pid]) {
         S.play('segment');
-        $$('[data-part="' + pid + '"]').forEach(function (c) { c.classList.add('pulse'); });
+        $$('[data-part="' + pid + '"]').forEach(function (c) { c.classList.add('pulse'); if (FX) FX.sparkle(c); });
       }
     });
   }
@@ -628,7 +643,8 @@
     if (allOk) {
       var stars = shopS.attempts === 1 ? 3 : shopS.attempts === 2 ? 2 : 1;
       store.stars.market[card.id] = Math.max(+store.stars.market[card.id] || 0, stars); save();
-      S.play('success');
+      S.play('register'); setTimeout(function () { S.play('success'); }, 350);
+      if (FX) setTimeout(FX.confetti, 300);
       $$('.mseg-cell').forEach(function (c) { c.classList.add('pulse'); });
       openModal(
         '<div class="modal-hero">' + A.mascot(4, 'wow', 'celebrate') + '</div>' +
@@ -719,6 +735,7 @@
       trayS.celebrated = true;
       store.stars.tray = 3; save();
       S.play('success');
+      if (FX) FX.confetti();
       toast('<span class="toast-ic">' + A.mascot(4, 'wow', '') + '</span><span><b>أحسنت!</b> صينيتك متوازنة. اطبع بطاقتك.</span>', 'ok', 4200);
     }
     if (!ok) trayS.celebrated = false;
