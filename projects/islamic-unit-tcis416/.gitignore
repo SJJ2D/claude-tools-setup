@@ -5,3 +5,7 @@ build/
 guide/shots/
 guide/guide.html
 private/
+print/shots/
+print/parts/
+print/print.html
+print/pages.json
