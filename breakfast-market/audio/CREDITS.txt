@@ -1,3 +1,3 @@
-Sound effects and music: all CC0-1.0 (public domain), from the alvana-audio library.
-- music.mp3: "Adventure Begins Loop" by HoliznaCC0 (CC0) https://opengameart.org/content/happy-chiptunes-collection
-- pick/drop/coin/register/correct/success/hint/whoosh/sparkle/segment/tap/boing: alvana-audio sfx (CC0)
+Sound effects: CC0-1.0 (public domain), from the alvana-audio library
+(pick/drop/coin/register/correct/success/hint/whoosh/sparkle/segment/tap/boing).
+Background music (music.mp3): supplied by the site owner, who is responsible for its rights.

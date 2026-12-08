@@ -20,7 +20,7 @@
     sparkle: [['sparkle', 0.5, 1.1]]
   };
 
-  var music = null, fadeT = null, MUSIC_VOL = 0.16;
+  var music = null, fadeT = null, MUSIC_VOL = 0.22;
   function makeMusic() {
     if (music) return music;
     music = new Audio('audio/music.mp3');
