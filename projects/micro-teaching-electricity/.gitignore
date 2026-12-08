@@ -1,0 +1,10 @@
+qa/
+__pycache__/
+assets/png/*
+!assets/png/lab/
+assets/png/lab/*
+!assets/png/lab/paper_l.png
+!assets/png/lab/info.json
+assets/txt/
+assets/snd/*.wav
+build/jobs_txt.json
