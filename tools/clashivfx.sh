@@ -7,7 +7,8 @@
 # لذلك لا تُرفع على هذا المستودع العام أبداً. FLAC بلا فقدان في مستودعه **الخاص** SJJ2D/sfx-library.
 #   المصدر الأول: المستودع الخاص (Claude يضيفه للجلسة بنفسه: add_repo SJJ2D/sfx-library)؛ البديل: Drive الأصلي (WAV).
 #   bash tools/clashivfx.sh get                 → تنزيل الحزمتين (يكفي مرة لكل جلسة)
-#   bash tools/clashivfx.sh search riser hit    → بحث في الفهرسين (الحزمة/الفئة/الاسم، والفئة الإسبانية) ويطبع المسار والمدة
+#   3) Ihsan Free SFX Pack: 68 مؤثراً CC0 (ملك عام، من Freesound) داخل المستودع نفسه في assets/sfx/ihsan-free-pack (لا يحتاج get).
+#   bash tools/clashivfx.sh search riser hit    → بحث في الفهارس الثلاثة (الحزمة/الفئة/الاسم، والفئة الإسبانية) ويطبع المسار والمدة
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$HOME/tools/sfx"; CA="$HOME/tools/ca-all.pem"; [ -f "$CA" ] || CA=/root/.ccr/ca-bundle.crt
 IDS="1LxaUPsSncRianISpx_CmBgVBcPsi8H4r 1b-jlwql_0TD6tF2VUZnJ9fDjLcMLxlcy 1gHgXuX4vldZPOxrEY8ZE8-8WN1ejfxzS"  # الحزمة 1 (مجلد Drive: 1NMGZkR8ZFGKxyk4vobFtwTcUFiQNdIc6)
@@ -45,10 +46,11 @@ PY
 import json, sys, os
 here, root = sys.argv[1], sys.argv[2]; w = [x.lower() for x in sys.argv[3:]]
 I = [(x, 'clashivfx') for x in json.load(open(f'{here}/clashivfx_index.json'))] + \
-    [(x, 'clashivfx-5000') for x in json.load(open(f'{here}/clashivfx5000_index.json'))]
+    [(x, 'clashivfx-5000') for x in json.load(open(f'{here}/clashivfx5000_index.json'))] + \
+    [(x, '@repo') for x in json.load(open(f'{here}/ihsan_sfx_index.json'))]
 hits = [(x, d) for x, d in I if all(k in ' '.join([x['pack'], x['cat'], x.get('es', ''), x['name']]).lower() for k in w)]
 for x, d in hits[:40]:
-    p = f"{root}/{d}/{x['path']}"; alt = p[:-5] + '.wav' if p.endswith('.flac') else p[:-4] + '.flac'
+    p = f"{os.path.dirname(here)}/{x['path']}" if d == '@repo' else f"{root}/{d}/{x['path']}"; alt = p[:-5] + '.wav' if p.endswith('.flac') else p[:-4] + '.flac'
     print(f"{x['dur']:5.2f}s  {x['pack']:<20} {x['cat']:<30} {p if os.path.exists(p) or not os.path.exists(alt) else alt}")
 print(f"({len(hits)} نتيجة)")
 PY
