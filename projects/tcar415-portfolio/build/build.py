@@ -129,6 +129,7 @@ rf = (C / "06-references.md").read_text(encoding="utf-8").split("---")[0]
 group("back", "المصادر والمراجع", '<div class="refs">' + md(split_level(rf, 1)[1][1].strip()) + "</div>", toc_area="الملاحق")
 
 data = dict(groups=groups, toc=toc)
-tpl = (ROOT / "build" / "template.html").read_text(encoding="utf-8")
+import sys
+tpl = (ROOT / "build" / (sys.argv[1] if len(sys.argv) > 1 else "template2.html")).read_text(encoding="utf-8")
 OUT.write_text(tpl.replace("/*DATA*/", "window.DECK=" + json.dumps(data, ensure_ascii=False) + ";"), encoding="utf-8")
 print(len(groups), "groups ->", OUT)
