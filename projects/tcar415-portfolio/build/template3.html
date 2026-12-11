@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الحقيبة التعليمية: ترقية اللسان العربي المعياري (TCAR415)</title>
+<style>
+@page { size: 210mm 297mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #777; }
+body { font-family: "Baloo Bhaijaan 2", "Tajawal", sans-serif; color: #1c1c1c; font-weight: 600; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; margin: 0 auto 12px; background: #fff; }
+@media print { body { background: none; } .page { margin: 0; } }
+:root { --red: #e0262b; --blue: #1f57b8; --ink: #1c1c1c; --yel: #ffd84d; --brown: #6b4a3a; --cream: #fff6dc; --tan: #f6dfae; }
+.t-g1 { --ac: #e8871a; --tint: #fff3dc; } .t-g2 { --ac: #df5345; --tint: #ffece6; } .t-g3 { --ac: #0e88b5; --tint: #e2f3fa; }
+.t-folk { --ac: #2f3175; --tint: #eceefa; } .t-front, .t-back { --ac: #22305e; --tint: #eef3fb; }
+/* المشهد الخلفي (ألوان مائية) */
+.sky { position: absolute; inset: 0; background: linear-gradient(#ffffff 0%, #fbfdf7 45%, var(--sky2, #eef6e4) 100%); }
+.t-g2 .sky { --sky2: #fdf0e6; } .t-g3 .sky { --sky2: #e4f3f8; } .t-folk .sky { --sky2: #f6efdf; }
+.scene { position: absolute; left: 0; right: 0; bottom: 0; height: 130mm; opacity: .85; }
+.scene svg { width: 100%; height: 100%; display: block; }
+/* العنوان */
+.ttl { position: absolute; top: 9mm; left: 14mm; right: 14mm; text-align: center; font-weight: 800; font-size: 24pt; line-height: 1.25; color: var(--ink); }
+.ttl span.u { text-decoration: underline; text-decoration-thickness: .9mm; text-underline-offset: 2.4mm; }
+.ttl .r { color: var(--red); }
+.ttl small { font-size: 12pt; color: #777; font-weight: 600; text-decoration: none; }
+/* الجسم: بطاقة بيضاء بإطار داكن */
+.body { position: absolute; top: 31mm; bottom: 21mm; right: 14mm; left: 14mm; background: rgba(255,255,255,.95); border: .7mm solid #2a2a2a; border-radius: 6mm;
+  box-shadow: 1.3mm 1.5mm 0 rgba(0,0,0,.16); padding: 7mm 7mm 5mm; overflow: hidden; font-size: 12.5pt; line-height: 1.7; }
+.has-rib .body { padding-top: 10mm; }
+.rib { position: absolute; top: 26.5mm; left: 50%; transform: translateX(-50%); z-index: 3; background: var(--tan); border: .6mm solid #2a2a2a; border-radius: 3mm;
+  padding: .6mm 9mm; font-weight: 800; font-size: 13pt; white-space: nowrap; max-width: 165mm; overflow: hidden; text-overflow: ellipsis; box-shadow: .8mm 1mm 0 rgba(0,0,0,.15); }
+.kind-plain .body { background: transparent; border: 0; box-shadow: none; padding: 3mm 2mm; }
+.body > :first-child { margin-top: 0; }
+.body p { margin: 0 0 2mm; text-align: justify; }
+.body strong { color: var(--blue); font-weight: 800; }
+.body p.kwn { text-align: center; font-size: 14pt; margin: 3mm 0 1.5mm; }
+.body p.kwn strong { color: var(--blue); }
+.body p.kwn.red strong { color: var(--red); }
+.body ul, .body ol { margin: 0 0 2mm; padding-inline-start: 7mm; }
+.body li { margin-bottom: .6mm; }
+.body li::marker { color: var(--red); font-weight: 800; }
+/* جداول بإطار بنّي */
+table { width: 100%; border-collapse: collapse; margin: 1mm 0 3mm; font-size: 11pt; line-height: 1.5; background: #fff; }
+th, td { border: .45mm solid var(--brown); padding: 1.3mm 2.2mm; vertical-align: middle; text-align: right; }
+th { background: #fff7e3; font-weight: 800; font-size: 11pt; text-align: center; }
+th:nth-child(odd) { color: var(--red); } th:nth-child(even) { color: var(--blue); }
+table.wide { font-size: 9pt; line-height: 1.4; } table.wide th { font-size: 9pt; } table.wide th, table.wide td { padding: .8mm 1.2mm; }
+table.num td:first-child { width: 7mm; text-align: center; color: var(--red); font-weight: 800; }
+/* بطاقة النشاط (جدول البطاقة) */
+.acard { background: var(--cream); border: .5mm solid #d9b26f; border-radius: 4mm; padding: 7mm 3mm 3mm; margin: 4mm 0 4mm; position: relative; }
+.acard .an { position: absolute; top: -4.2mm; left: 50%; transform: translateX(-50%); background: #f8e3b5; border: .5mm solid #c9a25e; border-radius: 3mm; padding: 0 8mm; font-weight: 800; font-size: 13pt; white-space: nowrap; color: #4b3418; }
+.acard table { margin: 0; font-size: 10.5pt; line-height: 1.55; background: transparent; }
+.acard td { border: 0; border-bottom: .35mm solid #e6cf9c; padding: 1.4mm 2mm; vertical-align: top; }
+.acard tr:last-child td { border-bottom: 0; }
+.acard td:first-child { width: 28mm; font-weight: 800; color: #4b3418; background: var(--tan); border-radius: 2mm; }
+/* صندوق الإطار النظري */
+.theory { background: #eef5ff; border: .5mm dashed var(--blue); border-radius: 4mm; padding: 2.5mm 5mm; margin: 2mm 0 3mm; font-size: 11pt; line-height: 1.6; }
+.theory p.kwn { margin-top: 0; text-align: right; font-size: 12pt; }
+.theory p.kwn::before { content: "💡 "; }
+/* بطاقة التلميذ: ورق مسطّر */
+blockquote { margin: 5mm 0 3mm; padding: 5mm 6mm 3mm 6mm; border: .6mm solid #2a2a2a; border-radius: 4mm; position: relative; font-size: 13pt; line-height: 8.4mm;
+  background: #fff linear-gradient(transparent 0 calc(100% - .3mm), #bcd3f0 0) 0 4.5mm / 100% 8.4mm; box-shadow: 1mm 1.2mm 0 rgba(0,0,0,.12); }
+blockquote::before { content: "✏️ بطاقة التلميذ"; position: absolute; top: -4mm; right: 6mm; background: var(--yel); border: .5mm solid #2a2a2a; color: #1c1c1c; font-weight: 800; font-size: 10pt; padding: 0 3.5mm; border-radius: 2.5mm; line-height: 6.4mm; }
+blockquote p { text-align: right; margin: 0; }
+blockquote ol, blockquote ul { margin: 0; }
+.foot-note blockquote::before { content: none; }
+.shrink { font-size: 11.3pt; line-height: 1.6; } .shrink table { font-size: 10pt; } .shrink table.wide { font-size: 8.4pt; }
+.shrink2 { font-size: 10.3pt; line-height: 1.5; } .shrink2 table { font-size: 9.2pt; } .shrink2 table.wide { font-size: 7.8pt; }
+/* نصّ القراءة والحكايات */
+.kind-text .reading { font-size: 16pt; line-height: 2.05; font-weight: 700; text-align: justify; }
+.tale.dialect { background: #fbf3dc; border-radius: 4mm; padding: 3mm 5mm; }
+.tale.dialect p { font-size: 14.5pt; line-height: 1.95; }
+.tale.fusha p { font-size: 14pt; line-height: 1.95; }
+.tale.fusha p:first-child strong { display: block; text-align: center; font-size: 19pt; color: var(--red); }
+.shrink .tale p { font-size: 12.5pt; line-height: 1.8; } .shrink2 .tale p { font-size: 11.3pt; line-height: 1.7; }
+.foot { margin-top: 3mm; border-top: .3mm dashed #999; padding-top: 2mm; font-size: 9.5pt; color: #555; font-weight: 500; }
+.src { display: inline-block; background: var(--yel); border: .45mm solid #2a2a2a; border-radius: 2.5mm; padding: 0 4mm; font-weight: 800; font-size: 10.5pt; margin-bottom: 2.5mm; }
+/* شريط الصور */
+.strip { margin: 3mm 0 4mm; text-align: center; }
+.strip .lbl { display: inline-block; background: #fff3d6; border: .5mm solid #e8b54a; border-radius: 3mm; padding: 0 7mm; font-weight: 800; color: #8a5a10; font-size: 12pt; margin-bottom: 2mm; }
+.strip .row { display: flex; justify-content: center; gap: 3mm; }
+.strip .tile { width: 29mm; border-radius: 4mm; background: var(--c); padding: 2mm 1mm 0; box-shadow: 0 1mm 0 rgba(0,0,0,.12); }
+.strip .tile img { width: 22mm; height: 22mm; display: block; margin: 0 auto; }
+.strip .tile b { display: block; background: #fff; margin: 1.5mm -1mm 0; border-radius: 0 0 4mm 4mm; padding: .5mm 0; font-size: 11.5pt; color: #333; }
+/* التذييل */
+.pf { position: absolute; bottom: 10mm; left: 16mm; right: 16mm; border-top: .35mm solid #888; }
+.pg { position: absolute; bottom: 4.5mm; left: 18mm; font-size: 10pt; font-weight: 700; color: #333; direction: rtl; }
+/* الغلاف */
+.cover .hdr { position: absolute; top: 0; left: 0; right: 0; height: 30mm; background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 12mm; z-index: 3; }
+.cover .hdr .ar { text-align: right; font-weight: 800; color: #b3121b; font-size: 15pt; line-height: 1.25; }
+.cover .hdr .ar small { display: block; color: #555; font-size: 10.5pt; font-weight: 700; }
+.cover .hdr .en { text-align: left; direction: ltr; font-family: "Times New Roman", serif; font-weight: 700; color: #b3121b; font-size: 14pt; line-height: 1.25; }
+.cover .hdr .en small { display: block; color: #555; font-size: 10pt; }
+.cover .art { position: absolute; top: 30mm; left: 0; right: 0; bottom: 0; }
+.cover .art svg { width: 100%; height: 100%; display: block; }
+.cover h1 { position: absolute; top: 37mm; left: 10mm; right: 10mm; margin: 0; text-align: center; font-weight: 800; font-size: 34pt; line-height: 1.3; color: #161616;
+  -webkit-text-stroke: 0; text-shadow: 0 0 2mm #fff, 0 0 2mm #fff, 0 0 3mm #fff; z-index: 2; }
+.cover h1 small { display: block; font-size: 15pt; font-weight: 700; color: #333; margin-top: 1mm; }
+.cover .info { position: absolute; bottom: 16mm; left: 42mm; right: 42mm; background: #fff4e0; border: .7mm solid #2a2a2a; border-radius: 6mm; padding: 4mm 7mm;
+  box-shadow: 1.5mm 1.8mm 0 rgba(0,0,0,.2); z-index: 2; font-size: 13pt; line-height: 1.6; text-align: center; }
+.cover .info b { color: var(--red); }
+/* الفهرس */
+.toc .tag { position: absolute; top: 9mm; right: 14mm; background: #fff; border: .6mm solid #2a2a2a; padding: 0 6mm; font-weight: 800; font-size: 13pt; box-shadow: 1.2mm 1.2mm 0 #3fc1c9; }
+.toc .stk { position: absolute; top: 6mm; left: 12mm; font-family: "Baloo Bhaijaan 2"; font-weight: 800; font-size: 20pt; line-height: 1; direction: ltr; text-align: center; transform: rotate(-8deg); }
+.toc .stk span { -webkit-text-stroke: .25mm #fff; text-shadow: .5mm .5mm 0 rgba(0,0,0,.25); }
+.toc .head { position: absolute; top: 22mm; right: 63mm; width: 74mm; text-align: center; background: var(--yel); border: .6mm solid #2a2a2a; border-radius: 1.5mm; font-weight: 800; font-size: 15pt; padding: .8mm 0; }
+.toc .bar { position: absolute; top: 34mm; bottom: 24mm; right: 16mm; width: 30mm; background: var(--yel); border: .6mm solid #2a2a2a; border-radius: 1.5mm; display: grid; place-items: center; }
+.toc .bar div { writing-mode: vertical-rl; font-weight: 800; font-size: 40pt; line-height: 1; white-space: nowrap; }
+.toc .list { position: absolute; top: 35mm; bottom: 25mm; right: 54mm; left: 16mm; display: flex; flex-direction: column; justify-content: flex-start; gap: var(--gap, 3mm); }
+.toc .it { display: flex; gap: 6mm; align-items: center; }
+.toc .it .t { flex: 1; background: var(--yel); border: .5mm solid #2a2a2a; border-radius: 1.5mm; text-align: center; font-weight: 800; font-size: var(--fs, 12pt); padding: .5mm 2mm; box-shadow: .8mm .8mm 0 rgba(0,0,0,.18); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc .it .n { width: 26mm; background: var(--yel); border: .5mm solid #2a2a2a; border-radius: 1.5mm; text-align: center; font-weight: 800; font-size: var(--fs, 12pt); padding: .5mm 0; box-shadow: .8mm .8mm 0 rgba(0,0,0,.18); direction: ltr; }
+/* الفاصل */
+.dv { position: absolute; top: 34mm; left: 14mm; right: 14mm; text-align: center; }
+.dv .ttl2 { font-weight: 800; font-size: 30pt; line-height: 1.3; }
+.dv .ttl2 .r { color: var(--red); }
+.dv .wave { width: 90mm; height: 4mm; margin: 1mm auto 10mm; }
+.dv h3 { font-size: 16pt; font-weight: 800; margin: 0 0 6mm; }
+.dv .it { font-size: 15pt; font-weight: 700; margin: 0 0 7mm; }
+.dv .it b { color: var(--red); }
+.dv-big { position: absolute; bottom: 22mm; left: 50%; transform: translateX(-50%); width: 70mm; }
+.dv-small { position: absolute; top: 40mm; left: 14mm; width: 34mm; transform: scaleX(-1); }
+/* الأهداف: نوافذ */
+.goals { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 6mm; }
+.win { background: #fffdf7; border: .6mm solid #2a2a2a; border-radius: 4mm; box-shadow: 1.2mm 1.4mm 0 rgba(0,0,0,.18); overflow: hidden; }
+.win .bar { height: 7mm; border-bottom: .5mm solid #2a2a2a; background: #fff; display: flex; align-items: center; gap: 1.4mm; padding: 0 3mm; font-weight: 800; }
+.win .bar i { width: 3mm; height: 3mm; border-radius: 50%; display: inline-block; border: .3mm solid #2a2a2a; }
+.win .bar span { margin-inline-start: auto; margin-inline-end: auto; }
+.win .tx { padding: 3mm 4mm; font-size: 13.5pt; font-weight: 700; line-height: 1.6; text-align: center; }
+.win.lead { grid-column: 1 / -1; } .win.lead .tx { font-size: 13pt; }
+.win.lead .tx b { color: var(--red); display: block; font-size: 12pt; }
+.win.span { grid-column: 1 / -1; }
+/* دفتر سلكي (المراجع والإفصاح) */
+.lined { position: absolute; inset: 0; background: #fff linear-gradient(transparent 0 calc(100% - .3mm), #cfdcea 0) 0 0 / 100% 7mm; }
+.nb { position: absolute; top: 42mm; bottom: 24mm; left: 22mm; right: 18mm; background: #f0a447; border-radius: 6mm; box-shadow: 1.5mm 1.8mm 0 rgba(0,0,0,.18); }
+.nb .paper { position: absolute; inset: 5mm 5mm 5mm 12mm; background: #fffaf0; border-radius: 4mm; }
+.ring { position: absolute; left: -5mm; width: 15mm; height: 9mm; border: 1.6mm solid #29a3d6; border-right-color: transparent; border-radius: 50%; }
+.kind-notebook .body { top: 50mm; bottom: 34mm; left: 40mm; right: 28mm; background: transparent; border: 0; box-shadow: none; padding: 2mm 2mm; font-size: 13pt; font-weight: 700; }
+.kind-notebook .ttl { top: 18mm; }
+.kind-notebook .ttl span.u { text-decoration: none; display: inline-block; background: #fffdf5; border: .6mm solid #2a2a2a; padding: 0 9mm; transform: rotate(-1.5deg); box-shadow: 1mm 1mm 0 rgba(0,0,0,.15); }
+.tape { position: absolute; width: 14mm; height: 5mm; background: rgba(200,160,230,.75); top: 17mm; z-index: 4; }
+.refs p { padding-right: 9mm; text-indent: -9mm; margin-bottom: 6mm; text-align: right; }
+.deco-lap { position: absolute; top: 8mm; left: 14mm; width: 36mm; }
+.deco-az { position: absolute; top: 6mm; right: 12mm; width: 24mm; }
+</style>
+</head>
+<body>
+<div id="deck"></div>
+<script>/*DATA*/</script>
+<script>
+const ART = n => `../word/art/${n}.png`;
+// ===== مشاهد خلفية بأسلوب ألوان مائية =====
+const WC = `<defs><filter id="wc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="18"/><feGaussianBlur stdDeviation="2.2"/></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="6"/></filter></defs>`;
+const flowers = (n, y0, cols) => Array.from({ length: n }, (_, i) => { const x = 20 + (i * 137) % 760, y = y0 + (i * 53) % 60, c = cols[i % cols.length];
+  return `<g opacity=".8"><path d="M${x} ${y + 30} q2 -18 0 -30" stroke="#6e9a4f" stroke-width="2" fill="none"/><circle cx="${x}" cy="${y}" r="6" fill="${c}"/><circle cx="${x}" cy="${y}" r="2" fill="#fff3b0"/></g>`; }).join('');
+const SCENES = {
+  meadow: `<svg viewBox="0 0 800 500" preserveAspectRatio="none">${WC}<g filter="url(#wc)">
+    <path d="M0 230 Q200 150 420 210 T800 180 V500 H0Z" fill="#cfe3b4"/><path d="M0 300 Q250 230 500 290 T800 270 V500 H0Z" fill="#b5d595"/>
+    <path d="M0 380 Q300 330 560 380 T800 370 V500 H0Z" fill="#9cc47c"/></g>${flowers(9, 400, ['#f08aa0', '#f2b84b', '#e87fb4'])}</svg>`,
+  garden: `<svg viewBox="0 0 800 500" preserveAspectRatio="none">${WC}<g filter="url(#wc)">
+    <path d="M0 240 Q220 170 430 220 T800 200 V500 H0Z" fill="#f3d9c4"/><path d="M0 310 Q260 250 520 300 T800 280 V500 H0Z" fill="#c9dfa8"/>
+    <path d="M0 390 Q300 340 560 390 T800 380 V500 H0Z" fill="#a9cc86"/></g>${flowers(10, 405, ['#f28b7d', '#f6c35b', '#f39ac0'])}</svg>`,
+  beach: `<svg viewBox="0 0 800 500" preserveAspectRatio="none">${WC}<g filter="url(#wc)">
+    <path d="M0 230 Q200 210 400 225 T800 215 V500 H0Z" fill="#a9d8ea"/><path d="M0 300 Q200 280 400 295 T800 285 V500 H0Z" fill="#7cc2df"/>
+    <path d="M0 370 Q260 340 520 365 T800 350 V500 H0Z" fill="#f2dfb5"/><path d="M0 430 Q300 410 560 430 T800 420 V500 H0Z" fill="#ead2a0"/></g>
+    <g fill="none" stroke="#fff" stroke-width="3" opacity=".7"><path d="M60 270 q20 -10 40 0 t40 0"/><path d="M520 260 q20 -10 40 0 t40 0"/></g></svg>`,
+  desert: `<svg viewBox="0 0 800 500" preserveAspectRatio="none">${WC}<g filter="url(#wc)">
+    <path d="M0 250 Q200 235 400 245 T800 240 V500 H0Z" fill="#b9d9e6"/><path d="M0 320 Q220 250 450 310 T800 290 V500 H0Z" fill="#efd6a6"/>
+    <path d="M0 400 Q300 340 600 400 T800 390 V500 H0Z" fill="#e2c084"/></g>
+    <g opacity=".75"><path d="M690 330 V240" stroke="#8a5a2b" stroke-width="7"/>${[-60, -25, 15, 50].map(a => `<path d="M690 240 q${a / 2} -30 ${a} -16" stroke="#6e9a4f" stroke-width="9" fill="none" stroke-linecap="round"/>`).join('')}</g></svg>`,
+};
+const SCENE_OF = { front: 'meadow', g1: 'meadow', g2: 'garden', g3: 'beach', folk: 'desert', back: 'meadow' };
+const MASCOT = { g1: 'bird', g2: 'cat', g3: 'turtle', folk: 'dhow' };
+const STRIPS = {
+  g1: ['بطاقات مصوّرة لمفردات النص', [['bird', 'عُصْفُور', '#ffe1a3'], ['tree', 'شَجَرَة', '#d8efc4'], ['water', 'مَاء', '#cfe9f7'], ['birds2', 'أُمُّ الْعُصْفُورِ', '#ffd9b8'], ['fly', 'طَارَ', '#ffe9a8']]],
+  g2: ['بطاقات مصوّرة لمفردات النص', [['cat', 'قِطَّة', '#ffd9c9'], ['door', 'الْمَنْزِل', '#ffe9c2'], ['plate', 'طَبَق', '#e3ecf7'], ['water', 'مَاء', '#cfe9f7'], ['heart', 'الرِّفْق', '#ffd0d0']]],
+  g3: ['بطاقات مصوّرة لمفردات النص', [['beach', 'الشَّاطِئ', '#f6e6c4'], ['turtle', 'سُلَحْفَاة', '#d8efc4'], ['can', 'عُلْبَة', '#ececec'], ['sea', 'الْبَحْر', '#cfe9f7']]],
+  marine: ['نماذج من صور كائنات البحر في النشاط', [['fish', 'سَمَكَة', '#cfe9f7'], ['dolphin', 'دُلْفِين', '#dbe7f2'], ['crab', 'سَرَطَان', '#ffd9cf'], ['octopus', 'أُخْطُبُوط', '#eadcf6']]],
+  'التاجر البخيل': ['من عالم الحكاية', [['dates', 'التَّمْر', '#f6e6c4'], ['qirba', 'الْقِرْبَة', '#f1dcc4'], ['treasure', 'الْخَيْر وَالْمَال', '#fff0bf']]],
+  'الرجل الأحمق': ['من عالم الحكاية', [['fish', 'السَّمَك', '#cfe9f7'], ['pearl', 'اللُّؤْلُؤ', '#f3ece4'], ['thorn', 'الشَّوْك', '#dcefc8'], ['treasure', 'الْكَنْز', '#fff0bf']]],
+  'راعي الغنم الشلّاخ': ['من عالم الحكاية', [['sheep', 'الْغَنَم', '#eef3e4'], ['wolf', 'الذِّئْب', '#e4e8f0']]],
+};
+const stripHtml = k => { const [lbl, items] = STRIPS[k]; return `<div class="strip"><div class="lbl">${lbl}</div><div class="row">${items.map(([a, c, col]) => `<div class="tile" style="--c:${col}"><img src="${ART(a)}"><b>${c}</b></div>`).join('')}</div></div>`; };
+
+const deck = document.getElementById('deck');
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const AREA = { front: 'تقديم الحقيبة', g1: 'الصف الأوّل', g2: 'الصف الثاني', g3: 'الصف الثالث', folk: 'الحكايات الشعبية', back: 'الملاحق' };
+
+// عنوان: الكلمة الأخيرة (أو ما بعد النقطتين) بالأحمر في صفحات التقديم والملاحق
+function titleHtml(g, cont) {
+  let t = g.title;
+  if (g.red) {
+    if (t.includes(':')) { const [a, b] = t.split(':'); t = `${a}: <span class="r">${b.trim()}</span>`; }
+    else { const w = t.split(' '); if (w.length > 1) t = w.slice(0, -1).join(' ') + ` <span class="r">${w[w.length - 1]}</span>`; }
+  }
+  return `<span class="u">${t}</span>` + (cont ? ' <small>(تابع)</small>' : '');
+}
+let BODYCLS = '';
+function newPage(g, cont) {
+  const s = el('section', `page t-${g.theme} kind-${g.kind}` + (g.sub ? ' has-rib' : ''));
+  if (g.kind === 'notebook') {
+    s.innerHTML = `<div class="lined"></div><div class="nb"><div class="paper"></div>${Array.from({ length: 11 }, (_, i) => `<div class="ring" style="top:${12 + i * 20}mm"></div>`).join('')}</div>
+      <div class="tape" style="left:74mm;transform:rotate(-12deg)"></div><div class="tape" style="right:74mm;transform:rotate(10deg)"></div>
+      <img class="deco-lap" src="${ART('book')}">`;
+  } else {
+    s.innerHTML = `<div class="sky"></div><div class="scene">${SCENES[SCENE_OF[g.theme]]}</div>`;
+  }
+  s.append(el('div', 'ttl', titleHtml(g, cont)));
+  if (g.sub) s.append(el('div', 'rib', g.sub));
+  const b = el('div', 'body' + (BODYCLS ? ' ' + BODYCLS : '')); s.append(b);
+  s.append(el('div', 'pf'));
+  s.dataset.gid = g.id;
+  deck.append(s);
+  return b;
+}
+const fits = b => b.scrollHeight <= b.clientHeight + 1;
+function prep(c, g) {
+  c.querySelectorAll('p').forEach(p => {
+    if (p.children.length === 1 && p.firstElementChild.tagName === 'STRONG' && p.textContent.trim() === p.firstElementChild.textContent.trim()) p.classList.add('kwn');
+  });
+  c.querySelectorAll('table').forEach(t => {
+    const ths = [...t.querySelectorAll('thead th')];
+    if (ths.length && ths.every(th => !th.textContent.trim())) {
+      const box = el('div', 'acard'); const tb = el('table');
+      let name = '';
+      [...t.tBodies[0].rows].forEach(r => {
+        const lab = r.cells[0].textContent.trim();
+        if (/عنوان/.test(lab)) { name = r.cells[1].textContent.trim(); return; }
+        tb.append(r);
+      });
+      if (name) box.append(el('div', 'an', name));
+      box.append(tb); t.replaceWith(box); return;
+    }
+    if ((t.rows[0] || { cells: [] }).cells.length >= 5) t.classList.add('wide');
+    const f = t.querySelector('thead th'); if (f && f.textContent.trim() === '#') t.classList.add('num');
+  });
+  c.querySelectorAll('p.kwn').forEach(p => {
+    if (/خطوات|نموذج الإجابة|أداة التقويم/.test(p.textContent)) p.classList.add('red');
+    if (!/الإطار النظري/.test(p.textContent)) return;
+    const box = el('div', 'theory'); p.before(box); box.append(p);
+    const nx = box.nextElementSibling; if (nx && (nx.tagName === 'UL' || nx.tagName === 'OL')) box.append(nx);
+  });
+  // نصّ القراءة: أوّل فقرة بخط كبير + شريط الصور بعدها
+  if (g.kind === 'text' && STRIPS[g.theme]) {
+    const p = c.querySelector('p'); p.classList.add('reading'); p.insertAdjacentHTML('afterend', stripHtml(g.theme));
+  }
+  if (g.theme === 'folk' && /^الحكاية/.test(g.title)) for (const k of ['التاجر البخيل', 'الرجل الأحمق', 'راعي الغنم الشلّاخ']) if (g.title.includes(k)) c.insertAdjacentHTML('beforeend', stripHtml(k));
+  if (g.marine) c.insertAdjacentHTML('beforeend', stripHtml('marine'));
+}
+function layoutGroup(g) {
+  if (g.kind === 'divider') return divider(g);
+  if (g.kind === 'goals') return goals(g);
+  const tmp = el('div', null, g.html); prep(tmp, g);
+  let body = newPage(g, false);
+  const fresh = () => { body = newPage(g, true); return body; };
+  const takeCarry = () => { const l = body.lastElementChild; if (l && l.classList.contains('kwn')) { l.remove(); return l; } return null; };
+  for (const blk of [...tmp.children]) {
+    body.append(blk);
+    if (fits(body)) continue;
+    blk.remove();
+    if (blk.tagName === 'TABLE' && blk.tBodies[0] && blk.tBodies[0].rows.length > 1) { splitRows(blk, () => { const c = blk.cloneNode(false); if (blk.tHead) c.append(blk.tHead.cloneNode(true)); c.append(document.createElement('tbody')); return c; }, x => x.tBodies[0], [...blk.tBodies[0].rows]); continue; }
+    if ((blk.tagName === 'UL' || blk.tagName === 'OL') && blk.children.length > 1) { let st = parseInt(blk.getAttribute('start') || '1'); const items = [...blk.children]; splitRows(blk, () => { const c = blk.cloneNode(false); if (blk.tagName === 'OL') c.setAttribute('start', st); return c; }, x => x, items, () => st++); continue; }
+    if (blk.classList.contains('acard')) { const tb = blk.querySelector('table'); if (tb.rows.length > 1) { const an = blk.querySelector('.an'); splitRows(blk, () => { const c = el('div', 'acard'); if (an && !body.querySelector('.acard')) c.append(an.cloneNode(true)); c.append(el('table')); return c; }, x => x.querySelector('table'), [...tb.rows]); continue; } }
+    if ((blk.tagName === 'BLOCKQUOTE' || blk.classList.contains('theory')) && blk.children.length > 1) { splitRows(blk, () => blk.cloneNode(false), x => x, [...blk.children]); continue; }
+    if (blk.classList.contains('tale') && blk.children.length > 1) { splitRows(blk, () => blk.cloneNode(false), x => x, [...blk.children]); continue; }
+    const carry = takeCarry();
+    if (body.children.length) fresh();
+    if (carry) body.append(carry);
+    body.append(blk);
+  }
+  function splitRows(src, mk, host, items, tick) {
+    let cur = mk(); body.append(cur);
+    for (const it of items) {
+      host(cur).append(it);
+      if (!fits(body)) {
+        it.remove(); let carry = null;
+        if (!host(cur).children.length) { cur.remove(); carry = takeCarry(); }
+        fresh(); if (carry) body.append(carry);
+        cur = mk(); body.append(cur); host(cur).append(it);
+      }
+      if (tick) tick();
+    }
+  }
+}
+const NUMS = { g1: 'القسم الأوّل', g2: 'القسم الثاني', g3: 'القسم الثالث', folk: 'القسم الرابع' };
+function divider(g) {
+  const s = el('section', `page t-${g.theme} kind-divider`); s.dataset.gid = g.id;
+  const items = DECK.groups.filter(x => x.theme === g.theme && x.kind !== 'divider' && !x.sub).map(x => x.title);
+  s.innerHTML = `<div class="sky"></div><div class="scene">${SCENES[SCENE_OF[g.theme]]}</div>
+   <div class="dv"><div class="ttl2">${NUMS[g.theme]}: <span class="r">${g.title}</span></div>
+   <svg class="wave" viewBox="0 0 200 10"><path d="M2 6 Q50 1 100 5 T198 4" stroke="#1c1c1c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+   <h3>محتويات القسم</h3>${items.map((t, i) => `<div class="it"><b>${i + 1}.</b> ${t}</div>`).join('')}</div>
+   <img class="dv-big" src="${ART(MASCOT[g.theme])}"><img class="dv-small" src="${ART(MASCOT[g.theme])}"><div class="pf"></div>`;
+  deck.append(s);
+}
+function goals(g) {
+  const tmp = el('div', null, g.html);
+  const lead = tmp.querySelector('p') ? tmp.querySelector('p').textContent : '';
+  const items = [...tmp.querySelectorAll('ol > li, ul > li')].map(li => li.innerHTML);
+  const dots = '<i style="background:#ff5f57"></i><i style="background:#28c840"></i><i style="background:#febc2e"></i>';
+  const s = el('section', `page t-${g.theme} kind-goals`); s.dataset.gid = g.id;
+  s.innerHTML = `<div class="sky"></div><div class="scene">${SCENES.meadow}</div><div class="ttl">${titleHtml(g)}</div>
+    <div class="body" style="background:transparent;border:0;box-shadow:none;padding:2mm 0"><div class="goals">
+    <div class="win lead"><div class="bar">${dots}</div><div class="tx"><b>الأهداف العامة:</b>${lead}</div></div>
+    ${items.map((t, i) => `<div class="win${(items.length % 2 && i === items.length - 1) ? ' span' : ''}"><div class="bar">${dots}<span>${i + 1}</span></div><div class="tx">${t}</div></div>`).join('')}
+    </div></div><div class="pf"></div>`;
+  deck.append(s);
+}
+
+// ===== الغلاف =====
+const kid = (x, shirt, hair, skin = '#f3c79f') => `<g transform="translate(${x} 0)"><rect x="-22" y="805" width="44" height="80" rx="18" fill="${shirt}"/><rect x="-18" y="880" width="14" height="60" rx="6" fill="#2d4b7a"/><rect x="4" y="880" width="14" height="60" rx="6" fill="#2d4b7a"/>
+  <circle cx="0" cy="775" r="30" fill="${skin}"/><path d="M-30 772 Q-28 738 0 740 Q30 738 30 772 Q20 752 0 754 Q-18 752 -30 772Z" fill="${hair}"/><circle cx="-10" cy="776" r="3.4" fill="#222"/><circle cx="10" cy="776" r="3.4" fill="#222"/><path d="M-10 790 Q0 798 10 790" stroke="#a33" stroke-width="3" fill="none"/>
+  <path d="M-22 820 L-44 790 M22 820 L44 790" stroke="${skin}" stroke-width="11" stroke-linecap="round"/></g>`;
+const tree = (x, s = 1) => `<g transform="translate(${x} 0) scale(${s} 1)"><rect x="-10" y="610" width="20" height="200" fill="#8a5a2b"/><circle cx="0" cy="580" r="70" fill="#4f9a47"/><circle cx="-45" cy="630" r="50" fill="#3f8a3c"/><circle cx="45" cy="630" r="50" fill="#3f8a3c"/></g>`;
+const SCHOOL = `<svg viewBox="0 0 794 1010" preserveAspectRatio="xMidYMid slice">
+ <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc3ee"/><stop offset="1" stop-color="#d4f0fc"/></linearGradient></defs>
+ <rect width="794" height="1010" fill="url(#sk)"/>
+ ${[[90, 210, 1], [600, 150, 1.2], [360, 260, .8]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".95"><circle cx="0" cy="0" r="30"/><circle cx="35" cy="-12" r="38"/><circle cx="75" cy="0" r="28"/><rect x="0" y="0" width="75" height="28"/></g>`).join('')}
+ ${tree(70, 1.1)}${tree(735, 1.1)}
+ <rect x="150" y="470" width="494" height="380" fill="#f4eee3" stroke="#bfb3a1" stroke-width="3"/>
+ <path d="M130 480 L397 360 L664 480 Z" fill="#d8453b" stroke="#a52f28" stroke-width="4"/>
+ <rect x="335" y="300" width="124" height="190" fill="#efe7da" stroke="#bfb3a1" stroke-width="3"/><path d="M320 310 L397 255 L474 310Z" fill="#d8453b"/>
+ <circle cx="397" cy="375" r="40" fill="#fff" stroke="#c0392b" stroke-width="6"/>${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<circle cx="${397 + 31 * Math.sin(a)}" cy="${375 - 31 * Math.cos(a)}" r="2.5" fill="#333"/>`; }).join('')}
+ <path d="M397 375 V350 M397 375 L415 384" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+ ${[195, 270, 495, 570].flatMap(x => [530, 640].map(y => `<rect x="${x}" y="${y}" width="50" height="70" rx="4" fill="#9fd3ef" stroke="#7a6a58" stroke-width="4"/><path d="M${x + 25} ${y} V${y + 70} M${x} ${y + 35} H${x + 50}" stroke="#7a6a58" stroke-width="3"/>`)).join('')}
+ <rect x="357" y="690" width="80" height="160" rx="6" fill="#8a5a2b"/><circle cx="423" cy="775" r="5" fill="#f2c94c"/>
+ <path d="M520 300 V180" stroke="#666" stroke-width="5"/><path d="M522 182 Q590 160 640 200 Q590 215 522 230Z" fill="#e0262b"/>
+ <path d="M0 850 Q200 820 400 845 T794 835 V1010 H0Z" fill="#7cc576"/><path d="M0 900 Q260 870 520 900 T794 895 V1010 H0Z" fill="#62b25c"/>
+ ${kid(105, '#f2994a', '#3b2a1e')}${kid(690, '#56a0d8', '#1f1f1f', '#d9a37a')}
+</svg>`;
+const cover = el('section', 'page cover');
+cover.innerHTML = `<div class="hdr"><div class="ar">جامعة البحرين<small>كلية البحرين للمعلمين</small></div><div class="en">UNIVERSITY OF BAHRAIN<small>Bahrain Teachers College</small></div></div>
+ <div class="art">${SCHOOL}</div>
+ <h1>الحقيبة التعليمية:<br>ترقية اللسان العربيّ المعياري<small>أنشطة لتلاميذ الحلقة الأولى ومعالجة ثلاث حكايات شعبية بحرينية</small></h1>
+ <div class="info"><b>إعداد الطالب:</b> [الاسم الكامل] — <b>الرقم الجامعي:</b> [الرقم الجامعي]<br><b>المقرّر:</b> تطوير اللسان العربيّ المعياري (TCAR415)<br><b>بإشراف:</b> د. محمد المومني</div><div class="pf"></div>`;
+deck.append(cover);
+
+// ===== صفحات الفهرس (تُملأ أرقامها بعد الإخراج) =====
+const STK = { g1: ['FIRST', 'GRADE'], g2: ['SECOND', 'GRADE'], g3: ['THIRD', 'GRADE'], folk: ['FOLK', 'TALES'] };
+const STKCOL = ['#e8871a', '#df5345', '#3fa34d', '#1f57b8', '#9b51e0', '#e0b400'];
+function tocItems(themes) {
+  const out = []; let last = null;
+  for (const g of DECK.groups) {
+    if (!themes.includes(g.theme)) continue;
+    let label = g.kind === 'divider' ? 'غلاف القسم' : (g.sub || g.title);
+    label = label.replace('نصّ القراءة والاستماع: ', 'نصّ: ').replace(/ \(.*?\)$/, '');
+    if (g.sub && /^«/.test(g.title)) label = g.sub;
+    if (label === last) { out[out.length - 1].ids.push(g.id); continue; }
+    out.push({ label, ids: [g.id] }); last = label;
+  }
+  return out;
+}
+function tocPages(theme, barText, items) {
+  const per = items.length <= 24 ? 24 : 19;
+  for (let k = 0; k < items.length; k += per) {
+    const chunk = items.slice(k, k + per);
+    const s = el('section', `page toc t-${theme}`);
+    const [a, b] = STK[theme] || ['', ''];
+    const st = (w, o) => [...w].map((ch, i) => `<span style="color:${STKCOL[(i + o) % STKCOL.length]}">${ch}</span>`).join('');
+    const fs = chunk.length > 20 ? 10.5 : chunk.length > 16 ? 11 : 12.5, gap = chunk.length > 20 ? 1.6 : chunk.length > 16 ? 2.2 : 3.4;
+    s.innerHTML = `<div class="tag">الفهرس</div><div class="stk">${st(a, 0)}<br>${st(b, 3)}</div><div class="head">${barText}</div>
+      <div class="bar"><div>${barText}</div></div>
+      <div class="list" style="--fs:${fs}pt;--gap:${gap}mm">${chunk.map(x => `<div class="it"><div class="t">${x.label}</div><div class="n" data-ids="${x.ids.join(',')}">00</div></div>`).join('')}</div><div class="pf"></div>`;
+    deck.append(s);
+  }
+}
+const FRONT = [{ label: 'مقدّمة الحقيبة', ids: [] }, { label: 'أهداف الحقيبة', ids: [] }, { label: 'كشّاف الاصطلاحات', ids: [] }];
+// معرّفات المقدمة والأهداف والكشاف
+DECK.groups.forEach(g => { if (g.title === 'المقدّمة') FRONT[0].ids.push(g.id); if (/أهداف/.test(g.title)) FRONT[1].ids.push(g.id); if (/كشّاف/.test(g.title)) FRONT[2].ids.push(g.id); });
+tocPages('g1', 'الصف الأوّل', [...FRONT, ...tocItems(['g1'])]);
+tocPages('g2', 'الصف الثاني', tocItems(['g2']));
+tocPages('g3', 'الصف الثالث', tocItems(['g3']));
+tocPages('folk', 'الحكايات', [...tocItems(['folk']), { label: 'المصادر والمراجع', ids: DECK.groups.filter(g => /المصادر/.test(g.title)).map(g => g.id) }]);
+
+// ===== المحتوى =====
+let marineDone = false;
+for (const g of DECK.groups) {
+  if (g.theme === 'front') { g.red = true; if (/أهداف/.test(g.title)) g.kind = 'goals'; else g.kind = 'plain'; if (g.title === 'المقدّمة') g.title = 'مقدّمة الحقيبة'; }
+  if (g.theme === 'back') { g.red = true; g.kind = /المصادر/.test(g.title) ? 'notebook' : 'plain'; }
+  if (g.theme === 'g3' && /^النشاط/.test(g.title) && !g.sub && !marineDone && DECK.groups.some(x => x.theme === 'g3' && x.title === g.title && /دلفين/.test(x.html))) { g.marine = true; marineDone = true; }
+  const before = deck.children.length;
+  BODYCLS = ''; layoutGroup(g);
+  const made = [...deck.children].slice(before);
+  const lastB = made[made.length - 1].querySelector('.body');
+  if (made.length > 1 && lastB) {
+    const used = [...lastB.children].reduce((h, c) => h + c.offsetHeight, 0);
+    if (used < lastB.clientHeight * 0.3) {
+      made.forEach(m => m.remove()); BODYCLS = 'shrink'; layoutGroup(g);
+      const again = [...deck.children].slice(before);
+      if (again.length >= made.length) { again.forEach(m => m.remove()); made.forEach(m => deck.append(m)); }
+    }
+  }
+  BODYCLS = '';
+}
+// الإفصاح عن استخدام الذكاء الاصطناعي
+layoutGroup({ theme: 'back', kind: 'notebook', red: true, id: 'ai', title: 'الإفصاح عن الذكاء الاصطناعي',
+  html: '<p>استُعين بأداة ذكاء اصطناعي (Claude) بوصفها وسيلةً مساعدة في مراحل من إعداد هذه الحقيبة، شملت تنظيم المحتوى، واقتراح صياغات أوّلية لبعض الأنشطة، وتنسيق الجداول، والإخراج الفنّيّ للحقيبة.</p><p>أمّا اختيار النصوص والحكايات الشعبية، وتحديد دلالات المفردات العامية، ومراجعة كلّ قسم واعتماده خطوةً خطوةً، فقد تمّت من قِبَل الطالب، استنادًا إلى مادّة المقرّر ومصادره الموثّقة.</p>' });
+
+deck.querySelectorAll('.body').forEach(b => { if (!fits(b)) { b.classList.add('shrink'); if (!fits(b)) { b.classList.remove('shrink'); b.classList.add('shrink2'); } } });
+
+const pages = [...deck.querySelectorAll('.page')];
+pages.forEach((s, i) => s.append(el('div', 'pg', `صفحة  |  ${i + 1}`)));
+const span = {}; pages.forEach((s, i) => { const id = s.dataset.gid; if (!id) return; span[id] = span[id] || [i + 1, i + 1]; span[id][1] = i + 1; });
+document.querySelectorAll('.toc .n').forEach(n => {
+  const ids = n.dataset.ids.split(',').filter(Boolean); if (!ids.length) { n.textContent = '؟'; return; }
+  const a = Math.min(...ids.map(i => span[i] ? span[i][0] : 1e9)), b = Math.max(...ids.map(i => span[i] ? span[i][1] : 0));
+  n.textContent = a === b ? String(a) : `${a}-${b}`;
+});
+window.__done = pages.length;
+</script>
+</body>
+</html>
