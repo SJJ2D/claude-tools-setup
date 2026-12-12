@@ -1,7 +1,7 @@
 // يبني دليل استخدام الكتيب الإلكتروني (guide.html) من content.js ولقطات الشاشة. ثم: node ../tools/render.js guide.html out.pdf
 const fs = require('fs'), path = require('path');
 global.window = {}; require('../ebook/content.js'); const B = window.BOOK;
-const LINK = 'https://claude.ai/artifact/Wqzx3ow8TJD1hWZX6WUt76';
+const LINK = 'https://muslimsbags.netlify.app/';
 const rects = JSON.parse(fs.readFileSync(__dirname + '/shots/rects.json')).ui;
 const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const strip = s => s.replace(/[ً-ْ]/g, '');
