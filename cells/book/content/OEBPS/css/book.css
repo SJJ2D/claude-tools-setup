@@ -45,4 +45,5 @@ summary{font-weight:bold;color:#2f855a;cursor:pointer}
 .ctab td,.ctab th{padding:.25em .3em;word-wrap:break-word;overflow-wrap:break-word}
 a{color:#22663f}
 .nav a{color:#22663f}
-h3.crit{color:#e00000}
+h2.crit{color:#e00000;font-size:1.08em;margin:.8em 0 .2em}
+.box>h2{font-size:1.08em;color:#1a202c;margin:.2em 0}

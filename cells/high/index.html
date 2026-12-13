@@ -8,8 +8,10 @@
 <meta name="theme-color" content="#2f855a">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="high.css">
+<link rel="stylesheet" href="../assets/arhub.css">
 <!-- A-Frame 1.5.0 (WebXR / 360) ثم مكوّن المتحف قبل المشهد -->
 <script src="https://cdn.jsdelivr.net/npm/aframe@1.5.0/dist/aframe-v1.5.0.min.js"></script>
+<script src="../assets/arhub.js"></script>
 <script src="museum.js"></script>
 </head>
 <body class="museum">
@@ -58,6 +60,10 @@
           <button id="list" class="tbtn" type="button" aria-label="قائمة الخزائن" title="قائمة الخزائن">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="4" cy="6" r="1.6" fill="currentColor"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/><circle cx="4" cy="18" r="1.6" fill="currentColor"/></svg>
             <span>القائمة</span>
+          </button>
+          <button id="arhub" class="tbtn" type="button" aria-label="المتحف على مكتبي: الخلايا الست بالواقع المعزز" title="المتحف على مكتبي">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2z"/><path d="M4 7.2 12 11.6l8-4.4M12 11.6v9.6"/></svg>
+            <span>مكتبي</span>
           </button>
           <button id="help" class="tbtn" type="button" aria-label="مساعدة: كيف أتجول؟" title="مساعدة"><b>؟</b></button>
           <button id="vrbtn" class="tbtn" type="button" title="نظارة الواقع الافتراضي" aria-label="الدخول إلى وضع الواقع الافتراضي" hidden>
@@ -108,7 +114,7 @@
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 9.5a8 8 0 0 0 0 5M21.5 9.5a8 8 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>على الجوال:</b> حرّك جهازك حولك، أو اسحب الشاشة بإصبعك.</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="3" width="11" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>على الحاسوب:</b> اسحب بالفأرة لتنظر حولك، واضغط الخزانة لتفتحها.</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12 8 5h8z" fill="currentColor"/></svg><span><b>الخريطة الصغيرة:</b> اضغط رقم أي خزانة لتلتفت إليها مباشرة.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2z"/><path d="M4 7.2 12 11.6l8-4.4M12 11.6v9.6"/></svg><span><b>الواقع المعزز:</b> في بطاقتي الخلية العصبية وخلية الدم الحمراء زر يضع الخلية على مكتبك بكاميرا الجوال.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2z"/><path d="M4 7.2 12 11.6l8-4.4M12 11.6v9.6"/></svg><span><b>الواقع المعزز:</b> زر (مكتبي) في أعلى الشاشة يضع الخلايا الست معًا على مكتبك بكاميرا الجوال، في متحف صغير.</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.3 6.9.9-5 4.8 1.2 6.8L12 17.6 5.9 20.8 7.1 14l-5-4.8 6.9-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><b>النقاط:</b> تجمعها مع كل دليل، وكل مطابقة صحيحة، وكل تبرير صحيح، وكل تصميم ناجح.</span></li>
       </ul>
       <div class="gobar">
@@ -126,24 +132,27 @@
 
 <footer class="foot slim">درس الخلية النباتية والخلية الحيوانية · العلوم الصف السادس</footer>
 
-<!-- عارض الواقع المعزز (model-viewer 3.5.0 يُحمَّل عند أول فتح فقط) -->
+<!-- المتحف على مكتبي: الخلايا الست في مشهد واحد على الشاشة وبالواقع المعزز (../assets/arhub.js) -->
 <div class="armodal" id="armodal" hidden>
   <div class="arcard" role="dialog" aria-modal="true" aria-labelledby="arTitle">
     <div class="arhead">
-      <span class="num" id="arNum">3</span>
-      <div><span class="kick">الواقع المعزز</span><h2 id="arTitle" tabindex="-1">الخلية العصبية</h2></div>
-      <button class="x" id="arClose" type="button" aria-label="إغلاق والعودة إلى المتحف">×</button>
+      <span class="num arico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2z"/><path d="M4 7.2 12 11.6l8-4.4M12 11.6v9.6"/></svg></span>
+      <div><span class="kick">الواقع المعزز</span><h2 id="arTitle" tabindex="-1">المتحف على مكتبي</h2></div>
+      <button class="x" id="arClose" type="button" aria-label="إغلاق والعودة إلى القاعة">×</button>
     </div>
-    <p class="arline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2z"/><path d="M4 7.2 12 11.6l8-4.4M12 11.6v9.6"/></svg><span>على الجوال: اضغط الزر الأخضر، ثم وجّه الكاميرا إلى سطح مكتبك.</span></p>
+    <p class="arline" id="arLine" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2z"/><path d="M4 7.2 12 11.6l8-4.4M12 11.6v9.6"/></svg><span>على الجوال: اضغط (ضع المتحف على مكتبي)، ثم وجّه الكاميرا إلى سطح مكتبك، واضغط الشاشة عندما تظهر الدائرة.</span></p>
     <div class="arview" id="arView">
-      <p class="arwait" id="arWait" role="status">يجري تحميل النموذج...</p>
+      <p class="arwait" id="arWait" role="status">يجري تجهيز المتحف المصغّر...</p>
+      <button class="arreset" id="arReset" type="button" aria-label="أعد المتحف كما كان" title="أعد المنظر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
+      <div class="artoast" id="arToast" role="status" aria-live="polite"></div>
     </div>
-    <p class="arnote" id="arNote"></p>
+    <div class="row arstart"><button class="arbtn" id="arGo" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2z"/><path d="M4 7.2 12 11.6l8-4.4M12 11.6v9.6"/></svg>ضع المتحف على مكتبي</button></div>
+    <p class="arnote">اضغط اسم أي خلية أو الخلية نفسها لتقرأ بطاقة دليلها. الخلايا مكبّرة كثيرًا، فالخلية الحقيقية لا تُرى إلا بالمجهر.</p>
     <div class="ardesk" id="arDesk" hidden>
-      <canvas id="arQr" width="112" height="112" role="img" aria-label="رمز الاستجابة السريعة لفتح النموذج على الجوال"></canvas>
+      <canvas id="arQr" width="112" height="112" role="img" aria-label="رمز الاستجابة السريعة لفتح المتحف المصغّر على الجوال"></canvas>
       <p id="arDeskTxt"></p>
     </div>
-    <p class="arfail" id="arFail" hidden>لم يعمل الواقع المعزز على هذا الجهاز. لا بأس، استكشف النموذج هنا على الشاشة.</p>
+    <p class="arfail" id="arFail" hidden>لم يعمل الواقع المعزز على هذا الجهاز. لا بأس، استكشف المتحف هنا على الشاشة.</p>
     <div class="row arfoot"><button class="btn alt" id="arBack" type="button">عُد إلى قاعة المتحف</button></div>
   </div>
 </div>

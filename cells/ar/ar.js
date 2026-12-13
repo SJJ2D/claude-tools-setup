@@ -62,44 +62,36 @@
   const fnOf = (m, k) => (MODELS[m].fns[k] || S[k].fn);
   const keysOf = m => ORDER.filter(k => MODELS[m].hs[k]);
 
-  // ---------------- العارض والنقاط ----------------
+  // ---------------- المسرح: الخليتان معًا في مشهد واحد (CellHub) ----------------
+  // على الشاشة يدير التلميذ الخليتين معًا ويضغط أرقامهما، وبزر واحد يضعهما معًا على مكتبه بالواقع المعزز
   const seen = store.get('seen', { plant: [], animal: [] });
-  let current = 'plant';
-  const mv = { plant: $('#mv-plant'), animal: $('#mv-animal') };
-  const DEFAULT_ORBIT = '-22deg 56deg 96%';
+  let current = 'plant', hub = null, active = null;
+  const viewer = $('#viewer');
+  const spotsOf = m => keysOf(m).map(k => ({ key: k, n: S[k].n, c: S[k].c, dark: !!S[k].dark, p: MODELS[m].hs[k].p, nrm: MODELS[m].hs[k].n,
+    label: `${S[k].n}: ${nameOf(m, k)}، في ${MODELS[m].title}` }));
 
-  function buildHotspots(m) {
-    const el = mv[m];
-    keysOf(m).forEach(k => {
-      const d = MODELS[m].hs[k], s = S[k];
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'hs' + (s.dark ? ' dark' : '') + (seen[m].includes(k) ? ' seen' : '');
-      b.slot = 'hotspot-' + k;
-      b.dataset.position = d.p.map(v => v + 'm').join(' ');
-      b.dataset.normal = d.n.map(v => v + 'm').join(' ');
-      b.dataset.key = k;
-      b.style.setProperty('--c', s.c);
-      b.setAttribute('aria-label', s.n + ': ' + nameOf(m, k));
-      b.innerHTML = `<span class="dot">${s.n}</span>`;
-      b.addEventListener('click', e => { e.stopPropagation(); select(m, k, false); });
-      el.appendChild(b);
-    });
-    // إغلاق البطاقة عند الضغط على مساحة فارغة
-    el.addEventListener('click', e => { if (e.target === el) closeInfo(m); });
-    // شريط التحميل
-    const bar = $('.loadbar i', el), wrap = $('.loadbar', el);
-    el.addEventListener('progress', e => { const p = e.detail.totalProgress; bar.style.width = (p * 100) + '%'; wrap.classList.toggle('hide', p >= 1); });
-    el.addEventListener('ar-status', e => { if (e.detail.status === 'failed') { $('#arFail').style.display = 'block'; $('#how').open = true; } });
-    el.addEventListener('load', () => { arCheck(); });
+  function marks() {
+    if (!hub) return;
+    for (const m of ['plant', 'animal']) {
+      keysOf(m).forEach(k => {
+        const e = hub.spot(m, k).el;
+        e.classList.toggle('seen', seen[m].includes(k));
+        e.classList.toggle('on', !!active && active.m === m && active.k === k);
+      });
+      const it = hub.item(m);
+      it.lbl.classList.toggle('on', m === current);
+      it.lbl.classList.toggle('seen', keysOf(m).every(k => seen[m].includes(k)));
+      it.lbl.setAttribute('aria-pressed', String(m === current));
+    }
   }
 
   function renderLegend() {
     const L = $('#legend'); L.innerHTML = '';
+    L.setAttribute('aria-labelledby', 'tab-' + current);
     keysOf(current).forEach(k => {
       const s = S[k];
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'lg' + (seen[current].includes(k) ? ' seen' : '');
+      b.type = 'button'; b.className = 'lg' + (seen[current].includes(k) ? ' seen' : '') + (active && active.m === current && active.k === k ? ' on' : '');
       b.dataset.key = k; b.style.setProperty('--c', s.c);
       b.innerHTML = `<span class="num${s.dark ? ' dark' : ''}">${s.n}</span>${nameOf(current, k)}`;
       b.addEventListener('click', () => select(current, k, true));
@@ -107,90 +99,70 @@
     });
   }
 
-  function select(m, k, focus) {
-    const el = mv[m], s = S[k];
-    el.autoRotate = false;
-    $$('.hs', el).forEach(h => h.classList.toggle('on', h.dataset.key === k));
-    $$('.lg').forEach(h => h.classList.toggle('on', h.dataset.key === k));
-    const info = $('.info', el);
-    info.style.setProperty('--c', s.c);
-    info.innerHTML = `<button class="x" type="button" aria-label="إغلاق">×</button><h3><span class="num${s.dark ? ' dark' : ''}">${s.n}</span>${nameOf(m, k)}</h3><p>${fnOf(m, k)}</p>`;
-    info.classList.add('on');
-    $('#viewer').classList.add('infoOn');
-    $('.x', info).onclick = e => { e.stopPropagation(); closeInfo(m); };
-    if (focus) { // من مفتاح الألوان: نعيد النموذج إلى الزاوية التي تظهر فيها كل الأرقام
-      el.cameraTarget = 'auto auto auto';
-      el.cameraOrbit = DEFAULT_ORBIT;
-    }
+  function select(m, k, fromLegend) {
+    if (!hub) return;
+    if (m !== current) showModel(m, true);
+    const s = S[k];
+    active = { m, k };
+    hub.showCard(`<button class="x" type="button" aria-label="إغلاق">×</button><h3><span class="num${s.dark ? ' dark' : ''}">${s.n}</span>${nameOf(m, k)}<small class="of">${MODELS[m].title}</small></h3><p>${fnOf(m, k)}</p>`, s.c);
+    if (fromLegend) hub.focus(m);   // من مفتاح الألوان: نقرّب الخلية كي يظهر رقمها
     if (!seen[m].includes(k)) { seen[m].push(k); store.set('seen', seen); }
-    $$('.hs', el).forEach(h => { if (seen[m].includes(h.dataset.key)) h.classList.add('seen'); });
-    $$('.lg').forEach(h => { if (seen[m].includes(h.dataset.key)) h.classList.add('seen'); });
-    updateExplore();
+    $$('.lg').forEach(h => { h.classList.toggle('on', h.dataset.key === k); if (seen[current].includes(h.dataset.key)) h.classList.add('seen'); });
+    marks(); updateExplore();
   }
-  function closeInfo(m) {
-    const el = mv[m];
-    $('.info', el).classList.remove('on');
-    $('#viewer').classList.remove('infoOn');
-    $$('.hs', el).forEach(h => h.classList.remove('on'));
+  function closeInfo() {
+    active = null;
+    if (hub) hub.hideCard();
     $$('.lg').forEach(h => h.classList.remove('on'));
+    marks();
   }
 
   function updateExplore() {
-    const done = {};
+    const done = {}, cnt = {};
     for (const m of ['plant', 'animal']) {
       const tot = keysOf(m).length, n = seen[m].filter(k => MODELS[m].hs[k]).length;
-      done[m] = n >= tot;
+      done[m] = n >= tot; cnt[m] = `${n}/${tot}`;
       $('#cnt-' + m).textContent = done[m] ? 'اكتمل الاستكشاف' : `استكشفت ${n} من ${tot}`;
       $('#tab-' + m).classList.toggle('all', done[m]);
     }
     $('#st1').classList.toggle('done', done.plant);
     $('#st2').classList.toggle('done', done.animal);
+    if (hub) hub.status(`النباتية ${cnt.plant} · الحيوانية ${cnt.animal}`);
     const msg = $('#exploreMsg');
     if (done.plant && done.animal) {
       msg.className = 'fb ok explore-msg';
       msg.innerHTML = 'أحسنت! استكشفت الخليتين كلتيهما. هل لاحظت أن الرقمين 7 و8 لا يظهران في الخلية الحيوانية؟ انتقل الآن إلى <a href="#vennCard">شكل فن</a>.';
+      if (hub && !store.get('bothToast', false) && hub.mode()) { store.set('bothToast', true); hub.toast('أحسنت! استكشفت الخليتين. هل لاحظت أن الرقمين 7 و8 لا يظهران في الخلية الحيوانية؟'); }
     } else if (done.plant && current === 'plant') {
       msg.className = 'note explore-msg';
-      msg.textContent = 'ممتاز! استكشفت كل أجزاء الخلية النباتية. اضغط الآن على تبويب (الخلية الحيوانية) وقارن.';
+      msg.textContent = 'ممتاز! استكشفت كل أجزاء الخلية النباتية. اضغط الآن على أرقام الخلية الحيوانية وقارن.';
     } else if (done.animal && current === 'animal' && !done.plant) {
       msg.className = 'note explore-msg';
       msg.textContent = 'ممتاز! استكشفت الخلية الحيوانية. عد إلى الخلية النباتية وأكمل أجزاءها.';
     }
   }
 
-  function showModel(m) {
-    if (m === current) return;
-    closeInfo(current);
-    current = m;
-    for (const k of ['plant', 'animal']) {
-      mv[k].hidden = k !== m;
-      $('#tab-' + k).setAttribute('aria-selected', String(k === m));
-    }
-    renderLegend();
-    updateExplore();
+  function showModel(m, keepCamera) {
+    if (m !== current) { if (active) closeInfo(); current = m; }
+    for (const k of ['plant', 'animal']) $('#tab-' + k).setAttribute('aria-selected', String(k === m));
+    if (hub && !keepCamera) hub.focus(m);
+    renderLegend(); updateExplore(); marks();
   }
   $$('.tab').forEach(t => t.addEventListener('click', () => showModel(t.dataset.model)));
-  $('#resetView').addEventListener('click', () => {
-    const el = mv[current];
-    closeInfo(current);
-    el.cameraTarget = 'auto auto auto';
-    el.cameraOrbit = DEFAULT_ORBIT;
-    el.fieldOfView = '30deg';
-    el.autoRotate = true;
-  });
+  $('#resetView').addEventListener('click', () => { closeInfo(); if (hub) hub.overview(); });
+  $('#arBtn').addEventListener('click', () => { if (hub) hub.startAR(); });
 
   // هل يدعم الجهاز الواقع المعزز؟ إن لم يدعمه نعرض رمز QR وطريقة الاستكشاف على الشاشة
   let qrDone = false;
-  function arCheck() {
-    const el = mv[current];
-    if (el.canActivateAR) { $('#desk').classList.remove('on'); $('.arline').hidden = false; return; }
-    $('#desk').classList.add('on'); $('#how').open = true;
+  function arCheck(kind) {
+    if (kind) { $('#arBtn').hidden = false; $('#desk').classList.remove('on'); $('.arline').hidden = false; return; }
+    $('#arBtn').hidden = true; $('#desk').classList.add('on'); $('#how').open = true;
     // جوال أو جهاز لوحي بلا واقع معزز: لا زر أخضر ولا فأرة، فلا نعرض رمز QR ولا تعليمات الحاسوب
     if (window.matchMedia && matchMedia('(pointer: coarse)').matches) {
       $('.arline').hidden = true;
       $('#qr').style.display = 'none';
       $('.howsteps').hidden = true;
-      $('#desk p').textContent = 'جهازك لا يدعم الواقع المعزز، فاستكشف النموذج هنا على الشاشة: اسحبه بإصبعك يمينًا ويسارًا لتدويره، وباعد بين إصبعيك لتكبيره.';
+      $('#desk p').textContent = 'جهازك لا يدعم الواقع المعزز، فاستكشف الخليتين هنا على الشاشة: اسحبهما بإصبعك يمينًا ويسارًا لتدويرهما، وباعد بين إصبعيك لتكبيرهما.';
       return;
     }
     if (!qrDone && window.qrcode) {
@@ -203,13 +175,54 @@
       } catch (e) { $('#qr').style.display = 'none'; }
     }
   }
+  function viewerFail() {
+    $('#loadbar').classList.add('hide');
+    const w = $('#vwait'); w.hidden = false;
+    w.textContent = 'تعذّر تحميل الخليتين. تأكد من اتصالك بالإنترنت، ثم أعد تحميل الصفحة.';
+  }
 
-  // تقليل الحركة لمن يفضّل ذلك
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) Object.values(mv).forEach(el => el.removeAttribute('auto-rotate'));
+  function boot() {
+    const T = window.THREE;
+    if (!T || !T.GLTFLoader || !window.CellHub) { viewerFail(); return; }
+    const loader = new T.GLTFLoader(), prog = { plant: 0, animal: 0 }, bar = $('#loadbar i');
+    const load = m => new Promise((ok, no) => loader.load(`models/${m}_cell.glb`, g => ok(g.scene), e => {
+      if (e && e.total) { prog[m] = e.loaded / e.total; bar.style.width = ((prog.plant + prog.animal) * 50) + '%'; }
+    }, no));
+    Promise.all([load('plant'), load('animal')]).then(([plant, animal]) => {
+      $('#loadbar').classList.add('hide'); $('#vwait').hidden = true;
+      hub = CellHub.create({
+        THREE: T, container: viewer, pbr: true, exposure: 1.02, fov: 30, theta: -12, phi: 50, gap: 0.05, labelPos: 'front',
+        name: 'Cells_on_my_desk', arTitle: 'الخليتان على مكتبي', accent: '#2f855a', cardClass: 'info', usdz: 'models/cells_hub.usdz',
+        alt: 'نموذجان ثلاثيا الأبعاد جنبًا إلى جنب: الخلية النباتية على اليمين والخلية الحيوانية على اليسار، قُطع جزء من أعلى كل منهما لتظهر تراكيبها الداخلية. على كل تركيب رقم يُضغط لمعرفة اسمه ووظيفته.',
+        items: [
+          { key: 'plant', title: MODELS.plant.title, color: '#2f9e44', object: plant, spots: spotsOf('plant') },
+          { key: 'animal', title: MODELS.animal.title, color: '#dd6b20', object: animal, spots: spotsOf('animal') }
+        ],
+        strings: {
+          find: 'وجّه الكاميرا إلى سطح مكتبك، وحرّك الجهاز ببطء حتى تظهر الدائرة، ثم اضغط على الشاشة لتضع الخليتين.',
+          placed: 'الخليتان على مكتبك الآن. دُر حولهما واقترب منهما، واضغط على أرقام الأجزاء. اسحب بإصبع واحد لتدويرهما، وباعد بين إصبعيك لتكبيرهما.',
+          fail: 'تعذّر تشغيل الواقع المعزز على هذا الجهاز، فاستكشف الخليتين هنا على الشاشة.',
+          ql: 'تعذّر تتبّع المكان على هذا الجهاز، فسأفتح عارض أبل لتضع الخليتين على مكتبك.'
+        },
+        toast: msg => toast(`<div class="fb ok">${msg}</div>`, 6000),
+        on: {
+          spot: (m, k) => select(m, k, false),
+          item: m => { showModel(m); },
+          empty: () => closeInfo(),
+          cardclose: () => closeInfo(),
+          arfail: () => { $('#arFail').style.display = 'block'; },
+          noar: () => { $('#how').open = true; $('#how').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+        }
+      });
+      marks(); renderLegend(); updateExplore();
+      hub.arSupport.then(arCheck);
+      window.__cells = { hub, select, showModel, seen: () => seen };
+    }, viewerFail);
+  }
 
-  buildHotspots('plant'); buildHotspots('animal');
   if (store.get('quizPassed', false)) $('#st5').classList.add('done');
   renderLegend(); updateExplore();
+  if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
 
   // ---------------- المؤقت (اختياري) ----------------
   const LIMIT = 15 * 60 * 1000;

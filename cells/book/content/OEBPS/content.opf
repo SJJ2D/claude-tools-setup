@@ -7,8 +7,19 @@
 <dc:language>ar</dc:language>
 <dc:subject>العلوم، الصف السادس</dc:subject>
 <dc:description>درس رقمي تفاعلي وفق نظام التدريس الذكي، المشروع النهائي لمقرر تكنولوجيا التعليم الإبداعية TCIT419</dc:description>
-<meta property="dcterms:modified">2026-12-03T00:04:57Z</meta>
+<meta property="dcterms:modified">2026-12-13T07:36:39Z</meta>
 <meta name="cover" content="img_cover_jpg"/>
+<meta property="schema:accessMode">textual</meta>
+<meta property="schema:accessMode">visual</meta>
+<meta property="schema:accessMode">auditory</meta>
+<meta property="schema:accessModeSufficient">textual</meta>
+<meta property="schema:accessModeSufficient">textual,visual</meta>
+<meta property="schema:accessibilityFeature">structuralNavigation</meta>
+<meta property="schema:accessibilityFeature">tableOfContents</meta>
+<meta property="schema:accessibilityFeature">readingOrder</meta>
+<meta property="schema:accessibilityFeature">alternativeText</meta>
+<meta property="schema:accessibilityHazard">none</meta>
+<meta property="schema:accessibilitySummary">كتاب نصي منظم بعناوين متدرجة وفهرس للتنقل، ولكل صورة نص بديل، والإرشادات الصوتية مكتوبة أيضًا في الصفحة نفسها. أما الأنشطة التفاعلية فتُفتح في المتصفح من الروابط ورموز QR.</meta>
 </metadata>
 <manifest>
 <item id="p0" href="text/01_cover.xhtml" media-type="application/xhtml+xml"/>

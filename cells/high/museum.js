@@ -13,9 +13,6 @@
   // ar: نموذج GLB يُعرض في عارض الواقع المعزز من بطاقة الدليل (لخليتين فقط)
   var CELLS = [
     { id: 'rbc', name: 'خلية الدم الحمراء', color: '#e53e3e', job: 'oxy',
-      ar: { src: 'models/red_blood_cell.glb', orbit: '-24deg 66deg auto',
-            alt: 'نموذج ثلاثي الأبعاد لخلية الدم الحمراء، مقطوع من وسطه ليظهر أنها قرص رقيق في الوسط وسميك عند الحافة بلا نواة.',
-            note: 'قطعنا الخلية من وسطها لترى أنها رقيقة في الوسط، وسميكة عند الحافة، ولا نواة فيها. النموذج مكبّر كثيرًا، فالخلية الحقيقية لا تُرى إلا بالمجهر.' },
       where: 'في الدم، داخل الأوعية الدموية.',
       clues: ['قرص صغير مستدير، رقيق في الوسط وسميك عند الحافة. نسمي هذا الشكل (مقعر الوجهين).',
               'لا توجد فيها نواة عند الإنسان.',
@@ -39,9 +36,6 @@
                         'طويلة متفرعة تنقل الرسائل إلى الجذر.'],
               why: 'كلما زادت مساحة السطح الملامس للتربة زاد الماء الذي تمتصه الخلية. ولا توجد فيها بلاستيدات خضراء، لأن ضوء الشمس لا يصل إليها تحت التربة.' } },
     { id: 'neuron', name: 'الخلية العصبية', color: '#805ad5', job: 'msg',
-      ar: { src: 'models/nerve_cell.glb', orbit: '-20deg 52deg auto',
-            alt: 'نموذج ثلاثي الأبعاد للخلية العصبية: جسم فيه النواة، وفروع قصيرة كثيرة، وامتداد طويل ينتهي بتفرعات صغيرة.',
-            note: 'قطعنا جزءًا من جسم الخلية لترى النواة. النموذج مكبّر كثيرًا، وامتداده الطويل أقصر مما هو في جسم الإنسان.' },
       where: 'في الدماغ والحبل الشوكي والأعصاب.',
       clues: ['لها جسم صغير فيه النواة.',
               'تخرج من جسمها فروع قصيرة كثيرة.',
@@ -156,7 +150,7 @@
     return '<ul class="gloss">' + GLOSS.map(function (g) { return '<li><span class="gi" aria-hidden="true"><i class="fdot ' + g.k + '"></i></span><span><b>' + g.t + ':</b> ' + g.d + '</span></li>'; }).join('') + '</ul>';
   }
   var CUBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2z"/><path d="M4 7.2 12 11.6l8-4.4M12 11.6v9.6"/></svg>';
-  var AR_LABEL = 'اعرض الخلية على مكتبي (واقع معزز)';
+  var AR_LABEL = 'اعرض الخلايا الست على مكتبي (واقع معزز)';
 
   /* ================= أدوات canvas ================= */
   function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -619,19 +613,23 @@
         '<p class="where"><b>أين توجد؟</b> ' + c.where + '</p>' +
         '<h3>ماذا ألاحظ في شكلها؟</h3><ul class="clues">' + c.clues.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
         '<div class="probe"><b>سؤال للتفكير:</b> ' + c.probe + '</div>' +
-        (c.ar ? '<button class="arcta" id="arOpen" type="button"><span class="ari">' + CUBE + '</span><span>' + AR_LABEL + '</span></button>' : '') + '</div>';
+        '<button class="arcta" id="arOpen" type="button"><span class="ari">' + CUBE + '</span><span>' + AR_LABEL + '</span></button></div>';
     }
     function openEvidence(i, note) {
       var first = !S.ev[i];
       openSheet(evidenceHtml(i, note) + '<div class="row" style="margin-top:12px"><button class="btn" id="evOk" type="button">' + (first ? 'سجّلت الدليل' : 'حسنًا') + '</button></div>');
       $('#evOk').onclick = closeSheet;
-      var ab = $('#arOpen'); if (ab) ab.onclick = function () { openAR(i); };
-      if (first) {
-        S.ev[i] = 1; save(); museum && museum.setState(i, 'ev');
-        addPts(5, 'دليل جديد');
-        renderBar(); renderStatus();
-        if (evCount() === 6) setTimeout(function () { toast('جمعت الأدلة الست! اضغط (ابدأ التحدي).', 'ok'); }, 2700);
-      }
+      var ab = $('#arOpen'); if (ab) ab.onclick = function () { closeSheet(); openAR(i); };
+      if (first) gotEvidence(i);
+    }
+    // أول مرة يفتح فيها التلميذ بطاقة خلية (في القاعة أو في المتحف المصغّر): دليل جديد و5 نقاط
+    function gotEvidence(i) {
+      if (S.ev[i]) return false;
+      S.ev[i] = 1; save(); museum && museum.setState(i, 'ev');
+      addPts(5, 'دليل جديد');
+      renderBar(); renderStatus();
+      if (evCount() === 6) setTimeout(function () { toast('جمعت الأدلة الست! اضغط (ابدأ التحدي).', 'ok'); }, 2700);
+      return true;
     }
 
     /* ---------- التحدي ---------- */
@@ -849,30 +847,18 @@
       $('#glOk').onclick = closeSheet;
     }
 
-    /* ---------- الواقع المعزز: عارض model-viewer للخلية العصبية وخلية الدم الحمراء ----------
-       يُحمَّل model-viewer أول مرة تُفتح فيها النافذة فقط، كي يبقى المتحف خفيفًا.
-       لا نقاط على مشاهدة النموذج: مجموع نقاط المتحف 150 بالضبط، والأوسمة مبنية عليه. */
-    var MV_URL = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
+    /* ---------- المتحف على مكتبي: الخلايا الست في مشهد واحد (CellHub من ../assets/arhub.js) ----------
+       نسخة مصغّرة من القاعة: ست منصات في دائرة، على كل منصة خلية جديدة من النماذج نفسها.
+       تُعرض على الشاشة، وتوضع على المكتب بالواقع المعزز (WebXR في أندرويد، و8th Wall في الآيفون).
+       بطاقة الخلية هنا هي بطاقة الدليل نفسها، فأول فتح لها يسجّل الدليل مرة واحدة فقط، ويبقى مجموع النقاط 150. */
     var QR_URL = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
-    var mvP = null, qrP = null, arMv = null, arOpener = null, arHeld = false;
-    function loadScript(src, module) {
+    var qrP = null, hub = null, hubKind, arOpener = null, arHeld = false, arToastT = 0;
+    function loadScript(src) {
       return new Promise(function (res, rej) {
-        var s = document.createElement('script'); if (module) s.type = 'module'; s.src = src;
+        var s = document.createElement('script'); s.src = src;
         s.onload = res; s.onerror = function () { s.remove(); rej(new Error('load ' + src)); };
         document.head.appendChild(s);
       });
-    }
-    function loadMV() {
-      if (window.customElements && customElements.get('model-viewer')) return Promise.resolve();
-      if (!mvP) {
-        // لكل من A-Frame و model-viewer نسخته من three.js عمدًا (عارضان منفصلان)، فنخفي علامة
-        // A-Frame مؤقتًا كي لا تطبع three.js تحذير (النسخ المتعددة)، ثم نعيدها كما كانت.
-        var mark = window.__THREE__, restore = function () { if (mark !== undefined) window.__THREE__ = mark; };
-        try { delete window.__THREE__; } catch (e) {}
-        mvP = loadScript(MV_URL, true).then(function () { restore(); return customElements.whenDefined('model-viewer'); },
-          function (e) { restore(); mvP = null; throw e; });
-      }
-      return mvP;
     }
     // أوقف رسم القاعة خلف النافذة (جهازان للرسم معًا يثقلان الأجهزة الضعيفة)، وأعده عند الإغلاق
     function holdScene(on) {
@@ -882,55 +868,88 @@
         else if (!on && arHeld) { scene.renderer.setAnimationLoop(scene.render); scene.play(); arHeld = false; }
       } catch (e) {}
     }
-    function openAR(i, afterVR) {
-      var c = CELLS[i]; if (!c || !c.ar) return;
-      if (!afterVR && scene && scene.is && scene.is('vr-mode')) {   // اخرج من النظارة أولًا
-        var gone = false, go = function () { if (gone) return; gone = true; scene.removeEventListener('exit-vr', go); openAR(i, true); };
-        scene.addEventListener('exit-vr', go); setTimeout(go, 1500);
-        try { scene.exitVR(); } catch (e) { go(); }
-        return;
-      }
-      var m = $('#armodal'), wait = $('#arWait');
-      if (m.hidden) arOpener = document.activeElement;
-      $('#arNum').textContent = i + 1; $('#arNum').style.setProperty('--c', c.color);
-      $('#arTitle').textContent = c.name;
-      $('#arNote').textContent = c.ar.note;
-      $('#arDesk').hidden = true; $('#arFail').hidden = true;
-      wait.hidden = false; wait.textContent = 'يجري تحميل النموذج...';
-      if (arMv) { arMv.remove(); arMv = null; }
-      m.hidden = false; m.querySelector('.arcard').scrollTop = 0;
-      holdScene(true);
-      $('#arTitle').focus({ preventScroll: true });
-      loadMV().then(function () { if (!m.hidden) mountViewer(i); },
-        function () { wait.textContent = 'تعذّر تحميل العارض. تأكد من اتصالك بالإنترنت، ثم حاول مرة أخرى.'; });
+    function idxOf(id) { for (var k = 0; k < CELLS.length; k++) if (CELLS[k].id === id) return k; return -1; }
+    // منصة صغيرة تشبه خزانة القاعة، وفوقها الخلية تدور أو تتمايل كما في القاعة
+    function hubItem(c, i) {
+      var g = new THREE.Group(), acc = new THREE.Color(c.color);
+      g.add(mesh(new THREE.CylinderGeometry(0.27, 0.3, 0.04, 48), M('#cbd5e0'), 0, 0.02, 0));
+      g.add(mesh(new THREE.CylinderGeometry(0.23, 0.26, 0.14, 48), M('#f7fafc', { roughness: 0.35 }), 0, 0.11, 0));
+      var ring = mesh(new THREE.TorusGeometry(0.235, 0.014, 10, 64), new THREE.MeshStandardMaterial({ color: acc, emissive: acc, emissiveIntensity: 0.35, roughness: 0.4 }), 0, 0.178, 0);
+      ring.rotation.x = Math.PI / 2; g.add(ring);
+      g.add(mesh(new THREE.CylinderGeometry(0.215, 0.215, 0.02, 48), M('#2d3748', { roughness: 0.6 }), 0, 0.19, 0));
+      var model = BUILD[c.id](), ch = new THREE.Group(); model.scale.multiplyScalar(1.15); ch.add(model); g.add(ch);
+      var bb = new THREE.Box3().setFromObject(model); ch.position.y = 0.23 - bb.min.y;
+      var sway = c.id === 'neuron' || c.id === 'muscle' || c.id === 'root', spin = c.id !== 'guard' && !sway;
+      return { key: c.id, title: c.name, color: c.color, badge: i + 1, object: g,
+        anim: function (s) {
+          if (spin) ch.rotation.y = s * 0.35 + i; else if (sway) ch.rotation.y = Math.sin(s * 0.45 + i) * 0.55;
+          if (model.userData.tick) model.userData.tick(s);
+        } };
     }
-    function mountViewer(i) {
-      var c = CELLS[i], box = $('#arView'), wait = $('#arWait'), v = document.createElement('model-viewer');
-      var at = { src: c.ar.src, alt: c.ar.alt, ar: '', 'ar-modes': 'webxr scene-viewer quick-look', 'ar-placement': 'floor', 'ar-scale': 'auto',
-        'camera-controls': '', 'touch-action': 'pan-y', 'auto-rotate': '', 'auto-rotate-delay': '2500', 'rotation-per-second': '14deg',
-        'camera-orbit': c.ar.orbit, 'min-camera-orbit': 'auto 8deg auto', 'max-camera-orbit': 'auto 100deg auto', 'field-of-view': '30deg',
-        'shadow-intensity': '1', 'shadow-softness': '0.9', exposure: '1.05', 'environment-image': 'neutral',
-        'interaction-prompt': 'auto', 'interaction-prompt-threshold': '5000', loading: 'eager', reveal: 'auto' };
-      Object.keys(at).forEach(function (k) { v.setAttribute(k, at[k]); });
-      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) v.removeAttribute('auto-rotate');
-      v.innerHTML = '<button slot="ar-button" class="arbtn" type="button">' + CUBE + AR_LABEL + '</button><div class="loadbar" slot="progress-bar"><i></i></div>';
-      v.addEventListener('progress', function (e) { var p = e.detail.totalProgress; v.querySelector('.loadbar i').style.width = (p * 100) + '%'; v.querySelector('.loadbar').classList.toggle('hide', p >= 1); });
-      v.addEventListener('load', function () { wait.hidden = true; arCheck(i); setTimeout(function () { arCheck(i); }, 800); });
-      v.addEventListener('error', function () { wait.hidden = false; wait.textContent = 'تعذّر تحميل النموذج. تأكد من اتصالك بالإنترنت، ثم حاول مرة أخرى.'; });
-      v.addEventListener('ar-status', function (e) { if (e.detail.status === 'failed') $('#arFail').hidden = false; });
-      box.insertBefore(v, box.firstChild); arMv = v;
+    function hubCard(i) {
+      var c = CELLS[i];
+      return '<button class="x" type="button" aria-label="إغلاق البطاقة">×</button>' +
+        '<h3><span class="n">' + (i + 1) + '</span>' + c.name + '</h3>' +
+        '<p><b>أين توجد؟</b> ' + c.where + '</p>' +
+        '<ul>' + c.clues.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+        '<p class="probe"><b>سؤال للتفكير:</b> ' + c.probe + '</p>';
     }
-    // لا يدعم الجهاز الواقع المعزز: على الحاسوب رمز QR يفتح النموذج نفسه على الجوال، وعلى اللمس طريقة الاستكشاف
-    function arCheck(i) {
-      if (!arMv || $('#armodal').hidden) return;
+    function arToast(msg) {
+      var t = $('#arToast'); t.textContent = msg; t.classList.add('on');
+      clearTimeout(arToastT); arToastT = setTimeout(function () { t.classList.remove('on'); }, 3200);
+    }
+    function syncHub() {
+      if (!hub) return;
+      CELLS.forEach(function (c, i) { var it = hub.item(c.id); if (it && it.lbl) it.lbl.classList.toggle('seen', !!S.ev[i]); });
+      hub.status('الأدلة ' + evCount() + ' من 6');
+    }
+    function buildHub() {
+      var base = new THREE.Group();
+      base.add(mesh(new THREE.CylinderGeometry(1.5, 1.54, 0.04, 96), M('#efe6d6', { roughness: 0.8 }), 0, 0.02, 0));
+      var inlay = mesh(new THREE.RingGeometry(0.5, 0.55, 64), M('#c9b48f', { roughness: 0.8 }), 0, 0.041, 0); inlay.rotation.x = -Math.PI / 2; base.add(inlay);
+      hub = CellHub.create({
+        THREE: THREE, container: $('#arView'), items: CELLS.map(hubItem), base: base,
+        layout: 'ring', ringRadius: 1.05, ringY: 0.04, labelGap: 0.03,
+        pbr: false, fov: 32, theta: 0, phi: 48, phiMin: 12, phiMax: 84, idle: 'spin', focusPad: 1.7,
+        name: 'CellsMuseum', arTitle: 'المتحف على مكتبي', accent: '#2f855a', cardClass: 'evhub',
+        alt: 'متحف مصغّر فيه ست منصات في دائرة، على كل منصة خلية متخصصة: خلية الدم الحمراء، وخلية الشعيرة الجذرية، والخلية العصبية، والخلايا الحارسة، والخلية العضلية، والخلية العمادية.',
+        usdz: 'models/museum_hub.usdz',
+        lights: function (g) {   // إضاءة القاعة نفسها
+          g.add(new THREE.HemisphereLight(0xffffff, 0xb9a88c, 1.0));
+          var d1 = new THREE.DirectionalLight(0xfff6e5, 0.9); d1.position.set(2, 6, 3); g.add(d1);
+          var d2 = new THREE.DirectionalLight(0xe6f4ff, 0.35); d2.position.set(-3, 4, -4); g.add(d2);
+        },
+        strings: {
+          find: 'وجّه الكاميرا إلى سطح مكتبك، وحرّك الجهاز ببطء حتى تظهر الدائرة، ثم اضغط الشاشة لتضع المتحف.',
+          placed: 'المتحف على مكتبك الآن. دُر حوله، واضغط اسم أي خلية لتقرأ بطاقة دليلها.',
+          fail: 'لم يعمل الواقع المعزز على هذا الجهاز. لا بأس، استكشف المتحف هنا على الشاشة.',
+          ql: 'سيُفتح المتحف في عارض أبل. وجّه الكاميرا إلى سطح مكتبك.'
+        },
+        toast: arToast,
+        on: {
+          item: function (key) {
+            var i = idxOf(key); if (i < 0) return;
+            hub.showCard(hubCard(i), CELLS[i].color);
+            if (gotEvidence(i)) { if (hub.mode()) hub.toast('+5 نقاط: دليل جديد'); else arToast('+5 نقاط: دليل جديد'); }
+            syncHub();
+          },
+          arfail: function () { $('#arFail').hidden = false; }
+        }
+      });
+      hub.arSupport.then(function (k) {
+        hubKind = k; $('#arGo').hidden = !k; $('#arLine').hidden = !k;
+        if (!k) deskHelp();
+      });
+    }
+    // لا يدعم الجهاز الواقع المعزز: على الحاسوب رمز QR يفتح المتحف المصغّر على الجوال، وعلى اللمس طريقة الاستكشاف
+    function deskHelp() {
       var desk = $('#arDesk'), cv = $('#arQr'), txt = $('#arDeskTxt');
-      if (arMv.canActivateAR) { desk.hidden = true; return; }
       var touch = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
       desk.hidden = false; cv.hidden = touch;
-      if (touch) { txt.textContent = 'جهازك لا يدعم الواقع المعزز. اسحب النموذج بإصبعك لتدويره، وباعد بين إصبعيك لتكبيره.'; return; }
-      var base = 'جهازك الحالي لا يدعم الواقع المعزز. اسحب النموذج لتدويره، واستعمل عجلة الفأرة للتقريب. لتضع الخلية على مكتبك، ';
+      if (touch) { txt.textContent = 'جهازك لا يدعم الواقع المعزز. اسحب المتحف بإصبعك لتدويره، وباعد بين إصبعيك لتكبيره.'; return; }
+      var base = 'جهازك الحالي لا يدعم الواقع المعزز. اسحب المتحف لتدويره، واستعمل عجلة الفأرة للتقريب. لتضع المتحف على مكتبك، ';
       txt.textContent = base + 'امسح هذا الرمز بكاميرا الجوال.';
-      var url = location.href.split('#')[0] + '#ar-' + CELLS[i].id;
+      var url = location.href.split('#')[0] + '#ar';
       if (cv.dataset.url === url) return;
       var fail = function () { qrP = null; cv.hidden = true; txt.textContent = base + 'افتح هذه الصفحة على الجوال.'; };
       (window.qrcode ? Promise.resolve() : (qrP = qrP || loadScript(QR_URL))).then(function () {
@@ -943,12 +962,34 @@
         } catch (e) { fail(); }
       }, fail);
     }
+    // i اختياري: رقم الخلية التي تقترب منها الكاميرا عند الفتح
+    function openAR(i, afterVR) {
+      if (!afterVR && scene && scene.is && scene.is('vr-mode')) {   // اخرج من النظارة أولًا
+        var gone = false, go = function () { if (gone) return; gone = true; scene.removeEventListener('exit-vr', go); openAR(i, true); };
+        scene.addEventListener('exit-vr', go); setTimeout(go, 1500);
+        try { scene.exitVR(); } catch (e) { go(); }
+        return;
+      }
+      if (!window.CellHub) { toast('تعذّر تحميل المتحف المصغّر. تأكد من اتصالك بالإنترنت، ثم حاول مرة أخرى.', 'bad'); return; }
+      var m = $('#armodal');
+      if (m.hidden) arOpener = document.activeElement;
+      $('#arFail').hidden = true;
+      m.hidden = false; m.querySelector('.arcard').scrollTop = 0;
+      holdScene(true);
+      $('#arTitle').focus({ preventScroll: true });
+      requestAnimationFrame(function () {   // بعد أن تأخذ النافذة مقاسها يُبنى المشهد مرة واحدة فقط
+        if (m.hidden) return;
+        if (!hub) { try { buildHub(); } catch (e) { $('#arWait').textContent = 'تعذّر تجهيز المتحف المصغّر على هذا الجهاز.'; return; } }
+        $('#arWait').hidden = true; syncHub();
+        if (i != null && CELLS[i]) hub.focus(CELLS[i].id); else hub.overview();
+      });
+    }
     function closeAR() {
       var m = $('#armodal'); if (m.hidden) return;
+      if (hub) { if (hub.mode()) hub.exitAR(); hub.hideCard(); }
       m.hidden = true;
-      if (arMv) { arMv.remove(); arMv = null; }
       holdScene(false);
-      if (/^#ar-/.test(location.hash) && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+      if (/^#ar(-\w+)?$/.test(location.hash) && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
       if (arOpener && document.contains(arOpener) && arOpener.focus) arOpener.focus({ preventScroll: true });
       arOpener = null;
     }
@@ -977,11 +1018,16 @@
       $('#help').onclick = openHelp; $('#list').onclick = openList;
       $('#introGloss').innerHTML = glossList();
       $('#arClose').onclick = closeAR; $('#arBack').onclick = closeAR;
+      $('#arhub').onclick = function () { closeSheet(); openAR(); };
+      $('#arGo').onclick = function () { if (hub) { hub.hideCard(); hub.startAR(); } };
+      $('#arReset').onclick = function () { if (hub) { hub.hideCard(); hub.overview(); } };
+      // إن فُتحت النافذة قبل أن يبدأ رسم القاعة (رابط مباشر)، أوقف الرسم حين يبدأ
+      scene.addEventListener('renderstart', function () { setTimeout(function () { if (!$('#armodal').hidden) holdScene(true); }, 60); });
       $('#armodal').addEventListener('click', function (e) { if (e.target === this) closeAR(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!$('#armodal').hidden) closeAR(); else if (!$('#sheet').hidden) closeSheet(); else if (!$('#design').hidden) $('#design').hidden = true; } });
-      // رمز QR على الحاسوب يفتح الصفحة على الجوال ومعها النموذج نفسه: index.html#ar-neuron
-      var dl = /^#ar-(\w+)$/.exec(location.hash);
-      if (dl) for (var di = 0; di < CELLS.length; di++) if (CELLS[di].id === dl[1] && CELLS[di].ar) { openAR(di); break; }
+      // رمز QR على الحاسوب يفتح المتحف المصغّر على الجوال: index.html#ar، أو مقتربًا من خلية: index.html#ar-neuron
+      var dl = /^#ar(?:-(\w+))?$/.exec(location.hash);
+      if (dl) { var di = dl[1] ? idxOf(dl[1]) : -1; openAR(di >= 0 ? di : null); }
       var ready = function () {
         $('#loadMsg').textContent = 'المتحف جاهز.'; $('#go').disabled = false;
         var cv = scene.canvas;
@@ -999,7 +1045,7 @@
       vrb.onclick = function () { closeSheet(); try { var r = scene.enterVR(); if (r && r.catch) r.catch(function () { toast('تعذّر تشغيل وضع النظارة على هذا الجهاز.', 'bad'); }); } catch (e) { toast('تعذّر تشغيل وضع النظارة على هذا الجهاز.', 'bad'); } };
       scene.addEventListener('enter-vr', function () { var g = $('#gaze'); g.setAttribute('visible', true); g.setAttribute('raycaster', 'enabled', true); });
       scene.addEventListener('exit-vr', function () { var g = $('#gaze'); g.setAttribute('visible', false); g.setAttribute('raycaster', 'enabled', false); museum && museum.hidePanel(); renderBar(); renderStatus(); });
-      window.__museum = { tap: caseClick, turnTo: turnTo, state: function () { return S; }, pickJob: pickJob, openAR: openAR, closeAR: closeAR };
+      window.__museum = { tap: caseClick, turnTo: turnTo, state: function () { return S; }, pickJob: pickJob, openAR: openAR, closeAR: closeAR, hub: function () { return hub; } };
     }
     return { init: init, caseClick: caseClick, museumReady: museumReady };
   })();
