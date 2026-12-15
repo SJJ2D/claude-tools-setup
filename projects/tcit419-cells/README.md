@@ -32,3 +32,6 @@ git clone -b gh-pages --depth 1 https://github.com/SJJ2D/claude-tools-setup $W/p
 - صور الكتاب المدرسي (`epub_src/img/book_21.jpg` و`book_23` و`book_24`) لا تُحفظ هنا لحقوق الوزارة: تُستخرج من صفحات 21 و23 و24 في ملف الكتاب.
 - لقطات المسارات (`shot_*.jpg`) والغلاف (`cover/cover.html` → `cover.jpg`) تُعاد بالرندر.
 - التحقق: `java -jar epubcheck.jar out/*.epub` (epubcheck 5.4.0) ثم Ace.
+
+## نسخ Word من الكتاب
+`python3 epub2docx.py full` (الكتاب كاملًا بالصور والروابط) و`python3 epub2docx.py text` (النص فقط بلا صور ولا روابط). يقرأ من `epub_src` بعد `build_epub.py`.
