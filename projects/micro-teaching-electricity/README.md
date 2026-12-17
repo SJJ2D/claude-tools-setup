@@ -36,3 +36,6 @@ apt-get install -y pngquant && python3 build/shrink.py qa/deck.pptx final.pptx
 - Morph يطابق الأشكال بأسماء تبدأ بـ`!!`، والمجموعات تتحوّل مع دورانها. المشغّل على مجموعة يعمل بالنقر على أي جزء منها.
 - `zipfile.writestr(zinfo)` يعدّل ZipInfo نفسه؛ عند إعادة كتابة pptx أنشئ ZipInfo جديدًا لكل ملف.
 - Morph والمشغّلات تحتاج PowerPoint 2019 أو 365؛ Google Slides وKeynote تُسقط الحركات.
+
+## التأمل البعدي الفردي (سجاد: جزئية المواطنة، الاعتدال)
+`reflection/text.txt` النص، و`reflection/build.py` يبني الغلاف والتأمل وصورة معايير التأمل (صورة الروبرك تُقص من ملف التكليف ص 8–9، لا تُحفظ هنا): `python3 build.py out.docx text.txt rubric.png` ثم تحويل PDF. Arial 13، هوامش عادية، صفحة واحدة للتأمل.
