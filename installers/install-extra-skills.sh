@@ -58,4 +58,7 @@ if ! have arabic-rtl-fixer-ai-skill; then
   fi
 fi
 have arabic-rtl-fixer-ai-skill && ok "arabic-rtl-fixer-ai-skill (RTL في Word/PowerPoint/PDF/ويب)" || bad "arabic-rtl-fixer-ai-skill"
+# orbital (@holcdenis، قالب فيلم Three.js قصير؛ راجعته: لا شبكة، ffmpeg فقط محليًا؛ نسخة محفوظة في vendor/orbital لأن مصدره رابط Drive)
+have orbital || { [ -d "$(dirname "$0")/../vendor/orbital" ] && cp -R "$(dirname "$0")/../vendor/orbital" "$HOME/.claude/skills/orbital"; }
+have orbital && ok "orbital (فيلم 3D قصير بالكود: تلفزيونات طائرة ورائد فضاء)" || bad "orbital"
 exit $FAIL
