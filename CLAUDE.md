@@ -20,6 +20,13 @@
 - **مهارات الحِرفة** (`installers/install-craft-skills.sh`، الجدول في `docs/CATALOG.md`): قبل أي فيديو استعن بمهارات الإخراج (storyboard-previsualization، cinematic-shot-direction، cinematic-trailer-production، educational-animation-production، sw-sitcom-comedy للكوميديا، creative-brief)، وللتصميم (color-expert، better-typography، better-layout، أساليب illustration-*، pixel-art، thumbnail-design، الإنفوجرافيك)، وللـ3D (threejs-*)، وللحركة (motion-design، kinetic-typography)، وللمونتاج (ffmpeg-skill، auto-editor، beat-sync-editing؛ الأدوات بـ`on-demand.sh edittools`)، وللصوت (sound-effects + مكتبة `tools/sfx_fetch.py` المسجّلة بدل التوليد بالكود؛ موسيقى بلا حقوق فقط، وسطر حقوق لأي CC BY).
 - **Higgsfield** (موصّل claude.ai، نوفمبر 2026): توليد صور وفيديو وصوت بالذكاء الاصطناعي من رصيده المدفوع. لا أي توليد قبل عرض السعر بالكريدت وموافقته الصريحة.
 - **أصوات الصفحات العامة** (ألعاب gh-pages): من `tools/sfx_fetch.py` (CC0) فقط، لأن رخصة مكتبة ClashiVFX في `sfx-library` تمنع نشر ملفاتها. مثال مطبّق: لعبة سوق الفطور (خلفية متحركة، نجوم وقصاصات، موسيقى بزر مستقل).
+- **لعبة ثلاثية الأبعاد كرابط خاص (Artifact متعدد الملفات)**، مثالها «زلف سيتي» (ديسمبر 2026):
+  - الصفحة `page.html` جزء بلا doctype/html/head/body، لأن المضيف يغلّفها بنفسه.
+  - تُعلن capabilities `{db:{}, user:{}, ui:{claims:"all"}}` ليكون الحفظ سحابياً خاصاً بكل لاعب ويعمل بين الآيفون والأندرويد.
+  - لا تعتمد على Range ولا على localStorage.
+  - المضيف يرفض ملفات `.m4a`، فتُحوَّل الأغاني إلى mp3.
+  - اللعبة المبنية ومصدرها في رابطه الخاص بعنوان «زلف سيتي» (يُعثر عليه بـ Artifact list). المصدر في `source/zilf-source.zip`، وخطوات الاستعادة في `RESTORE.md` داخله.
+  - لا شيء منها ولا من الأغاني على GitHub.
 - **الواقع المعزز في صفحاته (WebAR):** هوب واحد لكل قسم يجمع عناصر ذلك القسم فقط (مثل هوب الكواكب)، ويوضع على المكتب من داخل الصفحة نفسها، لا عارض منفصل لكل نموذج. المحرك الجاهز `cells/assets/arhub.js` على gh-pages (CellHub: WebXR لأندرويد، و8th Wall للآيفون، وUSDZ احتياطًا)، وشرحه في `projects/tcit419-cells/README.md`.
 - **orbital** (`vendor/orbital`، مهارة Codex من @holcdenis، ديسمبر 2026): قالب فيلم Three.js قصير 12.7 ثانية (خمسة تلفزيونات طائرة، ورائد فضاء، وكلمات من `words.json`)، يُعدّل ويُرندر MP4 عموديًا وأفقيًا بـNode وChrome وFFmpeg. راجعته (لا اتصال بالشبكة). كود الفيلم بلا رخصة معلنة: للاستخدام الشخصي والتعلّم، لا يُنشر كأنه عمل أصلي.
 - **مشاهدة فيديو** (رابط سوشال أو ملف): مهارة `watch` بالمحرك المحلي. يوتيوب وإنستغرام كثيراً ما يحجبان الحاوية: عندها اطلب رفع الملف أو ملف cookies. لا Gemini بلا موافقة.
