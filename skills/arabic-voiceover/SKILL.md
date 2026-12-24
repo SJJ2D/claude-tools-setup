@@ -15,6 +15,13 @@ Goal: a voice that sounds like the user, in the dialect asked, and not like AI. 
 | **MSA** | Local Chatterbox **V2** (`from_pretrained(device='cpu')`) + **full tashkeel with waqf** written by Claude (his pick #2). V3 only when speed matters. |
 | A real recording of him is available | Use it as the clone reference instead of the bank. |
 
+## 1b. Open engine that speaks Gulf Arabic (tested December 2026, game «زلف سيتي»)
+`oddadmix/lahgtna-omnivoice-v2` on Hugging Face (OmniVoice, `pip install omnivoice`, torch CPU). **Licence CC BY-NC 4.0: private, unpaid use only, with a credit line.** The first local engine here whose Gulf accent is recognised as Gulf (dialect model .93 to .99); F5 and Chatterbox V2 are not.
+- **His voice:** clone from `emotion_bank/bahraini/*.wav` (the clip of the tone you want + its exact text). Other characters: `instruct` with words like `male, middle-aged, low pitch`, several seeds, keep the best clip and clone from it, so the character stays the same in all lines. A female version made by shifting his voice sounds like a man: use a designed female voice.
+- **Speed on CPU:** convert once with `scripts/omni/ov_convert.py` (OpenVINO), generate with `scripts/omni/gen_daemon.py jobs.json <model> 3` (reads the job list again before every line, so order and list can change while it runs; retries empty lines). About 55 CPU seconds per line at 24 steps: hundreds of lines take hours, so start early and sort by importance.
+- **Text:** normal spelling, no گ or چ, no case endings, `language='gulf arabic'`.
+- **Check:** `scripts/omni/cer.py list.json out.json` (words), UTMOS above 2.6 for adults (children always score low), pitch and age against the character. Redo above CER 0.12 with another seed, but read the transcript first: the recogniser writes dialect words its own way.
+
 ## 2. Write the script in the dialect itself, not "MSA with a few words"
 - **Bahraini:** follow `references/bahraini.md`. Write the words as they are said («بتبدا»، «دوم»، «بروحه»، «الصوب»، «انتو مستعدين؟»). Avoid «هل» and «سوف» and MSA case endings.
 - **MSA:** follow `references/msa.md` (light tashkeel only where reading is ambiguous).
