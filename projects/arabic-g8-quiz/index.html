@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>اختبار النحو والإملاء</title>
+<meta name="claude:search" content="اختبار رقمي تفاعلي في اللغة العربية للصف الثاني الإعدادي: المستثنى بإلا، ظرفا الزمان والمكان، التمييز، النداء، الهمزة المتطرفة، وكتابة كلمة توعوية. يحل الطالب عشرين سؤالاً ثم يسلّم فتظهر درجته ومستواه في كل درس والإجابة النموذجية مع السبب. ورقة بيضاء على أرضية زرقاء بلون الحبر. Arabic grammar quiz, grade 8.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Readex+Pro:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#2340a0,#111b45);--paper:light-dark(#fff,#1b2759);--ink:light-dark(#14193a,#f1f3ff);--soft:light-dark(#525a80,#b9c1ea);--line:light-dark(#cdd3ea,#46548f);--pen:light-dark(#2340a0,#a9baff);--onpen:light-dark(#fff,#111b45);--mark:light-dark(#ffe45c,#6b5c00);--ok:light-dark(#126b3a,#7fe0a6);--no:light-dark(#b3202c,#ff9da3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.75 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+header,main{width:min(100% - 32px,860px);margin-inline:auto}
+header{color:#fff;padding-block:26px 18px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.3;margin:0;font-weight:700}
+header p{margin:0}
+label{display:grid;gap:4px;font-size:14px}
+input,textarea{font:inherit;font-size:17px;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:8px;padding:8px 12px;width:100%;min-height:46px}
+textarea{min-height:200px;line-height:1.9;resize:vertical}
+button{font:inherit;color:inherit;cursor:pointer;min-height:46px;border-radius:8px;border:2px solid var(--pen);background:none;padding:6px 18px}
+button.go{background:var(--pen);color:var(--onpen);font-weight:500}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px;box-shadow:0 0 0 7px var(--pen)}
+h2:focus{outline:0;box-shadow:none}
+main{background:var(--paper);border-radius:14px;padding:clamp(18px,4vw,40px);margin-bottom:40px}
+#map{display:flex;flex-wrap:wrap;gap:12px 20px;padding-bottom:18px;border-bottom:2px dotted var(--line)}
+#map div{font-size:13px;color:var(--soft)}#map .cur{color:var(--ink);font-weight:700}
+#map span{display:flex;gap:4px;margin-top:4px}
+#map button{width:32px;min-height:44px;padding:0;border-color:var(--line);font-size:14px;font-weight:500;color:var(--ink)}
+#map button.done{background:var(--pen);border-color:var(--pen);color:var(--onpen)}
+#map button[aria-current]{border-color:var(--ink);box-shadow:inset 0 -5px var(--mark)}
+.kind{color:var(--soft);margin:22px 0 0;font-size:15px}
+h2{font-size:clamp(20px,3.4vw,25px);line-height:1.6;margin:2px 0 12px;font-weight:500}
+.sent{font:700 clamp(23px,4.6vw,32px)/2 "Noto Naskh Arabic",serif;margin:0 0 16px}
+.sent u{text-decoration-thickness:3px;text-underline-offset:10px;text-decoration-color:var(--pen)}
+.sent button{font:inherit;border:0;border-bottom:3px dotted var(--pen);border-radius:6px 6px 0 0;padding:0 8px;margin-inline-end:6px}
+.sent button[aria-pressed=true]{background:var(--mark);border-bottom-style:solid}
+.opts{display:grid;gap:4px}
+.opts button{border:0;border-radius:8px;text-align:start;display:flex;gap:12px;align-items:center;padding:8px;font:500 20px/1.8 "Noto Naskh Arabic",serif}
+.opts button:hover,.sent button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--pen) 10%,transparent)}
+.opts i{position:relative;flex:none;width:40px;text-align:center;font:500 17px "Readex Pro",sans-serif}
+.opts svg{position:absolute;inset:-12px -4px;width:48px;height:48px;fill:none;stroke:var(--pen);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:180;stroke-dashoffset:180}
+.opts [aria-checked=true]{font-weight:700}.opts [aria-checked=true] svg{stroke-dashoffset:0;transition:stroke-dashoffset .35s}
+.type{max-width:340px}.type input{font:700 24px "Noto Naskh Arabic",serif;min-height:56px}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.topics button{text-align:start}.topics [aria-pressed=true]{background:var(--mark);font-weight:500}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}nav .go{margin-inline-start:auto}
+#ask{margin-top:18px;padding:14px 18px;background:var(--mark);border-radius:8px}#ask p{margin:0 0 10px}#ask button{border-color:var(--ink);margin-inline-end:8px;margin-bottom:6px}
+.score{font-size:clamp(52px,12vw,92px);font-weight:700;line-height:1.25;margin:0}.score small{font-size:.38em;font-weight:500;color:var(--soft)}
+.bars{display:grid;gap:12px;margin:20px 0 26px}
+.bars div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.bars b{grid-column:1/-1;height:14px;border-radius:4px;background:var(--line);overflow:hidden}.bars b i{display:block;height:100%;background:var(--pen)}
+.bars em{grid-column:1/-1;font-style:normal;font-size:15px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+h3{font-size:22px;margin:38px 0 0;padding-bottom:6px;border-bottom:2px dotted var(--line)}
+article{padding:18px 0;border-bottom:1px solid var(--line)}
+article p{margin:0 0 6px}article .sent{font-size:22px;margin:0}
+.v{font-weight:700}.ok{color:var(--ok)}.no{color:var(--no)}
+mark{background:var(--mark);color:inherit;padding:1px 8px;border-radius:4px;font-weight:700}
+.model{font:500 20px/2.1 "Noto Naskh Arabic",serif;white-space:pre-line;overflow-wrap:anywhere}
+.chk{display:flex;gap:12px;align-items:center;min-height:44px;font-size:16px}.chk input{width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--pen)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div><h1>اختبار النحو والإملاء</h1><p>الصف الثاني الإعدادي، ٢٠ سؤالًا وكلمة توعوية</p></div>
+<label for="name">اسم الطالب (اختياري)<input id="name" autocomplete="off" maxlength="60"></label></header>
+<main>
+<section id="quiz"><div id="map" role="group" aria-label="أسئلة الاختبار"></div><div id="q"></div>
+<div id="ask" role="alert" hidden><p id="askt"></p><button id="yes">سلّم الآن</button><button id="nope">أكمل الحل</button></div>
+<nav><button id="prev">السابق</button><button id="next" class="go">التالي</button><button id="send">تسليم الاختبار</button></nav></section>
+<section id="res" hidden></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),ar=n=>n.toLocaleString('ar-EG'),L=['أ','ب','ج','د'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const S=[
+['المستثنى بإلا','راجع: المستثنى يأتي بعد «إلا» منصوبًا في الجملة التامة المثبتة، والمستثنى منه قبلها ويُعرب بحسب موقعه.'],
+['ظرفا الزمان والمكان','راجع: الظرف اسم منصوب يدل على زمان الفعل أو مكانه. اسأل: متى حدث؟ أين حدث؟'],
+['التمييز','راجع: التمييز اسم نكرة منصوب يزيل إبهام ما قبله، كالمقدار والعدد والجملة المبهمة.'],
+['النداء','راجع: المنادى المضاف منصوب، والعلم المفرد والنكرة المقصودة مبنيان على ما يُرفعان به.'],
+['الهمزة المتطرفة','راجع: انظر إلى حركة الحرف الذي قبل الهمزة: الفتحة ← أ، الضمة ← ؤ، الكسرة ← ئ، السكون أو المد ← ء.']];
+// s القسم، k النوع: m اختيار، t لمس كلمة، w كتابة، a رقم/كلمة الإجابة
+const Q=[
+{s:0,k:'t',q:'المس المستثنى منه في الجملة.',x:'حضرَ الطلابُ إلا طالبًا.',a:1,e:'«الطلابُ» هو الاسم الواقع قبل «إلا» الذي أُخرج منه المستثنى «طالبًا»، وهو هنا فاعل مرفوع.'},
+{s:0,k:'m',q:'اختر الكلمة الصحيحة لإكمال الجملة.',x:'قرأتُ القصصَ إلا ......',o:['قصةٌ','قصةٍ','قصةً'],a:2,e:'المستثنى بـ«إلا» منصوب هنا؛ لأن الجملة تامة مثبتة، وعلامة نصبه الفتحة الظاهرة على آخره.'},
+{s:0,k:'m',q:'ما علامة نصب المستثنى في الجملة؟',x:'نَمَتِ الأشجارُ إلا <u>شجرتين</u>.',o:['الفتحة الظاهرة','الياء؛ لأنه مثنى','الياء؛ لأنه جمع مذكر سالم','الكسرة نيابةً عن الفتحة'],a:1,e:'«شجرتين» مستثنى منصوب، وعلامة نصبه الياء؛ لأنه مثنى.'},
+{s:0,k:'m',q:'ما إعراب ما تحته خط؟',x:'سلّمتُ على <u>الضيوفِ</u> إلا ضيفًا.',o:['اسم مجرور بحرف الجر، وعلامة جره الكسرة','مستثنى منصوب، وعلامة نصبه الفتحة','فاعل مرفوع، وعلامة رفعه الضمة','مفعول به منصوب، وعلامة نصبه الفتحة'],a:0,e:'«الضيوفِ» مستثنى منه، والمستثنى منه يُعرب بحسب موقعه في الجملة، وقد سبقه حرف الجر «على».'},
+{s:1,k:'t',q:'المس الظرف في الجملة.',x:'وقفَ الحارسُ أمامَ البوابةِ.',a:2,e:'«أمامَ» ظرف مكان منصوب؛ لأنه يجيب عن السؤال: أين وقف الحارس؟'},
+{s:1,k:'m',q:'ما إعراب ما تحته خط؟',x:'أقمنا في مخيمِ الصخيرِ <u>شهرًا</u>.',o:['مفعول به منصوب','تمييز منصوب','ظرف مكان منصوب','ظرف زمان منصوب'],a:3,e:'«شهرًا» يبيّن مدة الإقامة، فهو ظرف زمان منصوب، وعلامة نصبه الفتحة الظاهرة على آخره.'},
+{s:1,k:'m',q:'ما نوع الظرفين «قبلَ» و«فوقَ» على الترتيب؟',x:'جلستُ قبلَ المغيبِ فوقَ صخرةٍ عاليةٍ.',o:['ظرف زمان، ثم ظرف مكان','ظرف مكان، ثم ظرف زمان','كلاهما ظرف زمان','كلاهما ظرف مكان'],a:0,e:'«قبلَ المغيبِ» تجيب عن: متى جلست؟ و«فوقَ صخرةٍ» تجيب عن: أين جلست؟'},
+{s:1,k:'m',q:'في أي جملة جاءت كلمة «يوم» ظرف زمان؟',o:['يومُ الجمعةِ مباركٌ.','أحبُّ يومَ العيدِ.','سافرتُ يومَ الخميسِ.','فرحنا بيومِ التخرجِ.'],a:2,e:'في «سافرتُ يومَ الخميسِ» دلّت الكلمة على زمن وقوع الفعل. أما في الجمل الأخرى فهي مبتدأ، ومفعول به، واسم مجرور.'},
+{s:2,k:'w',q:'حوّل ما تحته خط إلى تمييز، واكتب الكلمة الناقصة.',x:'حَسُنَ <u>خُلُقُ</u> الطالبِ.  ←  حَسُنَ الطالبُ ......',a:'خُلُقًا',e:'«خُلُقًا» تمييز منصوب، وعلامة نصبه الفتحة الظاهرة على آخره، وقد أصبح «الطالبُ» فاعلًا.'},
+{s:2,k:'m',q:'اختر التمييز المناسب.',x:'مكثَ الرسولُ ﷺ في مكةَ ثلاثَ عشرةَ ......',o:['سنواتٍ','سنةً','سنةٌ','سنةٍ'],a:1,e:'تمييز الأعداد من ١١ إلى ٩٩ مفرد منصوب، فنقول: ثلاثَ عشرةَ سنةً.'},
+{s:2,k:'t',q:'المس التمييز في الجملة.',x:'اشتريتُ طُنًّا أرزًّا.',a:2,e:'«أرزًّا» أزال الإبهام عن المقدار «طنًّا»، فهو تمييز منصوب. أما «طنًّا» فمفعول به.'},
+{s:2,k:'m',q:'في أي جملة جاءت كلمة «لبنًا» تمييزًا؟',o:['شربتُ لبنًا.','كانَ الشرابُ لبنًا.','باعَ التاجرُ لبنًا طازجًا.','شربتُ لترًا لبنًا.'],a:3,e:'في «شربتُ لترًا لبنًا» وضّحت الكلمة المقصود بالمقدار «لترًا». أما في الجمل الأخرى فهي مفعول به، وخبر كان، ومفعول به.'},
+{s:3,k:'m',q:'الأداتان «أيا» و«هيا» تُستخدمان لنداء:',o:['القريب','البعيد','القريب والبعيد معًا'],a:1,e:'«أيا» و«هيا» لنداء البعيد، والهمزة لنداء القريب، و«يا» تصلح لهما.'},
+{s:3,k:'m',q:'اختر الضبط الصحيح للمنادى.',x:'يا ...... المدرسةِ، حافظوا على نظافتِها.',o:['طلابَ','طلابُ','طلابِ'],a:0,e:'المنادى هنا مضاف، و«المدرسةِ» مضاف إليه، والمنادى المضاف منصوب، وعلامة نصبه الفتحة.'},
+{s:3,k:'m',q:'ما إعراب المنادى في الجملة؟',x:'يا <u>مهندسانِ</u>، أتقِنا عملَكما.',o:['منادى مبني على الضم في محل نصب','منادى منصوب، وعلامة نصبه الياء','منادى مبني على الألف في محل نصب','منادى مبني على الواو في محل نصب'],a:2,e:'المنادى نكرة مقصودة، فيُبنى على ما يُرفع به. والمثنى يُرفع بالألف؛ لذلك بُني على الألف في محل نصب.'},
+{s:3,k:'w',q:'حوّل المنادى إلى جمع مذكر سالم، واكتب الكلمة الناقصة.',x:'يا معلمُ، أخلِصْ في عملِكَ.  ←  يا ......، أخلِصوا في عملِكم.',a:'معلمونَ',e:'«معلمونَ» منادى مبني على الواو في محل نصب؛ لأنه نكرة مقصودة، وجمع المذكر السالم يُرفع بالواو.'},
+{s:4,k:'m',q:'اختر الكتابة الصحيحة.',x:'...... الطلابُ العامَ الدراسيَّ الجديدَ بنشاطٍ.',o:['بَدَءَ','بَدَأَ','بَدَئَ','بَدَؤَ'],a:1,e:'الحرف الذي قبل الهمزة (الدال) مفتوح، والفتحة تناسبها الألف: بَدَأَ.'},
+{s:4,k:'m',q:'اختر الكتابة الصحيحة.',x:'يُنجزُ المخلصونَ أعمالَهم بلا ......',o:['تَلَكُّئٍ','تَلَكُّأٍ','تَلَكُّءٍ','تَلَكُّؤٍ'],a:3,e:'الحرف الذي قبل الهمزة (الكاف) مضموم، والضمة تناسبها الواو: تَلَكُّؤ. ولا ننظر إلى حركة الهمزة نفسها.'},
+{s:4,k:'m',q:'اختر الكتابة الصحيحة.',x:'اشتهرَ بحرُ البحرينِ قديمًا بـ...... الثمينةِ.',o:['اللآلِئِ','اللآلِؤِ','اللآلِأِ','اللآلِءِ'],a:0,e:'الحرف الذي قبل الهمزة (اللام) مكسور، والكسرة تناسبها الياء غير المنقوطة: اللآلِئ.'},
+{s:4,k:'m',q:'لماذا كُتبت الهمزة على السطر في كلمة «الارتقاء»؟',o:['لأن ما قبلها مفتوح','لأنها همزة مكسورة','لأن ما قبلها حرف مد ساكن','لأن الكلمة اسم وليست فعلًا'],a:2,e:'سُبقت الهمزة بألف المد، وهي ساكنة، فتُكتب الهمزة المتطرفة منفردة على السطر.'}];
+const W=[
+['العمل التطوعي ويوم التطوع بساحل البحر','زملائي الطلاب،\nالسلام عليكم ورحمة الله وبركاته.\nبحرُنا جزءٌ من هويتنا، منه أكل أجدادُنا، وعلى شاطئه لعبنا صغارًا. واليوم يحتاج ساحلُنا إلى أيدينا؛ فالمخلفاتُ تشوّه جماله وتؤذي كائناته.\nالعملُ التطوعي ليس وقتًا ضائعًا، بل هو تعاونٌ وتحمّلٌ للمسؤولية وأجرٌ عند الله تعالى، قال سبحانه: ﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ﴾.\nشاركونا في يوم التطوع على ساحل البحر، وأحضروا قفازاتكم وهمّتكم. فلنبدأ بأنفسنا، ولنجعل ساحلنا أنظف وأجمل.\nوالسلام عليكم ورحمة الله وبركاته.'],
+['التحدث بالعربية الفصحى','زملائي الطلاب،\nالسلام عليكم ورحمة الله وبركاته.\nلغتُنا العربية لغةُ القرآن الكريم، ووعاءُ تاريخنا وثقافتنا، قال تعالى: ﴿إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ﴾.\nغير أننا كثيرًا ما نُدخل في حديثنا كلماتٍ أجنبية، مع أن في العربية ما يغنينا عنها؛ فلماذا نقول «أوكي» وعندنا «حسنًا»؟\nتعلّمُ اللغات الأخرى مفيد، لكنه لا يعني أن نهمل لغتنا. فلنتحدث بالفصحى في صفوفنا، ولنقرأ كل يوم صفحة، وليصحّح بعضُنا لبعض بلطف. لغتُنا هويتُنا، فلنعتزّ بها.\nوالسلام عليكم ورحمة الله وبركاته.']];
+const C=['بدأتُ بتحية ونداء يناسب الجمهور.','عرضتُ الموضوع وأهميته بوضوح.','دعمتُ كلامي بسبب مقنع أو شاهد.','استخدمتُ أسلوب الحث، مثل: فلنبدأ، شاركوا.','راجعتُ الإملاء والنحو وعلامات الترقيم.'];
+const KEY='g8-arabic-quiz-1',fresh=ids=>({ids,at:0,ans:{},topic:0,text:'',chk:[],done:false});
+const all=Q.map((_,i)=>i);let st=fresh(all),nm='';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({st,nm}))}catch{}};
+const norm=s=>String(s??'').replace(/[\u064B-\u065F\u0670\u0640.،,!؟\s]/g,'').replace(/^يا(?=معلم)/,'');
+const has=i=>st.ans[i]!==undefined&&st.ans[i]!=='';
+const good=i=>has(i)&&(Q[i].k==='w'?norm(st.ans[i])===norm(Q[i].a):st.ans[i]===Q[i].a);
+const words=x=>x.replace(/\.$/,'').split(' ');
+const say=(i,a)=>Q[i].k==='m'?Q[i].o[a]:Q[i].k==='t'?words(Q[i].x)[a]:a;
+const steps=()=>st.ids.length+(st.ids.length===Q.length?1:0);
+function map(){
+  const secs=[...new Set(st.ids.map(i=>Q[i].s))];
+  const b=(n,done,t)=>`<button data-go="${n}" class="${done?'done':''}" ${n===st.at?'aria-current="step"':''} aria-label="${t}${done?'، تمت الإجابة':''}">${n<st.ids.length?ar(n+1):'✎'}</button>`;
+  const cur=st.at<st.ids.length?Q[st.ids[st.at]].s:-1;
+  $('map').innerHTML=secs.map(s=>`<div class="${s===cur?'cur':''}">${S[s][0]}<span>${st.ids.map((i,n)=>Q[i].s===s?b(n,has(i),'السؤال '+ar(n+1)):'').join('')}</span></div>`).join('')+(steps()>st.ids.length?`<div class="${cur<0?'cur':''}">كلمة توعوية<span>${b(st.ids.length,st.text.trim(),'الكلمة التوعوية')}</span></div>`:'');
+}
+function show(focus){
+  $('quiz').hidden=st.done;$('res').hidden=!st.done;$('ask').hidden=true;
+  if(st.done)return result(focus);
+  map();const n=st.at,i=st.ids[n],x=Q[i];
+  if(x){const v=st.ans[i];
+    $('q').innerHTML=`<p class="kind">السؤال ${ar(n+1)} من ${ar(st.ids.length)}</p><h2 tabindex="-1" id="qh">${x.q}</h2>`+
+    (x.k==='t'?`<p class="sent">${words(x.x).map((w,j)=>`<button data-w="${j}" aria-pressed="${v===j}">${w}</button>`).join('')}</p>`:x.x?`<p class="sent">${x.x}</p>`:'')+
+    (x.k==='m'?`<div class="opts" role="radiogroup" aria-labelledby="qh">${x.o.map((o,j)=>`<button role="radio" data-o="${j}" aria-checked="${v===j}"><i>${L[j]}<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M33 8C20 2 5 11 6 25s17 19 28 14 12-22 3-29S17 5 11 12"/></svg></i><span>${o}</span></button>`).join('')}</div>`:'')+
+    (x.k==='w'?`<label class="type" for="wr">اكتب الكلمة (التشكيل غير مطلوب)<input id="wr" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="30" value="${esc(v??'')}"></label>`:'');
+  }else $('q').innerHTML=`<p class="kind">التعبير الكتابي · يُقدَّر من ٥ درجات منفصلة</p><h2 tabindex="-1">اختر موضوعًا واكتب كلمة توعوية لطلاب مدرستك.</h2><div class="topics">${W.map((w,j)=>`<button data-t="${j}" aria-pressed="${st.topic===j}">${w[0]}</button>`).join('')}</div><label for="txt">كلمتك<textarea id="txt" maxlength="3000" spellcheck="false">${esc(st.text)}</textarea></label>`;
+  $('prev').disabled=!n;$('next').hidden=n===steps()-1;$('send').className=$('next').hidden?'go':'';
+  if(focus)$('q').querySelector('h2').focus();
+}
+function tally(){return [...new Set(st.ids.map(i=>Q[i].s))].map(s=>{const l=st.ids.filter(i=>Q[i].s===s);return{s,n:l.length,g:l.filter(good).length}})}
+function result(focus){
+  const T=tally(),g=T.reduce((a,t)=>a+t.g,0),n=st.ids.length,p=g/n,full=n===Q.length;
+  const msg=p===1?'إجاباتك كلها صحيحة. أحسنت!':p>=.8?'فهمك جيد جدًا، وبقيت تفاصيل قليلة تراجعها.':p>=.5?'عندك أساس جيد. راجع الدروس الأقل درجة ثم أعد المحاولة.':'تحتاج إلى مراجعة الدروس من الكتاب، ثم أعد الاختبار.';
+  $('res').innerHTML=`<h2 tabindex="-1">${full?'نتيجتك':'نتيجة إعادة الأخطاء'}</h2><p class="score">${ar(g)} <small>من ${ar(n)}</small></p><p>${msg}</p>
+  <div class="bars">${T.map(t=>`<div><span>${S[t.s][0]}</span><span>${ar(t.g)} من ${ar(t.n)}</span><b><i style="width:${t.g/t.n*100}%"></i></b>${t.g<t.n?`<em>${S[t.s][1]}</em>`:''}</div>`).join('')}</div>
+  <div class="acts">${g<n?'<button class="go" id="again">أعد حل الأخطاء</button>':''}<button id="new">اختبار جديد</button><button id="copy">نسخ النتيجة</button></div>
+  ${T.map(t=>`<h3>${S[t.s][0]}</h3>`+st.ids.map((i,k)=>[i,k]).filter(([i])=>Q[i].s===t.s).map(([i,k])=>{const x=Q[i],ok=good(i);return `<article><p>${ar(k+1)}. ${x.q}</p>${x.x?`<p class="sent">${x.x}</p>`:''}<p class="v ${ok?'ok':'no'}">${ok?'✓ إجابة صحيحة':has(i)?'✗ إجابتك: '+esc(say(i,st.ans[i])):'✗ لم تُجب'}</p><p>الإجابة النموذجية: <mark>${say(i,x.k==='w'?x.a:x.a)}</mark></p><p>${x.e}</p></article>`}).join('')).join('')}
+  ${full?`<h3>الكلمة التوعوية</h3><article><p>الموضوع: ${W[st.topic][0]}</p><p class="v">كلمتك</p><p class="model">${st.text.trim()?esc(st.text.trim()):'لم تكتب كلمة.'}</p></article><article><p class="v">نموذج للاسترشاد</p><p class="model">${W[st.topic][1]}</p></article>
+  ${st.text.trim()?`<article><p class="v">قيّم كلمتك مع معلمك: <span id="cn">${ar(st.chk.length)}</span> من ٥</p>${C.map((c,j)=>`<label class="chk" for="c${j}"><input type="checkbox" id="c${j}" data-c="${j}" ${st.chk.includes(j)?'checked':''}>${c}</label>`).join('')}</article>`:''}`:''}`;
+  if(focus){scrollTo(0,0);$('res').querySelector('h2').focus({preventScroll:true})}
+}
+function finish(){st.done=true;save();show(true)}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset,i=st.ids[st.at];
+  const pick=(v,sel)=>{st.ans[i]=v;save();$('q').querySelectorAll(sel).forEach((o,j)=>o.setAttribute(sel==='[data-o]'?'aria-checked':'aria-pressed',j===v));map()};
+  if(d.go){st.at=+d.go;save();show(true)}
+  else if(d.o)pick(+d.o,'[data-o]');
+  else if(d.w)pick(+d.w,'[data-w]');
+  else if(d.t){st.topic=+d.t;save();$('q').querySelectorAll('[data-t]').forEach((o,j)=>o.setAttribute('aria-pressed',j===st.topic))}
+  else if(b.id==='prev'){st.at--;save();show(true)}
+  else if(b.id==='next'){st.at++;save();show(true)}
+  else if(b.id==='send'){const m=st.ids.filter(i=>!has(i)).length,w=steps()>st.ids.length&&!st.text.trim();
+    if(!m&&!w)return finish();
+    $('askt').textContent=(m?`بقيت أسئلة بلا إجابة، وعددها ${ar(m)}. `:'')+(w?'ولم تكتب الكلمة التوعوية. '.slice(m?0:1):'')+'بعد التسليم تظهر الإجابات ولا يمكن التعديل.';$('ask').hidden=false;$('nope').focus()}
+  else if(b.id==='yes')finish();
+  else if(b.id==='nope'){$('ask').hidden=true;const n=st.ids.findIndex(i=>!has(i));st.at=n<0?steps()-1:n;show(true)}
+  else if(b.id==='again'){st=fresh(st.ids.filter(i=>!good(i)));save();show(true)}
+  else if(b.id==='new'){st=fresh(all);save();show(true)}
+  else if(b.id==='copy'){const T=tally(),g=T.reduce((a,t)=>a+t.g,0);
+    const t=`اختبار النحو والإملاء\n${nm.trim()?'الطالب: '+nm.trim()+'\n':''}الدرجة: ${ar(g)} من ${ar(st.ids.length)}\n`+T.map(t=>`${S[t.s][0]}: ${ar(t.g)} من ${ar(t.n)}`).join('\n');
+    try{await navigator.clipboard.writeText(t);b.textContent='نُسخت النتيجة'}catch{b.textContent='تعذّر النسخ'}}
+});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='name')nm=t.value;
+  else if(t.id==='wr'){st.ans[st.ids[st.at]]=t.value.trim();map()}
+  else if(t.id==='txt'){st.text=t.value;map()}
+  else if(t.dataset.c){const c=+t.dataset.c;st.chk=t.checked?[...st.chk,c]:st.chk.filter(x=>x!==c);$('cn').textContent=ar(st.chk.length)}
+  save()});
+document.addEventListener('keydown',e=>{if(e.target.id==='wr'&&e.key==='Enter')$('next').click()});
+const start=d=>{let v=d;if(!v?.st)try{v=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(v?.st?.ids?.length&&v.st.ids.every(i=>Q[i])){st={...fresh(all),...v.st};nm=v.nm||'';$('name').value=nm}show()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,nm}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
