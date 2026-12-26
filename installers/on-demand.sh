@@ -19,6 +19,16 @@ need_gb(){ local free; free=$(df -BG --output=avail "$HOME" | tail -1 | tr -dc 0
 venv(){ local v="$T/$1"; [ -x "$v/bin/python" ] || { uv venv -q -p 3.11 --seed "$v" 2>/dev/null || python3.11 -m venv "$v"; } ; echo "$v"; }
 pipi(){ local v="$1"; shift; "$v/bin/python" -m pip install -q --no-cache-dir "${C[@]}" "$@"; }
 
+# earshot: فحص الصوت (واقعي أو مولّد، وصف، مطابقة) + مهارة real-sound. راجعتها 26 ديسمبر 2026 (MIT، بلا تتبع؛ نماذج safetensors مثبّتة).
+# نقد Gemini فيها يرفع الصوت لقوقل: معطّل (بلا مفتاح ولا موافقة). بلا MCP دائم لأنه ثقيل: نستخدم السطر.
+earshot(){ need_gb 4 || return; local v S="$T/earshot-src" C1=613c86743cc912c1dbbbf7a8c54ac472184b5b05; v=$(venv earshot-venv)
+  if [ "$(git -C "$S" rev-parse HEAD 2>/dev/null)" != "$C1" ]; then
+    rm -rf "$S"; git init -q "$S" && git -C "$S" fetch -q --depth 1 https://github.com/Leonxlnx/earshot "$C1" && git -C "$S" checkout -q FETCH_HEAD || { bad earshot; return; }; fi
+  if [ ! -x "$v/bin/earshot" ]; then
+    pipi "$v" torch --index-url https://download.pytorch.org/whl/cpu && pipi "$v" "$S[listen,images]" || { bad earshot; return; }; fi
+  "$v/bin/earshot" doctor --fetch >/dev/null 2>&1 || bad "earshot models"
+  for k in earshot real-sound; do mkdir -p "$HOME/.claude/skills"; rm -rf "$HOME/.claude/skills/$k"; cp -r "$S/skills/$k" "$HOME/.claude/skills/$k"; done
+  ok "earshot: $v/bin/earshot realness ملف.wav | describe | match | rank | critique (بلا --yes-upload)"; }
 # ── وسائط خفيفة نسبياً: venv واحد مشترك (media-venv) ──
 rembg(){ need_gb 1 || return; local v; v=$(venv media-venv)
   [ -x "$v/bin/rembg" ] || pipi "$v" "rembg[cpu,cli]" || { bad rembg; return; }
@@ -113,11 +123,11 @@ tts(){ need_gb 6 || return; local v="$HOME/tts/.venv"
   "$v/bin/python" -c "from huggingface_hub import snapshot_download as d; d('ResembleAI/chatterbox', allow_patterns=['ve.pt','t3_mtl23ls_v3.safetensors','s3gen.pt','grapheme_mtl_merged_expanded_v1.json','conds.pt','Cangjie5_TC.json'])" >/dev/null 2>&1 \
     && ok "TTS: $v (ChatterboxMultilingualTTS.from_pretrained(device='cpu', t3_model='v3'))" || bad "أوزان chatterbox"; }
 
-ALL="rembg upscale manim blender docling camel qari habibi acestep careerops edittools typst denoise tts"
+ALL="rembg upscale manim blender docling camel qari habibi acestep careerops edittools typst denoise tts earshot"
 [ $# -eq 0 ] && set -- list
 for t in "$@"; do case "$t" in
   list) echo "الأدوات: $ALL"; for x in $ALL; do printf '  %-8s' "$x"; done; echo;;
-  rembg|upscale|manim|blender|docling|camel|qari|habibi|acestep|careerops|edittools|typst|denoise|tts) "$t";;
+  rembg|upscale|manim|blender|docling|camel|qari|habibi|acestep|careerops|edittools|typst|denoise|tts|earshot) "$t";;
   arabic) bash "$HERE/installers/arabic-nlp.sh" || RC=1;;
   *) bad "أداة غير معروفة: $t";;
 esac; done

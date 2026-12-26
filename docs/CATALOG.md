@@ -171,12 +171,14 @@
 | | sound-effects (103 مؤثر CC0 + sound_pass.py للمزج والـducking و−16 LUFS) + سياسة محلية: alvana أولاً، Mixkit داخل المشروع فقط | barty-bart/motion-graphics | MIT |
 | | مكتبة alvana-audio (1213 مؤثر مسجّل و157 مقطوعة، CC0 غالباً، 5 مقطوعات CC BY) عبر `tools/sfx_fetch.py` ملفاً ملفاً | seyedpouramir/alvana-audio (commit 2f72421) | CC0 / CC BY 4.0 |
 
+**earshot + real-sound** (Leonxlnx/earshot، commit 613c867، MIT): عند الحاجة فقط بـ`on-demand.sh earshot` (~2.7GB مع النماذج). رفضتها أولاً لثقلها، ثم طلبها سجاد (26 ديسمبر 2026) وراجعت الكود: لا تتبّع ولا رفع تلقائي، بيانات npz بلا كائنات pickle، ونماذج safetensors مثبّتة على commit. نقد Gemini يرفع الصوت لقوقل: لا يُستخدم بلا موافقته. فائدتها: `realness` (تسجيل أو مولّد)، `rank/match` (أي ملف أقرب لوصف)، `timeline/critique`. للأصوات نفسها تبقى الأولوية للتسجيلات الحقيقية.
+
 **مصادر صوت إضافية (يدوياً عند الحاجة):** حزم OpenGameArt CC0 (روابط مباشرة تعمل)، HoliznaCC0 (موسيقى CC0)، Incompetech (CC BY: حقوق إلزامية)، Meta Oculus Audio Pack (CC BY). **محجوبة/مقيّدة:** Freesound (403 من الحاوية)، Pixabay وZapsplat (403)، Mixkit (لا إعادة نشر)، BBC (شخصي/تعليمي فقط)، Sonniss (لا إعادة نشر، والنسخ المنشورة غير رسمية)، وأرشيف الإنترنت (رخص غير موثوقة).
 **نماذج توليد الصوت:** MusicGen/AudioGen/AudioLDM غير تجارية؛ Stable Audio Open Small مقيدة ويتطلب مساحة غير متاحة؛ ACE-Step (MIT) ~10GB لا يتسع حالياً.
 | **مشاهدة الفيديو** | watch (`/watch`): لقطات من أي فيديو (رابط أو ملف) + النص من الترجمة المرفقة. مضبوط على المحرك المحلي؛ التفريغ عند الحاجة بـ faster-whisper. Gemini/Groq/OpenAI لا تُفعّل بلا موافقة. مع yt-dlp | bradautomates/claude-video (commit 03ceb42، ~20 ألف نجمة) | MIT |
 
 **فحص الفجوات (جولة ثانية):** بحثت عن three.js، بكسل آرت، الصور المصغّرة، النص المتحرك، Lottie، الإنفوجرافيك، Voxel، فن الألعاب، إعادة التأطير العمودي، وأضفت ما سبق. لم أضف: مهارات Voxel/فن الألعاب (تثبيتات قليلة جداً أو تعتمد Blender/منصات)، layer-pixel-art (منصة Layer)، صور مصغّرة عبر Higgsfield/muapi (خدمات مدفوعة)، baoyu-infographic (صور نقطية تحتاج مولّد صور)، k2f (تحذيرات أمان ولم يُختبر بالعربي)، web-typography (تكرار)، fcp-xml (للبريمير فقط)، ffsubsync (لا يُبنى هنا).
-**مرفوضة:** cinetic (19MB، تحذير Socket)، take-one (روابط تسويق)، motion-director من baoyu (يعتمد مادة بلا رخصة)، web-design-guidelines من Vercel (يجلب قواعده من الشبكة كل تشغيل)، logo-generator/guizang (بلا رخصة)، claude-shorts (torch وmediapipe)، cut-as-code (160MB وخدمة دائمة)، earshot (يعتمد Freesound وtorch)، حزمة media-os كاملة (hooks على كل أمر).
+**مرفوضة:** cinetic (19MB، تحذير Socket)، take-one (روابط تسويق)، motion-director من baoyu (يعتمد مادة بلا رخصة)، web-design-guidelines من Vercel (يجلب قواعده من الشبكة كل تشغيل)، logo-generator/guizang (بلا رخصة)، claude-shorts (torch وmediapipe)، cut-as-code (160MB وخدمة دائمة)، حزمة media-os كاملة (hooks على كل أمر).
 
 ## الجولة الثالثة (نوفمبر 2026): موشن بكل أنواعه، 3D، تصميم، برمجة، مونتاج، صوت عربي
 أربعة باحثين + `npx skills find` (~200 بحث). كل مهارة: قراءة SKILL.md والسكربتات، تدقيقات skills.sh، الرخصة، commit مثبّت. في `install-craft-skills.sh` (أقسام 2ب و2ج) و`on-demand.sh`.
